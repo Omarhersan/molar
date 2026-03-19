@@ -25,7 +25,7 @@ export async function GET(request: NextRequest) {
       `*,
        paciente:pacientes(id, nombre, apellidos, expediente),
        tratamiento:tratamientos(id, nombre),
-       usuario:usuarios!pagos_usuario_id_fkey(id, nombre, apellidos),
+       usuario:usuarios!registrado_por_usuario_id(id, nombre, apellidos),
        pago_items(id, concepto, cantidad, monto_unitario)`,
       { count: "exact" }
     )
@@ -125,7 +125,7 @@ export async function POST(request: NextRequest) {
           fecha: fecha || new Date().toISOString().split("T")[0],
           notas: notas || null,
           requiere_factura: requiere_factura || false,
-          usuario_id: session.user.id,
+          registrado_por_usuario_id: session.user.id,
           organization_id: orgId,
         },
       ])
