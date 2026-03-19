@@ -44,6 +44,7 @@ export const API_ROUTE_PERMISSIONS: Record<string, Role[]> = {
   '/api/pacientes/fiscales': ['owner', 'admin', 'recepcion', 'contador'],
   '/api/pacientes/saldo': ['owner', 'admin', 'recepcion', 'contador'],
   '/api/pacientes': ['owner', 'admin', 'recepcion'],
+  '/api/alertas/citas-huerfanas': ['owner', 'admin', 'recepcion'],
   '/api/citas': ['owner', 'admin', 'recepcion', 'doctor'],
   '/api/catalogo': ['owner', 'admin', 'recepcion'],
   '/api/tratamientos': ['owner', 'admin', 'doctor', 'recepcion'],

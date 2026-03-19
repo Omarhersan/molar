@@ -11,46 +11,9 @@ import {
   getTodayMX,
   STATUS_LABELS,
   STATUS_COLORS,
-  MONTH_NAMES,
 } from "@/lib/agenda-helpers";
 
-// ---------------------------------------------------------------------------
-// Types
-// ---------------------------------------------------------------------------
-
-interface Doctor {
-  id: string;
-  nombre: string;
-  apellidos: string;
-}
-
-interface CatalogItem {
-  id: string;
-  nombre: string;
-  duracion: number;
-  codigo: string;
-  color: string | null;
-}
-
-interface Cita {
-  id: string;
-  fecha: string;
-  hora_inicio: string;
-  hora_fin: string;
-  estado: string;
-  notas: string | null;
-  doctor_id: string;
-  paciente_id: string;
-  tratamiento_id: string | null;
-  catalogo_tratamiento_id: string | null;
-  deleted_at: string | null;
-  motivo_cancelacion: string | null;
-  created_at: string;
-  doctor: { id: string; nombre: string; apellidos: string } | null;
-  paciente: { id: string; nombre: string; apellidos: string } | null;
-  tratamiento: { id: string; nombre: string } | null;
-  catalogo_tratamiento: { id: string; nombre: string; duracion: number; codigo: string; color: string | null } | null;
-}
+import type { Doctor, CatalogItem, Cita } from "../types";
 
 interface Props {
   initialCitas: Cita[];
@@ -169,31 +132,31 @@ export function DoctorAgendaClient({
     <div className="space-y-4">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+        <h1 className="text-2xl font-bold text-txt">
           {isDoctorRole ? "Mi Agenda" : "Agenda de Doctores"}
         </h1>
-        <span className="text-sm text-gray-500 dark:text-gray-400">
+        <span className="text-sm text-txt-2">
           {filteredCitas.length} cita{filteredCitas.length !== 1 ? "s" : ""}
         </span>
       </div>
 
       {/* Date Nav */}
-      <div className="flex items-center gap-2 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-2">
-        <button onClick={goPrev} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition">
-          <svg className="w-5 h-5 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div className="flex items-center gap-2 bg-surface rounded-lg border border-bdr p-2">
+        <button onClick={goPrev} className="p-2 hover:bg-hover rounded-lg transition">
+          <svg className="w-5 h-5 text-txt-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
         </button>
-        <span className="flex-1 text-center text-lg font-semibold text-gray-900 dark:text-white">
+        <span className="flex-1 text-center text-lg font-semibold text-txt">
           {formatDateLong(currentDate)}
         </span>
-        <button onClick={goNext} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition">
-          <svg className="w-5 h-5 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <button onClick={goNext} className="p-2 hover:bg-hover rounded-lg transition">
+          <svg className="w-5 h-5 text-txt-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg>
         </button>
         {currentDate !== today && (
-          <button onClick={goToday} className="px-3 py-1.5 text-sm bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/50 transition">
+          <button onClick={goToday} className="px-3 py-1.5 text-sm bg-brand-soft text-brand rounded-lg hover:bg-brand-soft-hover transition">
             Hoy
           </button>
         )}
@@ -202,11 +165,11 @@ export function DoctorAgendaClient({
       {/* Doctor filter (for non-doctor roles only) */}
       {!isDoctorRole && doctors.length > 1 && (
         <div className="flex items-center gap-2">
-          <label className="text-sm text-gray-600 dark:text-gray-400">Doctor:</label>
+          <label className="text-sm text-txt-2">Doctor:</label>
           <select
             value={doctorFilter}
             onChange={(e) => setDoctorFilter(e.target.value)}
-            className="text-sm border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-1.5 bg-white dark:bg-gray-700 dark:text-white"
+            className="text-sm border border-bdr-strong rounded-lg px-3 py-1.5 bg-surface text-txt"
           >
             <option value="all">Todos</option>
             {doctors.map((d) => (
@@ -221,22 +184,22 @@ export function DoctorAgendaClient({
       {/* Loading */}
       {loading && (
         <div className="flex justify-center py-8">
-          <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-brand border-t-transparent rounded-full animate-spin" />
         </div>
       )}
 
       {/* Time slots */}
       {!loading && filteredCitas.length === 0 && (
-        <div className="text-center py-12 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
-          <svg className="w-12 h-12 text-gray-300 dark:text-gray-600 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="text-center py-12 bg-surface rounded-lg border border-bdr">
+          <svg className="w-12 h-12 text-txt-3 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
-          <p className="text-gray-500 dark:text-gray-400">No hay citas para este dia</p>
+          <p className="text-txt-2">No hay citas para este dia</p>
         </div>
       )}
 
       {!loading && filteredCitas.length > 0 && (
-        <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden divide-y divide-gray-100 dark:divide-gray-700">
+        <div className="bg-surface border border-bdr rounded-lg overflow-hidden divide-y divide-bdr-subtle">
           {timeSlots.map((slot) => {
             const slotCitas = citasBySlot[slot];
             if (!slotCitas) return null;
@@ -244,7 +207,7 @@ export function DoctorAgendaClient({
             return (
               <div key={slot} className="flex min-h-[3.5rem]">
                 {/* Time */}
-                <div className="w-20 shrink-0 px-3 py-3 text-sm text-gray-500 dark:text-gray-400 font-mono border-r border-gray-100 dark:border-gray-700">
+                <div className="w-20 shrink-0 px-3 py-3 text-sm text-txt-2 font-mono border-r border-bdr-subtle">
                   {formatTime(slot)}
                 </div>
 
@@ -267,37 +230,37 @@ export function DoctorAgendaClient({
                         <button
                           onClick={() => setSelectedCita(isSelected ? null : cita)}
                           className={`w-full text-left rounded-lg border px-3 py-2 transition ${statusColors.bg} ${statusColors.border} ${
-                            isSelected ? "ring-2 ring-blue-400" : "hover:shadow"
+                            isSelected ? "ring-2 ring-focus" : "hover:shadow"
                           }`}
                           style={catalogColor ? { borderLeftColor: catalogColor, borderLeftWidth: "4px" } : undefined}
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-sm font-medium text-gray-900 dark:text-white truncate">
+                            <span className="text-sm font-medium text-txt truncate">
                               {patientName}
                             </span>
                             <span className={`text-xs px-1.5 py-0.5 rounded-full shrink-0 ${getStatusBadgeClass(cita.estado)}`}>
                               {STATUS_LABELS[cita.estado] || cita.estado}
                             </span>
                           </div>
-                          <div className="flex items-center gap-2 mt-1 text-xs text-gray-600 dark:text-gray-400">
+                          <div className="flex items-center gap-2 mt-1 text-xs text-txt-2">
                             <span>
                               {formatTime(cita.hora_inicio)}
                               {cita.hora_fin ? ` - ${formatTime(cita.hora_fin)}` : ""}
                             </span>
                             {treatmentName && (
                               <>
-                                <span className="text-gray-300 dark:text-gray-600">|</span>
+                                <span className="text-txt-3">|</span>
                                 <span className="truncate">{treatmentName}</span>
                               </>
                             )}
                           </div>
                           {!isDoctorRole && cita.doctor && (
-                            <div className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                            <div className="text-xs text-txt-2 mt-0.5">
                               Dr. {cita.doctor.nombre}
                             </div>
                           )}
                           {cita.notas && (
-                            <div className="text-xs text-gray-400 dark:text-gray-500 mt-1 line-clamp-1">
+                            <div className="text-xs text-txt-3 mt-1 line-clamp-1">
                               {cita.notas}
                             </div>
                           )}
@@ -340,9 +303,9 @@ export function DoctorAgendaClient({
 
 function SmallAction({ label, color, onClick }: { label: string; color: string; onClick: () => void }) {
   const colorClasses: Record<string, string> = {
-    green: "text-green-700 dark:text-green-300 hover:bg-green-50 dark:hover:bg-green-900/30",
-    red: "text-red-700 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-900/30",
-    gray: "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700",
+    green: "text-ok-text hover:bg-ok-soft",
+    red: "text-err-text hover:bg-err-soft",
+    gray: "text-txt hover:bg-hover",
   };
   return (
     <button

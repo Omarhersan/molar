@@ -21,7 +21,7 @@ export default async function AgendaPage() {
         `id, fecha, hora_inicio, hora_fin, estado, notas, doctor_id, paciente_id,
          tratamiento_id, catalogo_tratamiento_id, deleted_at, motivo_cancelacion, created_at,
          doctor:usuarios!doctor_id(id, nombre, apellidos),
-         paciente:pacientes!paciente_id(id, nombre, apellidos),
+         paciente:pacientes!paciente_id(id, nombre, apellidos, expediente),
          tratamiento:tratamientos(id, nombre),
          catalogo_tratamiento:catalogo_tratamientos(id, nombre, duracion, codigo, color)`
       )
@@ -46,12 +46,37 @@ export default async function AgendaPage() {
       .order("nombre"),
   ]);
 
+  // Build saldo map from v_saldo_paciente view
+  const pacienteIds = (citasResult.data || [])
+    .map((c: Record<string, unknown>) => {
+      const p = c.paciente as { id?: string } | { id?: string }[] | null;
+      return Array.isArray(p) ? p[0]?.id : p?.id;
+    })
+    .filter(Boolean) as string[];
+
+  const saldoMap: Record<string, number> = {};
+  if (pacienteIds.length > 0) {
+    const uniqueIds = [...new Set(pacienteIds)];
+    const { data: saldos } = await supabase
+      .from("v_saldo_paciente")
+      .select("paciente_id, saldo_pendiente")
+      .eq("organization_id", orgId)
+      .in("paciente_id", uniqueIds);
+
+    if (saldos) {
+      for (const s of saldos as { paciente_id: string; saldo_pendiente: number }[]) {
+        saldoMap[s.paciente_id] = s.saldo_pendiente;
+      }
+    }
+  }
+
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return (
     <AgendaClient
       initialCitas={(citasResult.data || []) as any[]}
       doctors={(doctorsResult.data || []) as any[]}
       catalog={(catalogResult.data || []) as any[]}
+      saldoMap={saldoMap}
       userRole={session.role}
       currentUserId={session.user.id}
       initialDate={today}

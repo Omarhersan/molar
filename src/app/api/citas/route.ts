@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { getSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { jsonResponse, errorResponse } from "@/lib/api-response";
+import { canTransition } from "@/lib/status-transitions";
 
 const CITA_SELECT = `
   id, fecha, hora_inicio, hora_fin, estado, notas, doctor_id, paciente_id,
@@ -98,11 +99,32 @@ export async function PUT(request: NextRequest) {
   if (!id) return errorResponse("ID requerido", 400);
 
   const supabase = await createClient();
+  const orgId = session.organizationId;
+
+  // Validate status transition if estado is being changed
+  if (updateData.estado) {
+    const { data: current } = await supabase
+      .from("consultas")
+      .select("estado, motivo_cancelacion")
+      .eq("id", id)
+      .eq("organization_id", orgId)
+      .single();
+
+    if (!current) return errorResponse("Cita no encontrada", 404);
+
+    if (!canTransition(current.estado, updateData.estado, current.motivo_cancelacion)) {
+      return errorResponse(
+        `Transicion de estado no permitida: ${current.estado} -> ${updateData.estado}`,
+        400
+      );
+    }
+  }
+
   const { data, error } = await supabase
     .from("consultas")
     .update(updateData)
     .eq("id", id)
-    .eq("organization_id", session.organizationId)
+    .eq("organization_id", orgId)
     .select();
 
   if (error) return errorResponse(error.message, 500);

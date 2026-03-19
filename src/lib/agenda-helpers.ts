@@ -33,11 +33,11 @@ export function getEndTime(startTime: string, durationMinutes: number): string {
 }
 
 export const STATUS_COLORS: Record<string, { bg: string; text: string; border: string }> = {
-  programada: { bg: 'bg-blue-50 dark:bg-blue-900/20', text: 'text-blue-700 dark:text-blue-300', border: 'border-blue-200 dark:border-blue-800' },
-  confirmada: { bg: 'bg-green-50 dark:bg-green-900/20', text: 'text-green-700 dark:text-green-300', border: 'border-green-200 dark:border-green-800' },
-  completada: { bg: 'bg-gray-50 dark:bg-gray-800', text: 'text-gray-700 dark:text-gray-300', border: 'border-gray-200 dark:border-gray-700' },
-  cancelada: { bg: 'bg-red-50 dark:bg-red-900/20', text: 'text-red-700 dark:text-red-300', border: 'border-red-200 dark:border-red-800' },
-  no_asistio: { bg: 'bg-red-50 dark:bg-red-900/20', text: 'text-red-600 dark:text-red-400', border: 'border-red-300 dark:border-red-700' },
+  programada: { bg: 'bg-info-soft', text: 'text-info-text', border: 'border-info-border' },
+  confirmada: { bg: 'bg-ok-soft', text: 'text-ok-text', border: 'border-ok-border' },
+  completada: { bg: 'bg-surface-inset', text: 'text-txt', border: 'border-bdr' },
+  cancelada: { bg: 'bg-err-soft', text: 'text-err-text', border: 'border-err-border' },
+  no_asistio: { bg: 'bg-err-soft', text: 'text-err', border: 'border-err-border' },
 };
 
 export const STATUS_LABELS: Record<string, string> = {

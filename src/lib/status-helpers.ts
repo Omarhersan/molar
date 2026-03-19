@@ -1,21 +1,33 @@
 export function getStatusBadgeClass(status: string): string {
   const map: Record<string, string> = {
-    programada: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300',
-    confirmada: 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300',
-    completada: 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300',
-    cancelada: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300',
-    no_asistio: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300',
+    programada: 'bg-info-soft text-info-text',
+    confirmada: 'bg-ok-soft text-ok-text',
+    completada: 'bg-surface-inset text-txt',
+    cancelada: 'bg-err-soft text-err-text',
+    no_asistio: 'bg-err-soft text-err-text',
   };
   return map[status] || map.programada;
 }
 
+const STATUS_ABBR: Record<string, string> = {
+  programada: "Pend",
+  confirmada: "Conf",
+  completada: "Comp",
+  cancelada: "Canc",
+  no_asistio: "N/A",
+};
+
+export function getStatusAbbr(status: string): string {
+  return STATUS_ABBR[status] || status;
+}
+
 export function getStatusDot(status: string): string {
   const map: Record<string, string> = {
-    programada: 'bg-blue-500',
-    confirmada: 'bg-green-500',
-    completada: 'bg-gray-500',
-    cancelada: 'bg-red-500',
-    no_asistio: 'bg-red-400',
+    programada: 'bg-info',
+    confirmada: 'bg-ok',
+    completada: 'bg-txt-2',
+    cancelada: 'bg-err',
+    no_asistio: 'bg-err',
   };
   return map[status] || map.programada;
 }
