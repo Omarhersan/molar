@@ -118,18 +118,18 @@ function formatDate(dateStr?: string): string {
 function statusStyle(estado: string): string {
   switch (estado) {
     case "en_progreso":
-      return "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400";
+      return "bg-info-soft text-info-text";
     case "completado":
     case "completada":
-      return "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400";
+      return "bg-ok-soft text-ok-text";
     case "cancelado":
-      return "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400";
+      return "bg-err-soft text-err-text";
     case "pausado":
-      return "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400";
+      return "bg-yellow-100 text-yellow-700";
     case "pendiente":
-      return "bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300";
+      return "bg-surface-inset text-txt";
     default:
-      return "bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300";
+      return "bg-surface-inset text-txt";
   }
 }
 
@@ -578,14 +578,14 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
       {/* Header bar */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Tratamientos</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+          <h1 className="text-2xl font-bold text-txt">Tratamientos</h1>
+          <p className="text-sm text-txt-2 mt-1">
             {filtered.length} tratamiento{filtered.length !== 1 ? "s" : ""}
           </p>
         </div>
         <button
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-txt-inv bg-brand hover:bg-brand-hover rounded-lg transition-colors"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -599,7 +599,7 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
         {/* Search */}
         <div className="relative flex-1 max-w-md">
           <svg
-            className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-5 h-5 text-txt-3 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -616,12 +616,12 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
             value={searchTerm}
             onChange={(e) => handleSearchChange(e.target.value)}
             placeholder="Buscar por paciente o tratamiento..."
-            className="w-full pl-10 pr-10 py-2.5 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 dark:text-white focus:ring-blue-500 focus:border-blue-500"
+            className="w-full pl-10 pr-10 py-2.5 text-sm border border-bdr-strong rounded-lg bg-surface focus:ring-focus focus:border-brand"
           />
           {searchTerm && (
             <button
               onClick={() => setSearchTerm("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-3 hover:text-txt-2"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -634,7 +634,7 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-3 py-2.5 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 dark:text-white"
+          className="px-3 py-2.5 text-sm border border-bdr-strong rounded-lg bg-surface"
         >
           <option value="all">Todos los estados</option>
           {STATUS_OPTIONS.map((s) => (
@@ -649,7 +649,7 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
           <select
             value={balanceFilter}
             onChange={(e) => setBalanceFilter(e.target.value)}
-            className="px-3 py-2.5 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 dark:text-white"
+            className="px-3 py-2.5 text-sm border border-bdr-strong rounded-lg bg-surface"
           >
             <option value="all">Todos los saldos</option>
             <option value="con_adeudo">Con adeudo</option>
@@ -662,9 +662,9 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
       <div className="flex-1 grid grid-cols-1 xl:grid-cols-3 gap-6 min-h-0">
         {/* Treatments list — 2 columns */}
         <div className="xl:col-span-2 flex flex-col min-h-0">
-          <div className="flex-1 overflow-auto rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+          <div className="flex-1 overflow-auto rounded-lg border border-bdr bg-surface">
             {filtered.length === 0 ? (
-              <div className="flex flex-col items-center justify-center h-40 text-gray-500 dark:text-gray-400">
+              <div className="flex flex-col items-center justify-center h-40 text-txt-2">
                 <svg className="w-12 h-12 mb-2 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
                     strokeLinecap="round"
@@ -680,7 +680,7 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
             ) : (
               <div>
                 {/* Table header */}
-                <div className="grid grid-cols-12 gap-2 px-4 py-3 bg-gray-50 dark:bg-gray-700/50 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide sticky top-0 z-10">
+                <div className="grid grid-cols-12 gap-2 px-4 py-3 bg-surface-inset text-xs font-medium text-txt-2 uppercase tracking-wide sticky top-0 z-10">
                   <div className="col-span-3">Paciente</div>
                   <div className="col-span-3">Tratamiento</div>
                   <div className="col-span-2 hidden md:block">Doctor</div>
@@ -696,27 +696,27 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                   const pName = patientName(firstT);
 
                   return (
-                    <div key={patientId} className="border-b border-gray-100 dark:border-gray-700 last:border-0">
+                    <div key={patientId} className="border-b border-bdr-subtle last:border-0">
                       {/* Patient group header */}
                       <div
                         onClick={() => togglePatientGroup(patientId)}
-                        className="flex items-center gap-2 px-4 py-2 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/30 select-none"
+                        className="flex items-center gap-2 px-4 py-2 cursor-pointer hover:bg-hover select-none"
                       >
                         <svg
-                          className={`w-4 h-4 text-gray-400 transition-transform ${isCollapsed ? "" : "rotate-90"}`}
+                          className={`w-4 h-4 text-txt-3 transition-transform ${isCollapsed ? "" : "rotate-90"}`}
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
                         >
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                         </svg>
-                        <div className="w-7 h-7 rounded-full bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center text-xs font-semibold text-blue-700 dark:text-blue-300 flex-shrink-0">
+                        <div className="w-7 h-7 rounded-full bg-brand-soft flex items-center justify-center text-xs font-semibold text-brand flex-shrink-0">
                           {pName.charAt(0).toUpperCase()}
                         </div>
-                        <span className="font-medium text-sm text-gray-900 dark:text-white">
+                        <span className="font-medium text-sm text-txt">
                           {pName}
                         </span>
-                        <span className="text-xs text-gray-400 dark:text-gray-500">
+                        <span className="text-xs text-txt-3">
                           ({patTreatments.length})
                         </span>
                       </div>
@@ -729,22 +729,22 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                             <div
                               key={t.id}
                               onClick={() => selectTreatment(t)}
-                              className={`grid grid-cols-12 gap-2 px-4 py-2.5 pl-12 cursor-pointer transition-colors hover:bg-gray-50 dark:hover:bg-gray-700/50 text-sm ${
+                              className={`grid grid-cols-12 gap-2 px-4 py-2.5 pl-12 cursor-pointer transition-colors hover:bg-hover text-sm ${
                                 selectedTreatment?.id === t.id
-                                  ? "bg-blue-50 dark:bg-blue-900/20"
+                                  ? "bg-brand-soft"
                                   : ""
                               }`}
                             >
-                              <div className="col-span-3 truncate text-gray-600 dark:text-gray-400">
+                              <div className="col-span-3 truncate text-txt-2">
                                 {pName}
                               </div>
-                              <div className="col-span-3 font-medium text-gray-900 dark:text-white truncate">
+                              <div className="col-span-3 font-medium text-txt truncate">
                                 {t.nombre}
                               </div>
-                              <div className="col-span-2 text-gray-600 dark:text-gray-400 hidden md:block truncate">
+                              <div className="col-span-2 text-txt-2 hidden md:block truncate">
                                 {doctorName(t)}
                               </div>
-                              <div className="col-span-1 text-gray-500 dark:text-gray-400 hidden lg:block text-xs">
+                              <div className="col-span-1 text-txt-2 hidden lg:block text-xs">
                                 {formatDate(t.fecha_inicio)}
                               </div>
                               <div className="col-span-1">
@@ -759,8 +759,8 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                                   <span
                                     className={`text-sm font-medium ${
                                       saldo > 0
-                                        ? "text-red-600 dark:text-red-400"
-                                        : "text-green-600 dark:text-green-400"
+                                        ? "text-err"
+                                        : "text-ok"
                                     }`}
                                   >
                                     {formatCurrency(saldo)}
@@ -781,21 +781,21 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
         {/* Detail panel — right column */}
         <div className="xl:col-span-1">
           {selectedTreatment ? (
-            <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 sticky top-0 overflow-y-auto max-h-[calc(100vh-12rem)]">
+            <div className="rounded-lg border border-bdr bg-surface sticky top-0 overflow-y-auto max-h-[calc(100vh-12rem)]">
               {/* Detail header */}
-              <div className="p-5 border-b border-gray-200 dark:border-gray-700">
+              <div className="p-5 border-b border-bdr">
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex-1 min-w-0">
-                    <h2 className="text-lg font-semibold text-gray-900 dark:text-white truncate">
+                    <h2 className="text-lg font-semibold text-txt truncate">
                       {selectedTreatment.nombre}
                     </h2>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                    <p className="text-sm text-txt-2">
                       {patientName(selectedTreatment)}
                     </p>
                   </div>
                   <button
                     onClick={() => setSelectedTreatment(null)}
-                    className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 ml-2"
+                    className="text-txt-3 hover:text-txt-2 ml-2"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -805,7 +805,7 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
 
                 {/* Status dropdown */}
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="text-xs text-gray-500 dark:text-gray-400">Estado:</span>
+                  <span className="text-xs text-txt-2">Estado:</span>
                   <select
                     value={selectedTreatment.estado}
                     onChange={(e) => updateTreatmentStatus(e.target.value)}
@@ -822,14 +822,14 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                 {/* Doctor & Date */}
                 <div className="space-y-1 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-gray-500 dark:text-gray-400">Doctor</span>
-                    <span className="text-gray-900 dark:text-white font-medium">
+                    <span className="text-txt-2">Doctor</span>
+                    <span className="text-txt font-medium">
                       {doctorName(selectedTreatment)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-500 dark:text-gray-400">Inicio</span>
-                    <span className="text-gray-900 dark:text-white">
+                    <span className="text-txt-2">Inicio</span>
+                    <span className="text-txt">
                       {formatDate(selectedTreatment.fecha_inicio)}
                     </span>
                   </div>
@@ -839,14 +839,14 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                 {selectedTreatment.etapas && selectedTreatment.etapas.length > 0 && (
                   <div className="mt-3">
                     <div className="flex justify-between text-xs mb-1">
-                      <span className="text-gray-500 dark:text-gray-400">Progreso</span>
-                      <span className="text-gray-700 dark:text-gray-300 font-medium">
+                      <span className="text-txt-2">Progreso</span>
+                      <span className="text-txt font-medium">
                         {calculateProgress(selectedTreatment.etapas)}%
                       </span>
                     </div>
-                    <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                    <div className="w-full bg-hover rounded-full h-2">
                       <div
-                        className="bg-blue-600 rounded-full h-2 transition-all"
+                        className="bg-brand rounded-full h-2 transition-all"
                         style={{ width: `${calculateProgress(selectedTreatment.etapas)}%` }}
                       />
                     </div>
@@ -856,26 +856,26 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
 
               {loadingDetail ? (
                 <div className="flex items-center justify-center h-32">
-                  <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                  <div className="w-8 h-8 border-4 border-brand border-t-transparent rounded-full animate-spin" />
                 </div>
               ) : (
                 <div className="p-5 space-y-5">
                   {/* Financial (not for doctor) */}
                   {userRole !== "doctor" && (
                     <div>
-                      <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">
+                      <h3 className="text-xs font-semibold text-txt-2 uppercase tracking-wide mb-2">
                         Financiero
                       </h3>
                       <div className="space-y-1 text-sm">
                         <div className="flex justify-between items-center">
-                          <span className="text-gray-500 dark:text-gray-400">Costo total</span>
+                          <span className="text-txt-2">Costo total</span>
                           {editField === "costo_total" ? (
                             <div className="flex items-center gap-1">
                               <input
                                 type="number"
                                 value={editValue}
                                 onChange={(e) => setEditValue(e.target.value)}
-                                className="w-24 px-2 py-0.5 text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 dark:text-white"
+                                className="w-24 px-2 py-0.5 text-sm border border-bdr-strong rounded bg-surface"
                                 autoFocus
                                 onKeyDown={(e) => {
                                   if (e.key === "Enter") saveEditField("costo_total");
@@ -884,7 +884,7 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                               />
                               <button
                                 onClick={() => saveEditField("costo_total")}
-                                className="text-green-600 hover:text-green-700"
+                                className="text-ok hover:text-ok"
                               >
                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -892,7 +892,7 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                               </button>
                               <button
                                 onClick={cancelEditField}
-                                className="text-gray-400 hover:text-gray-600"
+                                className="text-txt-3 hover:text-txt-2"
                               >
                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -901,7 +901,7 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                             </div>
                           ) : (
                             <span
-                              className="text-gray-900 dark:text-white font-medium cursor-pointer hover:text-blue-600"
+                              className="text-txt font-medium cursor-pointer hover:text-brand"
                               onClick={() => startEditField("costo_total", selectedTreatment.costo_total)}
                             >
                               {formatCurrency(selectedTreatment.costo_total)}
@@ -909,18 +909,18 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                           )}
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-gray-500 dark:text-gray-400">Pagado</span>
-                          <span className="text-green-600 dark:text-green-400 font-medium">
+                          <span className="text-txt-2">Pagado</span>
+                          <span className="text-ok font-medium">
                             {formatCurrency(selectedTreatment.pagado || 0)}
                           </span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-gray-500 dark:text-gray-400">Saldo</span>
+                          <span className="text-txt-2">Saldo</span>
                           <span
                             className={`font-semibold ${
                               (selectedTreatment.saldo_pendiente || 0) > 0
-                                ? "text-red-600 dark:text-red-400"
-                                : "text-green-600 dark:text-green-400"
+                                ? "text-err"
+                                : "text-ok"
                             }`}
                           >
                             {formatCurrency(selectedTreatment.saldo_pendiente || 0)}
@@ -932,32 +932,32 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
 
                   {/* Clinical Summary */}
                   <div>
-                    <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">
+                    <h3 className="text-xs font-semibold text-txt-2 uppercase tracking-wide mb-2">
                       Resumen clinico
                     </h3>
                     <div className="space-y-2 text-sm">
                       {/* Diagnostico */}
                       <div>
-                        <span className="text-gray-500 dark:text-gray-400 text-xs">Diagnostico</span>
+                        <span className="text-txt-2 text-xs">Diagnostico</span>
                         {editField === "diagnostico" ? (
                           <div className="mt-1">
                             <textarea
                               value={editValue}
                               onChange={(e) => setEditValue(e.target.value)}
                               rows={2}
-                              className="w-full px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 dark:text-white"
+                              className="w-full px-2 py-1 text-sm border border-bdr-strong rounded bg-surface"
                               autoFocus
                             />
                             <div className="flex gap-1 mt-1">
                               <button
                                 onClick={() => saveEditField("diagnostico")}
-                                className="text-xs text-green-600 hover:text-green-700"
+                                className="text-xs text-ok hover:text-ok"
                               >
                                 Guardar
                               </button>
                               <button
                                 onClick={cancelEditField}
-                                className="text-xs text-gray-400 hover:text-gray-600"
+                                className="text-xs text-txt-3 hover:text-txt-2"
                               >
                                 Cancelar
                               </button>
@@ -965,7 +965,7 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                           </div>
                         ) : (
                           <p
-                            className="text-gray-700 dark:text-gray-300 cursor-pointer hover:text-blue-600 dark:hover:text-blue-400"
+                            className="text-txt cursor-pointer hover:text-brand"
                             onClick={() => startEditField("diagnostico", selectedTreatment.diagnostico || "")}
                           >
                             {selectedTreatment.diagnostico || "- Sin diagnostico -"}
@@ -975,26 +975,26 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
 
                       {/* Plan tratamiento */}
                       <div>
-                        <span className="text-gray-500 dark:text-gray-400 text-xs">Plan de tratamiento</span>
+                        <span className="text-txt-2 text-xs">Plan de tratamiento</span>
                         {editField === "plan_tratamiento" ? (
                           <div className="mt-1">
                             <textarea
                               value={editValue}
                               onChange={(e) => setEditValue(e.target.value)}
                               rows={2}
-                              className="w-full px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 dark:text-white"
+                              className="w-full px-2 py-1 text-sm border border-bdr-strong rounded bg-surface"
                               autoFocus
                             />
                             <div className="flex gap-1 mt-1">
                               <button
                                 onClick={() => saveEditField("plan_tratamiento")}
-                                className="text-xs text-green-600 hover:text-green-700"
+                                className="text-xs text-ok hover:text-ok"
                               >
                                 Guardar
                               </button>
                               <button
                                 onClick={cancelEditField}
-                                className="text-xs text-gray-400 hover:text-gray-600"
+                                className="text-xs text-txt-3 hover:text-txt-2"
                               >
                                 Cancelar
                               </button>
@@ -1002,7 +1002,7 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                           </div>
                         ) : (
                           <p
-                            className="text-gray-700 dark:text-gray-300 cursor-pointer hover:text-blue-600 dark:hover:text-blue-400"
+                            className="text-txt cursor-pointer hover:text-brand"
                             onClick={() => startEditField("plan_tratamiento", selectedTreatment.plan_tratamiento || "")}
                           >
                             {selectedTreatment.plan_tratamiento || "- Sin plan -"}
@@ -1012,21 +1012,21 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
 
                       {/* Familiar responsable */}
                       <div className="flex justify-between">
-                        <span className="text-gray-500 dark:text-gray-400 text-xs">Familiar responsable</span>
+                        <span className="text-txt-2 text-xs">Familiar responsable</span>
                         {editField === "familiar_responsable" ? (
                           <div className="flex items-center gap-1">
                             <input
                               type="text"
                               value={editValue}
                               onChange={(e) => setEditValue(e.target.value)}
-                              className="w-32 px-2 py-0.5 text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 dark:text-white"
+                              className="w-32 px-2 py-0.5 text-sm border border-bdr-strong rounded bg-surface"
                               autoFocus
                               onKeyDown={(e) => {
                                 if (e.key === "Enter") saveEditField("familiar_responsable");
                                 if (e.key === "Escape") cancelEditField();
                               }}
                             />
-                            <button onClick={() => saveEditField("familiar_responsable")} className="text-green-600">
+                            <button onClick={() => saveEditField("familiar_responsable")} className="text-ok">
                               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                               </svg>
@@ -1034,7 +1034,7 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                           </div>
                         ) : (
                           <span
-                            className="text-gray-700 dark:text-gray-300 cursor-pointer hover:text-blue-600"
+                            className="text-txt cursor-pointer hover:text-brand"
                             onClick={() => startEditField("familiar_responsable", selectedTreatment.familiar_responsable || "")}
                           >
                             {selectedTreatment.familiar_responsable || "-"}
@@ -1044,21 +1044,21 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
 
                       {/* Institucion */}
                       <div className="flex justify-between">
-                        <span className="text-gray-500 dark:text-gray-400 text-xs">Institucion</span>
+                        <span className="text-txt-2 text-xs">Institucion</span>
                         {editField === "institucion" ? (
                           <div className="flex items-center gap-1">
                             <input
                               type="text"
                               value={editValue}
                               onChange={(e) => setEditValue(e.target.value)}
-                              className="w-32 px-2 py-0.5 text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 dark:text-white"
+                              className="w-32 px-2 py-0.5 text-sm border border-bdr-strong rounded bg-surface"
                               autoFocus
                               onKeyDown={(e) => {
                                 if (e.key === "Enter") saveEditField("institucion");
                                 if (e.key === "Escape") cancelEditField();
                               }}
                             />
-                            <button onClick={() => saveEditField("institucion")} className="text-green-600">
+                            <button onClick={() => saveEditField("institucion")} className="text-ok">
                               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                               </svg>
@@ -1066,7 +1066,7 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                           </div>
                         ) : (
                           <span
-                            className="text-gray-700 dark:text-gray-300 cursor-pointer hover:text-blue-600"
+                            className="text-txt cursor-pointer hover:text-brand"
                             onClick={() => startEditField("institucion", selectedTreatment.institucion || "")}
                           >
                             {selectedTreatment.institucion || "-"}
@@ -1079,12 +1079,12 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                   {/* Stages */}
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">
+                      <h3 className="text-xs font-semibold text-txt-2 uppercase tracking-wide">
                         Etapas ({selectedTreatment.etapas?.length || 0})
                       </h3>
                       <button
                         onClick={openAddStageModal}
-                        className="text-xs text-blue-600 hover:text-blue-700 dark:text-blue-400 font-medium"
+                        className="text-xs text-brand hover:text-brand font-medium"
                       >
                         + Agregar
                       </button>
@@ -1095,15 +1095,15 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                         {selectedTreatment.etapas.map((stage) => (
                           <div
                             key={stage.id}
-                            className="p-3 rounded-lg border border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/30"
+                            className="p-3 rounded-lg border border-bdr-subtle bg-surface-inset"
                           >
                             <div className="flex items-start justify-between">
                               <div className="flex-1 min-w-0">
                                 <div className="flex items-center gap-2">
-                                  <span className="text-xs font-mono text-gray-400">
+                                  <span className="text-xs font-mono text-txt-3">
                                     #{stage.numero_etapa}
                                   </span>
-                                  <span className="text-sm font-medium text-gray-900 dark:text-white truncate">
+                                  <span className="text-sm font-medium text-txt truncate">
                                     {stage.nombre}
                                   </span>
                                   <span
@@ -1113,11 +1113,11 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                                   </span>
                                 </div>
                                 {stage.descripcion && (
-                                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 line-clamp-2">
+                                  <p className="text-xs text-txt-2 mt-1 line-clamp-2">
                                     {stage.descripcion}
                                   </p>
                                 )}
-                                <div className="flex gap-3 mt-1 text-[11px] text-gray-400">
+                                <div className="flex gap-3 mt-1 text-[11px] text-txt-3">
                                   {stage.fecha_programada && (
                                     <span>Prog: {formatDate(stage.fecha_programada)}</span>
                                   )}
@@ -1133,7 +1133,7 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                                   <button
                                     onClick={() => completeStage(stage)}
                                     title="Completar"
-                                    className="p-1 text-green-500 hover:text-green-700 dark:hover:text-green-400"
+                                    className="p-1 text-green-500 hover:text-green-700"
                                   >
                                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -1143,7 +1143,7 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                                 <button
                                   onClick={() => openEditStageModal(stage)}
                                   title="Editar"
-                                  className="p-1 text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
+                                  className="p-1 text-txt-3 hover:text-brand"
                                 >
                                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path
@@ -1157,7 +1157,7 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                                 <button
                                   onClick={() => deleteStage(stage)}
                                   title="Eliminar"
-                                  className="p-1 text-gray-400 hover:text-red-600 dark:hover:text-red-400"
+                                  className="p-1 text-txt-3 hover:text-err"
                                 >
                                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path
@@ -1174,7 +1174,7 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                         ))}
                       </div>
                     ) : (
-                      <p className="text-xs text-gray-400 dark:text-gray-500 italic">
+                      <p className="text-xs text-txt-3 italic">
                         Sin etapas registradas
                       </p>
                     )}
@@ -1182,7 +1182,7 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
 
                   {/* Evolutions */}
                   <div>
-                    <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">
+                    <h3 className="text-xs font-semibold text-txt-2 uppercase tracking-wide mb-2">
                       Evoluciones ({selectedTreatment.evoluciones?.length || 0})
                     </h3>
 
@@ -1191,25 +1191,25 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                         {selectedTreatment.evoluciones.map((evo) => (
                           <div
                             key={evo.id}
-                            className="p-2.5 rounded-lg border border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/30 text-xs"
+                            className="p-2.5 rounded-lg border border-bdr-subtle bg-surface-inset text-xs"
                           >
                             <div className="flex justify-between mb-1">
-                              <span className="text-gray-500 dark:text-gray-400">
+                              <span className="text-txt-2">
                                 {formatDate(evo.fecha)}
                               </span>
-                              <span className="text-gray-700 dark:text-gray-300 font-medium">
+                              <span className="text-txt font-medium">
                                 {evo.doctor
                                   ? `${evo.doctor.nombre} ${evo.doctor.apellidos}`
                                   : "-"}
                               </span>
                             </div>
                             {evo.procedimiento && (
-                              <p className="text-gray-800 dark:text-gray-200 font-medium">
+                              <p className="text-txt font-medium">
                                 {evo.procedimiento}
                               </p>
                             )}
                             {evo.notas && (
-                              <p className="text-gray-600 dark:text-gray-400 mt-0.5">
+                              <p className="text-txt-2 mt-0.5">
                                 {evo.notas}
                               </p>
                             )}
@@ -1217,17 +1217,17 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                         ))}
                       </div>
                     ) : (
-                      <p className="text-xs text-gray-400 dark:text-gray-500 italic">
+                      <p className="text-xs text-txt-3 italic">
                         Sin evoluciones
                       </p>
                     )}
                   </div>
 
                   {/* Action toolbar */}
-                  <div className="flex flex-col gap-2 pt-3 border-t border-gray-200 dark:border-gray-700">
+                  <div className="flex flex-col gap-2 pt-3 border-t border-bdr">
                     <button
                       onClick={handleDeleteTreatment}
-                      className="w-full px-4 py-2 text-sm font-medium text-red-600 dark:text-red-400 border border-red-300 dark:border-red-700 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                      className="w-full px-4 py-2 text-sm font-medium text-err border border-err-border rounded-lg hover:bg-err-soft transition-colors"
                     >
                       Eliminar tratamiento
                     </button>
@@ -1236,7 +1236,7 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
               )}
             </div>
           ) : (
-            <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 h-60">
+            <div className="rounded-lg border border-bdr bg-surface p-6 flex flex-col items-center justify-center text-txt-3 h-60">
               <svg className="w-12 h-12 mb-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
@@ -1255,18 +1255,18 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
       {showCreateModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
           <div
-            className="absolute inset-0 bg-black/50"
+            className="absolute inset-0 bg-overlay"
             onClick={() => !saving && setShowCreateModal(false)}
           />
-          <div className="relative w-full max-w-2xl max-h-[90vh] mx-4 bg-white dark:bg-gray-800 rounded-xl shadow-2xl flex flex-col">
+          <div className="relative w-full max-w-2xl max-h-[90vh] mx-4 bg-surface rounded-xl shadow-2xl flex flex-col">
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-bdr">
+              <h2 className="text-lg font-semibold text-txt">
                 Nuevo Tratamiento
               </h2>
               <button
                 onClick={() => !saving && setShowCreateModal(false)}
-                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                className="text-txt-3 hover:text-txt-2"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -1278,22 +1278,22 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
             <div className="px-6 py-4 overflow-y-auto flex-1 space-y-5">
               {/* Patient Search */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Paciente <span className="text-red-500">*</span>
+                <label className="block text-sm font-medium text-txt mb-1">
+                  Paciente <span className="text-err">*</span>
                 </label>
                 {createPatient ? (
                   <div className="flex items-center gap-2">
-                    <div className="flex-1 px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 dark:text-white">
+                    <div className="flex-1 px-3 py-2 text-sm border border-bdr-strong rounded-lg bg-surface-inset">
                       {createPatient.nombre} {createPatient.apellidos}
                       {createPatient.expediente && (
-                        <span className="ml-2 text-xs text-gray-500">
+                        <span className="ml-2 text-xs text-txt-2">
                           Exp: {createPatient.expediente}
                         </span>
                       )}
                     </div>
                     <button
                       onClick={() => setCreatePatient(null)}
-                      className="px-2 py-1 text-xs text-gray-500 hover:text-gray-700 border border-gray-300 dark:border-gray-600 rounded"
+                      className="px-2 py-1 text-xs text-txt-2 hover:text-txt border border-bdr-strong rounded"
                     >
                       Cambiar
                     </button>
@@ -1308,8 +1308,8 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
 
               {/* Treatment Types (multi-select checkboxes) */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Tipo de tratamiento <span className="text-red-500">*</span>
+                <label className="block text-sm font-medium text-txt mb-2">
+                  Tipo de tratamiento <span className="text-err">*</span>
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {TREATMENT_TYPES.map((type) => (
@@ -1317,8 +1317,8 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                       key={type}
                       className={`flex items-center gap-2 px-3 py-2 text-sm rounded-lg border cursor-pointer transition-colors ${
                         createTypes.includes(type)
-                          ? "border-blue-500 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400"
-                          : "border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
+                          ? "border-brand bg-brand-soft text-brand"
+                          : "border-bdr text-txt hover:bg-hover"
                       }`}
                     >
                       <input
@@ -1330,8 +1330,8 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                       <div
                         className={`w-4 h-4 rounded border flex items-center justify-center flex-shrink-0 ${
                           createTypes.includes(type)
-                            ? "bg-blue-600 border-blue-600"
-                            : "border-gray-300 dark:border-gray-500"
+                            ? "bg-brand border-brand"
+                            : "border-bdr-strong"
                         }`}
                       >
                         {createTypes.includes(type) && (
@@ -1348,13 +1348,13 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
 
               {/* Doctor select */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Doctor <span className="text-red-500">*</span>
+                <label className="block text-sm font-medium text-txt mb-1">
+                  Doctor <span className="text-err">*</span>
                 </label>
                 <select
                   value={createDoctorId}
                   onChange={(e) => setCreateDoctorId(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 text-sm border border-bdr-strong rounded-lg bg-surface"
                 >
                   <option value="">Seleccionar doctor...</option>
                   {doctors.map((d) => (
@@ -1367,20 +1367,20 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
 
               {/* Fecha inicio */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <label className="block text-sm font-medium text-txt mb-1">
                   Fecha de inicio
                 </label>
                 <input
                   type="date"
                   value={createFechaInicio}
                   onChange={(e) => setCreateFechaInicio(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 text-sm border border-bdr-strong rounded-lg bg-surface"
                 />
               </div>
 
               {/* Diagnostico */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <label className="block text-sm font-medium text-txt mb-1">
                   Diagnostico
                 </label>
                 <textarea
@@ -1388,19 +1388,19 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                   onChange={(e) => setCreateDiagnostico(e.target.value)}
                   rows={2}
                   placeholder="Diagnostico inicial..."
-                  className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 text-sm border border-bdr-strong rounded-lg bg-surface"
                 />
               </div>
 
               {/* Inline stages builder */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <label className="block text-sm font-medium text-txt">
                     Etapas
                   </label>
                   <button
                     onClick={addCreateStage}
-                    className="text-xs text-blue-600 hover:text-blue-700 dark:text-blue-400 font-medium"
+                    className="text-xs text-brand hover:text-brand font-medium"
                   >
                     + Agregar etapa
                   </button>
@@ -1411,9 +1411,9 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                     {createStages.map((stage, idx) => (
                       <div
                         key={idx}
-                        className="flex items-start gap-2 p-3 border border-gray-200 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700/30"
+                        className="flex items-start gap-2 p-3 border border-bdr rounded-lg bg-surface-inset"
                       >
-                        <span className="text-xs font-mono text-gray-400 mt-2 flex-shrink-0 w-6">
+                        <span className="text-xs font-mono text-txt-3 mt-2 flex-shrink-0 w-6">
                           #{stage.numero_etapa}
                         </span>
                         <div className="flex-1 space-y-2">
@@ -1422,19 +1422,19 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                             value={stage.nombre}
                             onChange={(e) => updateCreateStage(idx, "nombre", e.target.value)}
                             placeholder="Nombre de la etapa"
-                            className="w-full px-2 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 dark:text-white"
+                            className="w-full px-2 py-1.5 text-sm border border-bdr-strong rounded bg-surface"
                           />
                           <input
                             type="text"
                             value={stage.descripcion}
                             onChange={(e) => updateCreateStage(idx, "descripcion", e.target.value)}
                             placeholder="Descripcion (opcional)"
-                            className="w-full px-2 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 dark:text-white"
+                            className="w-full px-2 py-1.5 text-sm border border-bdr-strong rounded bg-surface"
                           />
                         </div>
                         <button
                           onClick={() => removeCreateStage(idx)}
-                          className="text-gray-400 hover:text-red-500 mt-2 flex-shrink-0"
+                          className="text-txt-3 hover:text-err mt-2 flex-shrink-0"
                         >
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -1444,7 +1444,7 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs text-gray-400 dark:text-gray-500 italic">
+                  <p className="text-xs text-txt-3 italic">
                     Sin etapas. Puedes agregarlas ahora o despues.
                   </p>
                 )}
@@ -1452,18 +1452,18 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-gray-200 dark:border-gray-700">
+            <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-bdr">
               <button
                 onClick={() => setShowCreateModal(false)}
                 disabled={saving}
-                className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors disabled:opacity-50"
+                className="px-4 py-2 text-sm font-medium text-txt border border-bdr-strong rounded-lg hover:bg-hover transition-colors disabled:opacity-50"
               >
                 Cancelar
               </button>
               <button
                 onClick={handleCreate}
                 disabled={saving}
-                className="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors disabled:opacity-50 inline-flex items-center gap-2"
+                className="px-4 py-2 text-sm font-medium text-txt-inv bg-brand hover:bg-brand-hover rounded-lg transition-colors disabled:opacity-50 inline-flex items-center gap-2"
               >
                 {saving && (
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -1479,18 +1479,18 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
       {showAddStageModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
           <div
-            className="absolute inset-0 bg-black/50"
+            className="absolute inset-0 bg-overlay"
             onClick={() => !saving && setShowAddStageModal(false)}
           />
-          <div className="relative w-full max-w-md mx-4 bg-white dark:bg-gray-800 rounded-xl shadow-2xl">
+          <div className="relative w-full max-w-md mx-4 bg-surface rounded-xl shadow-2xl">
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-bdr">
+              <h2 className="text-lg font-semibold text-txt">
                 Agregar Etapa
               </h2>
               <button
                 onClick={() => !saving && setShowAddStageModal(false)}
-                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                className="text-txt-3 hover:text-txt-2"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -1501,19 +1501,19 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
             {/* Body */}
             <div className="px-6 py-4 space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Nombre <span className="text-red-500">*</span>
+                <label className="block text-sm font-medium text-txt mb-1">
+                  Nombre <span className="text-err">*</span>
                 </label>
                 <input
                   type="text"
                   value={stageForm.nombre}
                   onChange={(e) => setStageForm((f) => ({ ...f, nombre: e.target.value }))}
-                  className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 text-sm border border-bdr-strong rounded-lg bg-surface"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Numero de etapa <span className="text-red-500">*</span>
+                <label className="block text-sm font-medium text-txt mb-1">
+                  Numero de etapa <span className="text-err">*</span>
                 </label>
                 <input
                   type="number"
@@ -1525,46 +1525,46 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                       numero_etapa: parseInt(e.target.value) || 1,
                     }))
                   }
-                  className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 text-sm border border-bdr-strong rounded-lg bg-surface"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <label className="block text-sm font-medium text-txt mb-1">
                   Fecha programada
                 </label>
                 <input
                   type="date"
                   value={stageForm.fecha_programada}
                   onChange={(e) => setStageForm((f) => ({ ...f, fecha_programada: e.target.value }))}
-                  className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 text-sm border border-bdr-strong rounded-lg bg-surface"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <label className="block text-sm font-medium text-txt mb-1">
                   Descripcion
                 </label>
                 <textarea
                   value={stageForm.descripcion}
                   onChange={(e) => setStageForm((f) => ({ ...f, descripcion: e.target.value }))}
                   rows={2}
-                  className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 text-sm border border-bdr-strong rounded-lg bg-surface"
                 />
               </div>
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-gray-200 dark:border-gray-700">
+            <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-bdr">
               <button
                 onClick={() => setShowAddStageModal(false)}
                 disabled={saving}
-                className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors disabled:opacity-50"
+                className="px-4 py-2 text-sm font-medium text-txt border border-bdr-strong rounded-lg hover:bg-hover transition-colors disabled:opacity-50"
               >
                 Cancelar
               </button>
               <button
                 onClick={handleAddStage}
                 disabled={saving}
-                className="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors disabled:opacity-50 inline-flex items-center gap-2"
+                className="px-4 py-2 text-sm font-medium text-txt-inv bg-brand hover:bg-brand-hover rounded-lg transition-colors disabled:opacity-50 inline-flex items-center gap-2"
               >
                 {saving && (
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -1580,18 +1580,18 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
       {showEditStageModal && editingStage && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
           <div
-            className="absolute inset-0 bg-black/50"
+            className="absolute inset-0 bg-overlay"
             onClick={() => !saving && setShowEditStageModal(false)}
           />
-          <div className="relative w-full max-w-md mx-4 bg-white dark:bg-gray-800 rounded-xl shadow-2xl">
+          <div className="relative w-full max-w-md mx-4 bg-surface rounded-xl shadow-2xl">
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-bdr">
+              <h2 className="text-lg font-semibold text-txt">
                 Editar Etapa
               </h2>
               <button
                 onClick={() => !saving && setShowEditStageModal(false)}
-                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                className="text-txt-3 hover:text-txt-2"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -1602,18 +1602,18 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
             {/* Body */}
             <div className="px-6 py-4 space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Nombre <span className="text-red-500">*</span>
+                <label className="block text-sm font-medium text-txt mb-1">
+                  Nombre <span className="text-err">*</span>
                 </label>
                 <input
                   type="text"
                   value={stageForm.nombre}
                   onChange={(e) => setStageForm((f) => ({ ...f, nombre: e.target.value }))}
-                  className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 text-sm border border-bdr-strong rounded-lg bg-surface"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <label className="block text-sm font-medium text-txt mb-1">
                   Numero de etapa
                 </label>
                 <input
@@ -1626,46 +1626,46 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
                       numero_etapa: parseInt(e.target.value) || 1,
                     }))
                   }
-                  className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 text-sm border border-bdr-strong rounded-lg bg-surface"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <label className="block text-sm font-medium text-txt mb-1">
                   Fecha programada
                 </label>
                 <input
                   type="date"
                   value={stageForm.fecha_programada}
                   onChange={(e) => setStageForm((f) => ({ ...f, fecha_programada: e.target.value }))}
-                  className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 text-sm border border-bdr-strong rounded-lg bg-surface"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <label className="block text-sm font-medium text-txt mb-1">
                   Descripcion
                 </label>
                 <textarea
                   value={stageForm.descripcion}
                   onChange={(e) => setStageForm((f) => ({ ...f, descripcion: e.target.value }))}
                   rows={2}
-                  className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 text-sm border border-bdr-strong rounded-lg bg-surface"
                 />
               </div>
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-gray-200 dark:border-gray-700">
+            <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-bdr">
               <button
                 onClick={() => setShowEditStageModal(false)}
                 disabled={saving}
-                className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors disabled:opacity-50"
+                className="px-4 py-2 text-sm font-medium text-txt border border-bdr-strong rounded-lg hover:bg-hover transition-colors disabled:opacity-50"
               >
                 Cancelar
               </button>
               <button
                 onClick={handleEditStage}
                 disabled={saving}
-                className="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors disabled:opacity-50 inline-flex items-center gap-2"
+                className="px-4 py-2 text-sm font-medium text-txt-inv bg-brand hover:bg-brand-hover rounded-lg transition-colors disabled:opacity-50 inline-flex items-center gap-2"
               >
                 {saving && (
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />

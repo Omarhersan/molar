@@ -284,19 +284,19 @@ export function CajaClient({ userRole, userId }: Props) {
     <div className="space-y-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+        <h1 className="text-2xl font-bold text-txt">
           Caja
         </h1>
         <div className="flex gap-2">
           <button
             onClick={openPaymentModal}
-            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-medium"
+            className="px-4 py-2 bg-brand text-txt-inv rounded-lg hover:bg-brand-hover text-sm font-medium"
           >
             + Registrar Pago
           </button>
           <button
             onClick={() => setShowClosureModal(true)}
-            className="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 text-sm font-medium"
+            className="px-4 py-2 bg-gray-600 text-txt-inv rounded-lg hover:bg-gray-700 text-sm font-medium"
           >
             Cierre del Día
           </button>
@@ -306,39 +306,39 @@ export function CajaClient({ userRole, userId }: Props) {
       {/* Date Filters */}
       <div className="flex flex-col sm:flex-row gap-4 items-end">
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+          <label className="block text-sm font-medium text-txt mb-1">
             Desde
           </label>
           <input
             type="date"
             value={fechaDesde}
             onChange={(e) => setFechaDesde(e.target.value)}
-            className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 dark:text-white"
+            className="px-3 py-2 border border-bdr-strong rounded-lg text-sm bg-surface"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+          <label className="block text-sm font-medium text-txt mb-1">
             Hasta
           </label>
           <input
             type="date"
             value={fechaHasta}
             onChange={(e) => setFechaHasta(e.target.value)}
-            className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 dark:text-white"
+            className="px-3 py-2 border border-bdr-strong rounded-lg text-sm bg-surface"
           />
         </div>
         <button
           onClick={() => fetchTransactions(1)}
-          className="px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 text-sm font-medium text-gray-700 dark:text-gray-200"
+          className="px-4 py-2 bg-surface-inset rounded-lg hover:bg-hover text-sm font-medium text-txt"
         >
           Filtrar
         </button>
       </div>
 
       {/* Transactions Table */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow overflow-x-auto">
+      <div className="bg-surface rounded-xl shadow overflow-x-auto">
         <table className="w-full text-sm text-left">
-          <thead className="bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 uppercase text-xs">
+          <thead className="bg-surface-inset text-txt-2 uppercase text-xs">
             <tr>
               <th className="px-4 py-3">Fecha</th>
               <th className="px-4 py-3">Paciente</th>
@@ -349,16 +349,16 @@ export function CajaClient({ userRole, userId }: Props) {
               <th className="px-4 py-3">Registró</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+          <tbody className="divide-y divide-bdr">
             {loading ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-gray-500">
+                <td colSpan={7} className="px-4 py-8 text-center text-txt-2">
                   Cargando...
                 </td>
               </tr>
             ) : transactions.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-gray-500">
+                <td colSpan={7} className="px-4 py-8 text-center text-txt-2">
                   Sin transacciones para este rango
                 </td>
               </tr>
@@ -366,7 +366,7 @@ export function CajaClient({ userRole, userId }: Props) {
               transactions.map((tx) => (
                 <tr
                   key={tx.id}
-                  className="hover:bg-gray-50 dark:hover:bg-gray-750"
+                  className="hover:bg-hover"
                 >
                   <td className="px-4 py-3 whitespace-nowrap">
                     {tx.fecha}
@@ -376,7 +376,7 @@ export function CajaClient({ userRole, userId }: Props) {
                       ? `${tx.paciente.nombre} ${tx.paciente.apellidos}`
                       : "-"}
                     {tx.paciente?.expediente && (
-                      <span className="ml-1 text-xs text-gray-400">
+                      <span className="ml-1 text-xs text-txt-3">
                         ({tx.paciente.expediente})
                       </span>
                     )}
@@ -386,24 +386,24 @@ export function CajaClient({ userRole, userId }: Props) {
                       ? tx.pago_items.map((i) => i.concepto).join(", ")
                       : tx.tratamiento?.nombre || tx.notas || "Pago"}
                   </td>
-                  <td className="px-4 py-3 text-right font-medium text-green-600 dark:text-green-400">
+                  <td className="px-4 py-3 text-right font-medium text-ok">
                     {MXN.format(tx.monto)}
                   </td>
                   <td className="px-4 py-3">
-                    <span className="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300">
+                    <span className="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-surface-inset text-txt">
                       {METODO_LABELS[tx.metodo_pago] || tx.metodo_pago}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-center">
                     {tx.requiere_factura ? (
-                      <span className="text-amber-500 font-bold text-xs">
+                      <span className="text-warn font-bold text-xs">
                         FACT
                       </span>
                     ) : (
-                      <span className="text-gray-300">-</span>
+                      <span className="text-txt-3">-</span>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-gray-500 text-xs">
+                  <td className="px-4 py-3 text-txt-2 text-xs">
                     {tx.usuario
                       ? `${tx.usuario.nombre} ${tx.usuario.apellidos}`
                       : "-"}
@@ -417,7 +417,7 @@ export function CajaClient({ userRole, userId }: Props) {
 
       {/* Pagination */}
       {pagination.totalPages > 1 && (
-        <div className="flex justify-between items-center text-sm text-gray-600 dark:text-gray-400">
+        <div className="flex justify-between items-center text-sm text-txt-2">
           <span>
             Mostrando {(pagination.page - 1) * pagination.limit + 1}-
             {Math.min(pagination.page * pagination.limit, pagination.total)} de{" "}
@@ -427,14 +427,14 @@ export function CajaClient({ userRole, userId }: Props) {
             <button
               onClick={() => fetchTransactions(pagination.page - 1)}
               disabled={pagination.page <= 1}
-              className="px-3 py-1 rounded border border-gray-300 dark:border-gray-600 disabled:opacity-50 hover:bg-gray-100 dark:hover:bg-gray-700"
+              className="px-3 py-1 rounded border border-bdr-strong disabled:opacity-50 hover:bg-hover"
             >
               Anterior
             </button>
             <button
               onClick={() => fetchTransactions(pagination.page + 1)}
               disabled={pagination.page >= pagination.totalPages}
-              className="px-3 py-1 rounded border border-gray-300 dark:border-gray-600 disabled:opacity-50 hover:bg-gray-100 dark:hover:bg-gray-700"
+              className="px-3 py-1 rounded border border-bdr-strong disabled:opacity-50 hover:bg-hover"
             >
               Siguiente
             </button>
@@ -444,15 +444,15 @@ export function CajaClient({ userRole, userId }: Props) {
 
       {/* ======================= PAYMENT MODAL ======================= */}
       {showPaymentModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 m-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay">
+          <div className="bg-surface rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 m-4">
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+              <h2 className="text-xl font-bold text-txt">
                 Registrar Pago
               </h2>
               <button
                 onClick={() => setShowPaymentModal(false)}
-                className="text-gray-400 hover:text-gray-600 text-2xl leading-none"
+                className="text-txt-3 hover:text-txt-2 text-2xl leading-none"
               >
                 &times;
               </button>
@@ -460,16 +460,16 @@ export function CajaClient({ userRole, userId }: Props) {
 
             {/* Patient search */}
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+              <label className="block text-sm font-medium text-txt mb-1">
                 Paciente *
               </label>
               {paymentPatient ? (
-                <div className="flex items-center gap-2 p-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                  <span className="font-medium text-sm text-gray-900 dark:text-white">
+                <div className="flex items-center gap-2 p-2 bg-brand-soft rounded-lg">
+                  <span className="font-medium text-sm text-txt">
                     {paymentPatient.nombre} {paymentPatient.apellidos}
                   </span>
                   {paymentPatient.expediente && (
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-txt-2">
                       Exp: {paymentPatient.expediente}
                     </span>
                   )}
@@ -478,7 +478,7 @@ export function CajaClient({ userRole, userId }: Props) {
                       setPaymentPatient(null);
                       setPaymentTreatments([]);
                     }}
-                    className="ml-auto text-xs text-red-500 hover:text-red-700"
+                    className="ml-auto text-xs text-err hover:text-err"
                   >
                     Cambiar
                   </button>
@@ -491,7 +491,7 @@ export function CajaClient({ userRole, userId }: Props) {
             {/* Treatment select */}
             {paymentTreatments.length > 0 && (
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <label className="block text-sm font-medium text-txt mb-1">
                   Tratamiento (opcional)
                 </label>
                 <select
@@ -502,7 +502,7 @@ export function CajaClient({ userRole, userId }: Props) {
                       tratamiento_id: e.target.value,
                     }))
                   }
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 dark:text-white"
+                  className="w-full px-3 py-2 border border-bdr-strong rounded-lg text-sm bg-surface"
                 >
                   <option value="">-- Sin tratamiento --</option>
                   {paymentTreatments.map((t) => (
@@ -516,7 +516,7 @@ export function CajaClient({ userRole, userId }: Props) {
 
             {/* Items */}
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-txt mb-2">
                 Conceptos
               </label>
               <div className="space-y-2">
@@ -529,7 +529,7 @@ export function CajaClient({ userRole, userId }: Props) {
                       onChange={(e) =>
                         updatePaymentItem(idx, "concepto", e.target.value)
                       }
-                      className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 dark:text-white"
+                      className="flex-1 px-3 py-2 border border-bdr-strong rounded-lg text-sm bg-surface"
                     />
                     <input
                       type="number"
@@ -543,7 +543,7 @@ export function CajaClient({ userRole, userId }: Props) {
                           parseInt(e.target.value) || 1
                         )
                       }
-                      className="w-20 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 dark:text-white text-center"
+                      className="w-20 px-3 py-2 border border-bdr-strong rounded-lg text-sm bg-surface text-center"
                     />
                     <input
                       type="number"
@@ -558,12 +558,12 @@ export function CajaClient({ userRole, userId }: Props) {
                           parseFloat(e.target.value) || 0
                         )
                       }
-                      className="w-28 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 dark:text-white text-right"
+                      className="w-28 px-3 py-2 border border-bdr-strong rounded-lg text-sm bg-surface text-right"
                     />
                     {paymentItems.length > 1 && (
                       <button
                         onClick={() => removePaymentItem(idx)}
-                        className="text-red-500 hover:text-red-700 text-lg leading-none px-1"
+                        className="text-err hover:text-err text-lg leading-none px-1"
                       >
                         &times;
                       </button>
@@ -573,12 +573,12 @@ export function CajaClient({ userRole, userId }: Props) {
               </div>
               <button
                 onClick={addPaymentItem}
-                className="mt-2 text-sm text-blue-600 hover:text-blue-800"
+                className="mt-2 text-sm text-brand hover:text-brand"
               >
                 + Agregar concepto
               </button>
               {computedTotal > 0 && (
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-sm text-txt-2">
                   Subtotal: {MXN.format(computedTotal)}
                 </p>
               )}
@@ -586,7 +586,7 @@ export function CajaClient({ userRole, userId }: Props) {
 
             {/* Amount */}
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+              <label className="block text-sm font-medium text-txt mb-1">
                 Monto total *
               </label>
               <input
@@ -602,10 +602,10 @@ export function CajaClient({ userRole, userId }: Props) {
                 onChange={(e) =>
                   setPaymentForm((f) => ({ ...f, monto: e.target.value }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 dark:text-white"
+                className="w-full px-3 py-2 border border-bdr-strong rounded-lg text-sm bg-surface"
               />
               {!paymentForm.monto && computedTotal > 0 && (
-                <p className="text-xs text-gray-400 mt-1">
+                <p className="text-xs text-txt-3 mt-1">
                   Se usará el subtotal de conceptos: {MXN.format(computedTotal)}
                 </p>
               )}
@@ -613,7 +613,7 @@ export function CajaClient({ userRole, userId }: Props) {
 
             {/* Payment method */}
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+              <label className="block text-sm font-medium text-txt mb-1">
                 Método de pago *
               </label>
               <select
@@ -624,7 +624,7 @@ export function CajaClient({ userRole, userId }: Props) {
                     metodo_pago: e.target.value,
                   }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 dark:text-white"
+                className="w-full px-3 py-2 border border-bdr-strong rounded-lg text-sm bg-surface"
               >
                 <option value="efectivo">Efectivo</option>
                 <option value="tarjeta_credito">Tarjeta de Crédito</option>
@@ -635,7 +635,7 @@ export function CajaClient({ userRole, userId }: Props) {
 
             {/* Date */}
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+              <label className="block text-sm font-medium text-txt mb-1">
                 Fecha
               </label>
               <input
@@ -644,13 +644,13 @@ export function CajaClient({ userRole, userId }: Props) {
                 onChange={(e) =>
                   setPaymentForm((f) => ({ ...f, fecha: e.target.value }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 dark:text-white"
+                className="w-full px-3 py-2 border border-bdr-strong rounded-lg text-sm bg-surface"
               />
             </div>
 
             {/* Notes */}
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+              <label className="block text-sm font-medium text-txt mb-1">
                 Notas
               </label>
               <textarea
@@ -659,13 +659,13 @@ export function CajaClient({ userRole, userId }: Props) {
                   setPaymentForm((f) => ({ ...f, notas: e.target.value }))
                 }
                 rows={2}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 dark:text-white resize-none"
+                className="w-full px-3 py-2 border border-bdr-strong rounded-lg text-sm bg-surface resize-none"
               />
             </div>
 
             {/* Invoice checkbox */}
             <div className="mb-6">
-              <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+              <label className="flex items-center gap-2 text-sm text-txt">
                 <input
                   type="checkbox"
                   checked={paymentForm.requiere_factura}
@@ -675,7 +675,7 @@ export function CajaClient({ userRole, userId }: Props) {
                       requiere_factura: e.target.checked,
                     }))
                   }
-                  className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  className="rounded border-bdr-strong text-brand focus:ring-focus"
                 />
                 Requiere factura
               </label>
@@ -685,14 +685,14 @@ export function CajaClient({ userRole, userId }: Props) {
             <div className="flex justify-end gap-3">
               <button
                 onClick={() => setShowPaymentModal(false)}
-                className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700"
+                className="px-4 py-2 text-sm text-txt border border-bdr-strong rounded-lg hover:bg-hover"
               >
                 Cancelar
               </button>
               <button
                 onClick={handleSubmitPayment}
                 disabled={submitting || !paymentPatient}
-                className="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 font-medium"
+                className="px-4 py-2 text-sm bg-brand text-txt-inv rounded-lg hover:bg-brand-hover disabled:opacity-50 font-medium"
               >
                 {submitting ? "Registrando..." : "Registrar Pago"}
               </button>
@@ -703,11 +703,11 @@ export function CajaClient({ userRole, userId }: Props) {
 
       {/* ======================= SUCCESS MODAL ======================= */}
       {showSuccessModal && lastPayment && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-md p-6 m-4 text-center">
-            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay">
+          <div className="bg-surface rounded-xl shadow-xl w-full max-w-md p-6 m-4 text-center">
+            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-ok-soft flex items-center justify-center">
               <svg
-                className="w-8 h-8 text-green-600"
+                className="w-8 h-8 text-ok"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -720,19 +720,19 @@ export function CajaClient({ userRole, userId }: Props) {
                 />
               </svg>
             </div>
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
+            <h3 className="text-lg font-bold text-txt mb-2">
               Pago Registrado
             </h3>
-            <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">
+            <p className="text-sm text-txt-2 mb-1">
               Paciente: <strong>{lastPayment.paciente}</strong>
             </p>
-            <p className="text-2xl font-bold text-green-600 mb-1">
+            <p className="text-2xl font-bold text-ok mb-1">
               {MXN.format(lastPayment.monto)}
             </p>
-            <p className="text-sm text-gray-500 mb-6">{lastPayment.metodo}</p>
+            <p className="text-sm text-txt-2 mb-6">{lastPayment.metodo}</p>
             <button
               onClick={() => setShowSuccessModal(false)}
-              className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-medium"
+              className="px-6 py-2 bg-brand text-txt-inv rounded-lg hover:bg-brand-hover text-sm font-medium"
             >
               Aceptar
             </button>
@@ -744,21 +744,21 @@ export function CajaClient({ userRole, userId }: Props) {
       {showClosureModal && (() => {
         const { byMethod, grandTotal } = closureSummary();
         return (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-md p-6 m-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay">
+            <div className="bg-surface rounded-xl shadow-xl w-full max-w-md p-6 m-4">
               <div className="flex justify-between items-center mb-6">
-                <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+                <h2 className="text-xl font-bold text-txt">
                   Cierre del Día
                 </h2>
                 <button
                   onClick={() => setShowClosureModal(false)}
-                  className="text-gray-400 hover:text-gray-600 text-2xl leading-none"
+                  className="text-txt-3 hover:text-txt-2 text-2xl leading-none"
                 >
                   &times;
                 </button>
               </div>
 
-              <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+              <p className="text-sm text-txt-2 mb-4">
                 {fechaDesde === fechaHasta
                   ? `Resumen del ${fechaDesde}`
                   : `Resumen del ${fechaDesde} al ${fechaHasta}`}
@@ -768,40 +768,40 @@ export function CajaClient({ userRole, userId }: Props) {
                 {Object.entries(byMethod).map(([method, total]) => (
                   <div
                     key={method}
-                    className="flex justify-between items-center py-2 border-b border-gray-200 dark:border-gray-700"
+                    className="flex justify-between items-center py-2 border-b border-bdr"
                   >
-                    <span className="text-sm text-gray-700 dark:text-gray-300">
+                    <span className="text-sm text-txt">
                       {METODO_LABELS[method] || method}
                     </span>
-                    <span className="font-medium text-sm text-gray-900 dark:text-white">
+                    <span className="font-medium text-sm text-txt">
                       {MXN.format(total)}
                     </span>
                   </div>
                 ))}
                 {Object.keys(byMethod).length === 0 && (
-                  <p className="text-sm text-gray-400 text-center py-4">
+                  <p className="text-sm text-txt-3 text-center py-4">
                     Sin transacciones
                   </p>
                 )}
               </div>
 
-              <div className="flex justify-between items-center pt-4 border-t-2 border-gray-300 dark:border-gray-600">
-                <span className="text-lg font-bold text-gray-900 dark:text-white">
+              <div className="flex justify-between items-center pt-4 border-t-2 border-bdr-strong">
+                <span className="text-lg font-bold text-txt">
                   Total
                 </span>
-                <span className="text-lg font-bold text-green-600">
+                <span className="text-lg font-bold text-ok">
                   {MXN.format(grandTotal)}
                 </span>
               </div>
 
-              <p className="text-xs text-gray-400 mt-2 text-center">
+              <p className="text-xs text-txt-3 mt-2 text-center">
                 {transactions.length} transacciones
               </p>
 
               <div className="mt-6 flex justify-end">
                 <button
                   onClick={() => setShowClosureModal(false)}
-                  className="px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 text-sm font-medium text-gray-700 dark:text-gray-200"
+                  className="px-4 py-2 bg-surface-inset rounded-lg hover:bg-hover text-sm font-medium text-txt"
                 >
                   Cerrar
                 </button>

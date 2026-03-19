@@ -41,11 +41,11 @@ function formatCurrency(amount: number): string {
 function getStatusBadge(estado: string) {
   switch (estado) {
     case "aprobado":
-      return "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400";
+      return "bg-ok-soft text-ok-text";
     case "rechazado":
-      return "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400";
+      return "bg-err-soft text-err";
     default:
-      return "bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300";
+      return "bg-surface-inset text-txt";
   }
 }
 
@@ -114,12 +114,12 @@ export function PresupuestosClient() {
     <div className="space-y-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+        <h1 className="text-2xl font-bold text-txt">
           Presupuestos
         </h1>
         <button
           onClick={() => router.push("/presupuestos/crear")}
-          className="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+          className="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-txt-inv bg-brand hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-focus"
         >
           <svg
             className="w-5 h-5 mr-2 -ml-1"
@@ -141,7 +141,7 @@ export function PresupuestosClient() {
       {/* Search */}
       <div className="relative max-w-md">
         <svg
-          className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+          className="w-5 h-5 text-txt-3 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -158,7 +158,7 @@ export function PresupuestosClient() {
           value={search}
           onChange={(e) => handleSearch(e.target.value)}
           placeholder="Buscar por paciente..."
-          className="w-full pl-10 pr-4 py-2.5 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-blue-500 focus:border-blue-500"
+          className="w-full pl-10 pr-4 py-2.5 text-sm border border-bdr-strong rounded-lg bg-surface-inset focus:ring-focus focus:border-brand"
         />
         {search && (
           <button
@@ -166,7 +166,7 @@ export function PresupuestosClient() {
               setSearch("");
               fetchPresupuestos(1, "");
             }}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-3 hover:text-txt-2"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -176,48 +176,48 @@ export function PresupuestosClient() {
       </div>
 
       {/* Table (desktop) */}
-      <div className="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
+      <div className="bg-surface shadow rounded-lg overflow-hidden">
         {/* Desktop table */}
         <div className="hidden md:block">
-          <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-            <thead className="bg-gray-50 dark:bg-gray-700/50">
+          <table className="min-w-full divide-y divide-bdr-subtle">
+            <thead className="bg-surface-inset">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-txt-2 uppercase tracking-wider">
                   Fecha
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-txt-2 uppercase tracking-wider">
                   Paciente
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-txt-2 uppercase tracking-wider">
                   Titulo
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-3 text-right text-xs font-medium text-txt-2 uppercase tracking-wider">
                   Monto Total
                 </th>
-                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-3 text-center text-xs font-medium text-txt-2 uppercase tracking-wider">
                   Estado
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-3 text-right text-xs font-medium text-txt-2 uppercase tracking-wider">
                   Items
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-3 text-right text-xs font-medium text-txt-2 uppercase tracking-wider">
                   Pagos
                 </th>
                 <th className="px-6 py-3" />
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+            <tbody className="divide-y divide-bdr-subtle">
               {loading ? (
                 <tr>
-                  <td colSpan={8} className="px-6 py-12 text-center text-sm text-gray-500">
+                  <td colSpan={8} className="px-6 py-12 text-center text-sm text-txt-2">
                     <div className="flex justify-center">
-                      <div className="w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                      <div className="w-6 h-6 border-2 border-brand border-t-transparent rounded-full animate-spin" />
                     </div>
                   </td>
                 </tr>
               ) : presupuestos.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-6 py-12 text-center text-sm text-gray-500 dark:text-gray-400">
+                  <td colSpan={8} className="px-6 py-12 text-center text-sm text-txt-2">
                     No se encontraron presupuestos
                   </td>
                 </tr>
@@ -226,22 +226,22 @@ export function PresupuestosClient() {
                   <tr
                     key={p.id}
                     onClick={() => router.push(`/presupuestos/${p.id}`)}
-                    className="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors cursor-pointer"
+                    className="hover:bg-hover transition-colors cursor-pointer"
                   >
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-txt-2">
                       {new Date(p.created_at).toLocaleDateString("es-MX")}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="text-sm font-medium text-gray-900 dark:text-white">
+                      <span className="text-sm font-medium text-txt">
                         {p.paciente
                           ? `${p.paciente.nombre} ${p.paciente.apellidos}`
                           : "Sin paciente"}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-txt-2">
                       {p.titulo}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white font-medium text-right">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-txt font-medium text-right">
                       {formatCurrency(p.monto_total)}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-center">
@@ -251,14 +251,14 @@ export function PresupuestosClient() {
                         {p.estado.charAt(0).toUpperCase() + p.estado.slice(1)}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400 text-right">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-txt-2 text-right">
                       {p.items?.[0]?.count ?? 0}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400 text-right">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-txt-2 text-right">
                       {p.pagos?.[0]?.count ?? 0}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                      <span className="text-blue-600 dark:text-blue-400 hover:text-blue-900 dark:hover:text-blue-300">
+                      <span className="text-brand hover:text-blue-900">
                         Ver
                       </span>
                     </td>
@@ -270,13 +270,13 @@ export function PresupuestosClient() {
         </div>
 
         {/* Mobile cards */}
-        <div className="md:hidden divide-y divide-gray-200 dark:divide-gray-700">
+        <div className="md:hidden divide-y divide-bdr-subtle">
           {loading ? (
             <div className="flex justify-center py-12">
-              <div className="w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+              <div className="w-6 h-6 border-2 border-brand border-t-transparent rounded-full animate-spin" />
             </div>
           ) : presupuestos.length === 0 ? (
-            <div className="px-4 py-12 text-center text-sm text-gray-500 dark:text-gray-400">
+            <div className="px-4 py-12 text-center text-sm text-txt-2">
               No se encontraron presupuestos
             </div>
           ) : (
@@ -284,10 +284,10 @@ export function PresupuestosClient() {
               <button
                 key={p.id}
                 onClick={() => router.push(`/presupuestos/${p.id}`)}
-                className="block w-full text-left px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+                className="block w-full text-left px-4 py-3 hover:bg-hover transition-colors"
               >
                 <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="text-sm font-medium text-gray-900 dark:text-white truncate">
+                  <span className="text-sm font-medium text-txt truncate">
                     {p.paciente
                       ? `${p.paciente.nombre} ${p.paciente.apellidos}`
                       : "Sin paciente"}
@@ -299,14 +299,14 @@ export function PresupuestosClient() {
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs text-gray-500 dark:text-gray-400 truncate">
+                  <span className="text-xs text-txt-2 truncate">
                     {p.titulo}
                   </span>
-                  <span className="text-sm font-medium text-gray-900 dark:text-white flex-shrink-0">
+                  <span className="text-sm font-medium text-txt flex-shrink-0">
                     {formatCurrency(p.monto_total)}
                   </span>
                 </div>
-                <div className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+                <div className="text-xs text-txt-3 mt-0.5">
                   {new Date(p.created_at).toLocaleDateString("es-MX")}
                 </div>
               </button>
@@ -316,9 +316,9 @@ export function PresupuestosClient() {
 
         {/* Pagination */}
         {total > limit && (
-          <div className="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 px-4 py-3 flex items-center justify-between sm:px-6">
+          <div className="bg-surface border-t border-bdr px-4 py-3 flex items-center justify-between sm:px-6">
             <div className="hidden sm:flex sm:flex-1 sm:items-center sm:justify-between">
-              <p className="text-sm text-gray-700 dark:text-gray-300">
+              <p className="text-sm text-txt">
                 Mostrando <span className="font-medium">{start}</span> a{" "}
                 <span className="font-medium">{end}</span> de{" "}
                 <span className="font-medium">{total}</span> resultados
@@ -327,7 +327,7 @@ export function PresupuestosClient() {
                 <button
                   onClick={() => fetchPresupuestos(page - 1, search)}
                   disabled={page <= 1}
-                  className="relative inline-flex items-center rounded-l-md px-2 py-2 text-gray-400 ring-1 ring-inset ring-gray-300 dark:ring-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="relative inline-flex items-center rounded-l-md px-2 py-2 text-txt-3 ring-1 ring-inset ring-bdr-strong hover:bg-hover disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                     <path
@@ -337,13 +337,13 @@ export function PresupuestosClient() {
                     />
                   </svg>
                 </button>
-                <span className="relative inline-flex items-center px-4 py-2 text-sm font-semibold text-gray-900 dark:text-white ring-1 ring-inset ring-gray-300 dark:ring-gray-600">
+                <span className="relative inline-flex items-center px-4 py-2 text-sm font-semibold text-txt ring-1 ring-inset ring-bdr-strong">
                   {page} / {totalPages}
                 </span>
                 <button
                   onClick={() => fetchPresupuestos(page + 1, search)}
                   disabled={page >= totalPages}
-                  className="relative inline-flex items-center rounded-r-md px-2 py-2 text-gray-400 ring-1 ring-inset ring-gray-300 dark:ring-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="relative inline-flex items-center rounded-r-md px-2 py-2 text-txt-3 ring-1 ring-inset ring-bdr-strong hover:bg-hover disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                     <path
@@ -360,14 +360,14 @@ export function PresupuestosClient() {
               <button
                 onClick={() => fetchPresupuestos(page - 1, search)}
                 disabled={page <= 1}
-                className="relative inline-flex items-center rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50"
+                className="relative inline-flex items-center rounded-md border border-bdr-strong bg-surface px-4 py-2 text-sm font-medium text-txt hover:bg-hover disabled:opacity-50"
               >
                 Anterior
               </button>
               <button
                 onClick={() => fetchPresupuestos(page + 1, search)}
                 disabled={page >= totalPages}
-                className="relative ml-3 inline-flex items-center rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50"
+                className="relative ml-3 inline-flex items-center rounded-md border border-bdr-strong bg-surface px-4 py-2 text-sm font-medium text-txt hover:bg-hover disabled:opacity-50"
               >
                 Siguiente
               </button>

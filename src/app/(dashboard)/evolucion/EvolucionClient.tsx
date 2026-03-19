@@ -92,8 +92,8 @@ function NipPad({
             key={i}
             className={`w-12 h-14 flex items-center justify-center text-2xl font-bold border-2 rounded-lg ${
               digits.length > i
-                ? "border-blue-500 bg-blue-50 dark:bg-blue-900/20 text-blue-600"
-                : "border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-400"
+                ? "border-brand bg-brand-soft text-brand"
+                : "border-bdr-strong bg-surface-inset text-txt-3"
             }`}
           >
             {digits.length > i ? "\u2022" : ""}
@@ -101,9 +101,9 @@ function NipPad({
         ))}
       </div>
 
-      {error && <p className="text-sm text-red-500">{error}</p>}
+      {error && <p className="text-sm text-err">{error}</p>}
       {loading && (
-        <p className="text-sm text-blue-500">Verificando...</p>
+        <p className="text-sm text-brand">Verificando...</p>
       )}
 
       {/* Keypad */}
@@ -113,7 +113,7 @@ function NipPad({
             key={d}
             onClick={() => handleDigit(d)}
             disabled={loading || digits.length >= 4}
-            className="h-14 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-xl font-bold text-gray-800 dark:text-gray-200 disabled:opacity-50 transition-colors"
+            className="h-14 rounded-lg bg-surface-inset hover:bg-hover text-xl font-bold text-txt disabled:opacity-50 transition-colors"
           >
             {d}
           </button>
@@ -121,21 +121,21 @@ function NipPad({
         <button
           onClick={handleClear}
           disabled={loading}
-          className="h-14 rounded-lg bg-red-50 dark:bg-red-900/20 hover:bg-red-100 dark:hover:bg-red-900/40 text-sm font-medium text-red-600 disabled:opacity-50 transition-colors"
+          className="h-14 rounded-lg bg-err-soft hover:bg-err-soft text-sm font-medium text-err disabled:opacity-50 transition-colors"
         >
           Borrar
         </button>
         <button
           onClick={() => handleDigit("0")}
           disabled={loading || digits.length >= 4}
-          className="h-14 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-xl font-bold text-gray-800 dark:text-gray-200 disabled:opacity-50 transition-colors"
+          className="h-14 rounded-lg bg-surface-inset hover:bg-hover text-xl font-bold text-txt disabled:opacity-50 transition-colors"
         >
           0
         </button>
         <button
           onClick={handleBackspace}
           disabled={loading || digits.length === 0}
-          className="h-14 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-lg text-gray-800 dark:text-gray-200 disabled:opacity-50 transition-colors"
+          className="h-14 rounded-lg bg-surface-inset hover:bg-hover text-lg text-txt disabled:opacity-50 transition-colors"
         >
           <svg
             className="w-6 h-6 mx-auto"
@@ -473,13 +473,13 @@ export function EvolucionClient({ userRole, userId }: Props) {
     <div className="space-y-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+        <h1 className="text-2xl font-bold text-txt">
           Evoluciones
         </h1>
         {selectedPatient && (
           <button
             onClick={openAddModal}
-            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-medium"
+            className="px-4 py-2 bg-brand text-txt-inv rounded-lg hover:bg-brand-hover text-sm font-medium"
           >
             + Nueva Evolución
           </button>
@@ -489,13 +489,13 @@ export function EvolucionClient({ userRole, userId }: Props) {
       {/* Patient search */}
       <div className="max-w-md">
         {selectedPatient ? (
-          <div className="flex items-center gap-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+          <div className="flex items-center gap-3 p-3 bg-brand-soft rounded-lg">
             <div>
-              <p className="font-medium text-gray-900 dark:text-white">
+              <p className="font-medium text-txt">
                 {selectedPatient.nombre} {selectedPatient.apellidos}
               </p>
               {selectedPatient.expediente && (
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-txt-2">
                   Exp: {selectedPatient.expediente}
                 </p>
               )}
@@ -506,7 +506,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
                 setEvoluciones([]);
                 setTreatments([]);
               }}
-              className="ml-auto text-sm text-red-500 hover:text-red-700"
+              className="ml-auto text-sm text-err hover:text-err"
             >
               Cambiar
             </button>
@@ -521,9 +521,9 @@ export function EvolucionClient({ userRole, userId }: Props) {
 
       {/* Evoluciones table */}
       {selectedPatient && (
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow overflow-x-auto">
+        <div className="bg-surface rounded-xl shadow overflow-x-auto">
           <table className="w-full text-sm text-left">
-            <thead className="bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 uppercase text-xs">
+            <thead className="bg-surface-inset text-txt-2 uppercase text-xs">
               <tr>
                 <th className="px-4 py-3">Fecha</th>
                 <th className="px-4 py-3">Hora</th>
@@ -534,12 +534,12 @@ export function EvolucionClient({ userRole, userId }: Props) {
                 <th className="px-4 py-3 text-center">Acciones</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+            <tbody className="divide-y divide-bdr-subtle">
               {loading ? (
                 <tr>
                   <td
                     colSpan={7}
-                    className="px-4 py-8 text-center text-gray-500"
+                    className="px-4 py-8 text-center text-txt-2"
                   >
                     Cargando...
                   </td>
@@ -548,7 +548,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
                 <tr>
                   <td
                     colSpan={7}
-                    className="px-4 py-8 text-center text-gray-500"
+                    className="px-4 py-8 text-center text-txt-2"
                   >
                     Sin evoluciones registradas
                   </td>
@@ -557,7 +557,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
                 evoluciones.map((ev) => (
                   <tr
                     key={ev.id}
-                    className="hover:bg-gray-50 dark:hover:bg-gray-750"
+                    className="hover:bg-hover"
                   >
                     <td className="px-4 py-3 whitespace-nowrap">
                       {ev.fecha}
@@ -571,14 +571,14 @@ export function EvolucionClient({ userRole, userId }: Props) {
                     <td className="px-4 py-3 max-w-xs truncate">
                       {ev.procedimiento_realizado}
                     </td>
-                    <td className="px-4 py-3 max-w-xs truncate text-gray-500">
+                    <td className="px-4 py-3 max-w-xs truncate text-txt-2">
                       {ev.observaciones || "-"}
                     </td>
                     <td className="px-4 py-3 text-center">
                       {ev.firma ? (
-                        <span className="inline-flex w-6 h-6 rounded-full bg-green-100 dark:bg-green-900/30 items-center justify-center">
+                        <span className="inline-flex w-6 h-6 rounded-full bg-ok-soft items-center justify-center">
                           <svg
-                            className="w-4 h-4 text-green-600"
+                            className="w-4 h-4 text-ok"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -592,14 +592,14 @@ export function EvolucionClient({ userRole, userId }: Props) {
                           </svg>
                         </span>
                       ) : (
-                        <span className="text-gray-300">-</span>
+                        <span className="text-txt-3">-</span>
                       )}
                     </td>
                     <td className="px-4 py-3 text-center">
                       <div className="flex gap-1 justify-center">
                         <button
                           onClick={() => openViewModal(ev)}
-                          className="px-2 py-1 text-xs text-blue-600 hover:text-blue-800 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded"
+                          className="px-2 py-1 text-xs text-brand hover:text-brand hover:bg-brand-soft rounded"
                         >
                           Ver
                         </button>
@@ -607,7 +607,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
                           ev.doctor_id === userId) && (
                           <button
                             onClick={() => openEditModal(ev)}
-                            className="px-2 py-1 text-xs text-amber-600 hover:text-amber-800 hover:bg-amber-50 dark:hover:bg-amber-900/20 rounded"
+                            className="px-2 py-1 text-xs text-warn hover:text-warn hover:bg-warn-soft rounded"
                           >
                             Editar
                           </button>
@@ -624,7 +624,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
 
       {/* Pagination */}
       {selectedPatient && pagination.totalPages > 1 && (
-        <div className="flex justify-between items-center text-sm text-gray-600 dark:text-gray-400">
+        <div className="flex justify-between items-center text-sm text-txt-2">
           <span>
             Mostrando {(pagination.page - 1) * pagination.limit + 1}-
             {Math.min(pagination.page * pagination.limit, pagination.total)} de{" "}
@@ -636,7 +636,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
                 fetchEvoluciones(selectedPatient.id, pagination.page - 1)
               }
               disabled={pagination.page <= 1}
-              className="px-3 py-1 rounded border border-gray-300 dark:border-gray-600 disabled:opacity-50 hover:bg-gray-100 dark:hover:bg-gray-700"
+              className="px-3 py-1 rounded border border-bdr-strong disabled:opacity-50 hover:bg-hover"
             >
               Anterior
             </button>
@@ -645,7 +645,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
                 fetchEvoluciones(selectedPatient.id, pagination.page + 1)
               }
               disabled={pagination.page >= pagination.totalPages}
-              className="px-3 py-1 rounded border border-gray-300 dark:border-gray-600 disabled:opacity-50 hover:bg-gray-100 dark:hover:bg-gray-700"
+              className="px-3 py-1 rounded border border-bdr-strong disabled:opacity-50 hover:bg-hover"
             >
               Siguiente
             </button>
@@ -655,17 +655,17 @@ export function EvolucionClient({ userRole, userId }: Props) {
 
       {/* ======================= ADD EVOLUTION MODAL ======================= */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 m-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay">
+          <div className="bg-surface rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 m-4">
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+              <h2 className="text-xl font-bold text-txt">
                 {addStep === "form"
                   ? "Nueva Evolución"
                   : "Verificar NIP para Firmar"}
               </h2>
               <button
                 onClick={() => setShowAddModal(false)}
-                className="text-gray-400 hover:text-gray-600 text-2xl leading-none"
+                className="text-txt-3 hover:text-txt-2 text-2xl leading-none"
               >
                 &times;
               </button>
@@ -675,7 +675,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
               <>
                 {/* Treatment */}
                 <div className="mb-4">
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-txt mb-1">
                     Tratamiento *
                   </label>
                   <select
@@ -683,7 +683,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
                     onChange={(e) =>
                       handleAddTreatmentChange(e.target.value)
                     }
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 dark:text-white"
+                    className="w-full px-3 py-2 border border-bdr-strong rounded-lg text-sm bg-surface"
                   >
                     <option value="">-- Seleccionar --</option>
                     {treatments.map((t) => (
@@ -697,7 +697,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
                 {/* Etapa */}
                 {etapas.length > 0 && (
                   <div className="mb-4">
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                    <label className="block text-sm font-medium text-txt mb-1">
                       Etapa (opcional)
                     </label>
                     <select
@@ -708,7 +708,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
                           etapa_id: e.target.value,
                         }))
                       }
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 dark:text-white"
+                      className="w-full px-3 py-2 border border-bdr-strong rounded-lg text-sm bg-surface"
                     >
                       <option value="">-- Sin etapa --</option>
                       {etapas.map((et) => (
@@ -722,7 +722,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
 
                 {/* Doctor */}
                 <div className="mb-4">
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-txt mb-1">
                     Doctor *
                   </label>
                   {userRole === "doctor" ? (
@@ -730,7 +730,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
                       type="text"
                       value="(Doctor actual)"
                       disabled
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-gray-100 dark:bg-gray-700 dark:text-gray-400"
+                      className="w-full px-3 py-2 border border-bdr-strong rounded-lg text-sm bg-surface-inset text-txt-3"
                     />
                   ) : (
                     <select
@@ -741,7 +741,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
                           doctor_id: e.target.value,
                         }))
                       }
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 dark:text-white"
+                      className="w-full px-3 py-2 border border-bdr-strong rounded-lg text-sm bg-surface"
                     >
                       <option value="">-- Seleccionar doctor --</option>
                       {doctors.map((d) => (
@@ -756,7 +756,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
                 {/* Date + Time */}
                 <div className="grid grid-cols-2 gap-4 mb-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                    <label className="block text-sm font-medium text-txt mb-1">
                       Fecha
                     </label>
                     <input
@@ -765,11 +765,11 @@ export function EvolucionClient({ userRole, userId }: Props) {
                       onChange={(e) =>
                         setAddForm((f) => ({ ...f, fecha: e.target.value }))
                       }
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 dark:text-white"
+                      className="w-full px-3 py-2 border border-bdr-strong rounded-lg text-sm bg-surface"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                    <label className="block text-sm font-medium text-txt mb-1">
                       Hora
                     </label>
                     <input
@@ -778,14 +778,14 @@ export function EvolucionClient({ userRole, userId }: Props) {
                       onChange={(e) =>
                         setAddForm((f) => ({ ...f, hora: e.target.value }))
                       }
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 dark:text-white"
+                      className="w-full px-3 py-2 border border-bdr-strong rounded-lg text-sm bg-surface"
                     />
                   </div>
                 </div>
 
                 {/* Procedimiento */}
                 <div className="mb-4">
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-txt mb-1">
                     Procedimiento Realizado *
                   </label>
                   <textarea
@@ -797,13 +797,13 @@ export function EvolucionClient({ userRole, userId }: Props) {
                       }))
                     }
                     rows={3}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 dark:text-white resize-none"
+                    className="w-full px-3 py-2 border border-bdr-strong rounded-lg text-sm bg-surface resize-none"
                   />
                 </div>
 
                 {/* Observaciones */}
                 <div className="mb-6">
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-txt mb-1">
                     Observaciones
                   </label>
                   <textarea
@@ -815,7 +815,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
                       }))
                     }
                     rows={2}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 dark:text-white resize-none"
+                    className="w-full px-3 py-2 border border-bdr-strong rounded-lg text-sm bg-surface resize-none"
                   />
                 </div>
 
@@ -823,13 +823,13 @@ export function EvolucionClient({ userRole, userId }: Props) {
                 <div className="flex justify-end gap-3">
                   <button
                     onClick={() => setShowAddModal(false)}
-                    className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700"
+                    className="px-4 py-2 text-sm text-txt border border-bdr-strong rounded-lg hover:bg-hover"
                   >
                     Cancelar
                   </button>
                   <button
                     onClick={handleAddFormNext}
-                    className="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium"
+                    className="px-4 py-2 text-sm bg-brand text-txt-inv rounded-lg hover:bg-brand-hover font-medium"
                   >
                     Continuar a Firma
                   </button>
@@ -837,7 +837,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
               </>
             ) : (
               <div className="py-4">
-                <p className="text-sm text-gray-500 dark:text-gray-400 text-center mb-6">
+                <p className="text-sm text-txt-2 text-center mb-6">
                   Ingresa tu NIP de 4 dígitos para firmar la evolución
                 </p>
                 <NipPad
@@ -847,7 +847,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
                 <div className="mt-6 flex justify-center">
                   <button
                     onClick={() => setAddStep("form")}
-                    className="text-sm text-gray-500 hover:text-gray-700"
+                    className="text-sm text-txt-2 hover:text-txt"
                   >
                     Volver al formulario
                   </button>
@@ -860,15 +860,15 @@ export function EvolucionClient({ userRole, userId }: Props) {
 
       {/* ======================= VIEW EVOLUTION MODAL ======================= */}
       {showViewModal && viewEvolucion && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 m-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay">
+          <div className="bg-surface rounded-xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 m-4">
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+              <h2 className="text-xl font-bold text-txt">
                 Detalle de Evolución
               </h2>
               <button
                 onClick={() => setShowViewModal(false)}
-                className="text-gray-400 hover:text-gray-600 text-2xl leading-none"
+                className="text-txt-3 hover:text-txt-2 text-2xl leading-none"
               >
                 &times;
               </button>
@@ -877,22 +877,22 @@ export function EvolucionClient({ userRole, userId }: Props) {
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-xs text-gray-500 uppercase">Fecha</p>
-                  <p className="text-sm font-medium text-gray-900 dark:text-white">
+                  <p className="text-xs text-txt-2 uppercase">Fecha</p>
+                  <p className="text-sm font-medium text-txt">
                     {viewEvolucion.fecha}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500 uppercase">Hora</p>
-                  <p className="text-sm font-medium text-gray-900 dark:text-white">
+                  <p className="text-xs text-txt-2 uppercase">Hora</p>
+                  <p className="text-sm font-medium text-txt">
                     {viewEvolucion.hora}
                   </p>
                 </div>
               </div>
 
               <div>
-                <p className="text-xs text-gray-500 uppercase">Doctor</p>
-                <p className="text-sm font-medium text-gray-900 dark:text-white">
+                <p className="text-xs text-txt-2 uppercase">Doctor</p>
+                <p className="text-sm font-medium text-txt">
                   {viewEvolucion.doctor
                     ? `${viewEvolucion.doctor.nombre} ${viewEvolucion.doctor.apellidos}`
                     : "-"}
@@ -900,36 +900,36 @@ export function EvolucionClient({ userRole, userId }: Props) {
               </div>
 
               <div>
-                <p className="text-xs text-gray-500 uppercase">Tratamiento</p>
-                <p className="text-sm font-medium text-gray-900 dark:text-white">
+                <p className="text-xs text-txt-2 uppercase">Tratamiento</p>
+                <p className="text-sm font-medium text-txt">
                   {viewEvolucion.tratamiento?.nombre || "-"}
                 </p>
               </div>
 
               {viewEvolucion.etapa && (
                 <div>
-                  <p className="text-xs text-gray-500 uppercase">Etapa</p>
-                  <p className="text-sm font-medium text-gray-900 dark:text-white">
+                  <p className="text-xs text-txt-2 uppercase">Etapa</p>
+                  <p className="text-sm font-medium text-txt">
                     {viewEvolucion.etapa.nombre}
                   </p>
                 </div>
               )}
 
               <div>
-                <p className="text-xs text-gray-500 uppercase">
+                <p className="text-xs text-txt-2 uppercase">
                   Procedimiento Realizado
                 </p>
-                <p className="text-sm text-gray-900 dark:text-white whitespace-pre-wrap">
+                <p className="text-sm text-txt whitespace-pre-wrap">
                   {viewEvolucion.procedimiento_realizado}
                 </p>
               </div>
 
               {viewEvolucion.observaciones && (
                 <div>
-                  <p className="text-xs text-gray-500 uppercase">
+                  <p className="text-xs text-txt-2 uppercase">
                     Observaciones
                   </p>
-                  <p className="text-sm text-gray-900 dark:text-white whitespace-pre-wrap">
+                  <p className="text-sm text-txt whitespace-pre-wrap">
                     {viewEvolucion.observaciones}
                   </p>
                 </div>
@@ -937,10 +937,10 @@ export function EvolucionClient({ userRole, userId }: Props) {
 
               {viewEvolucion.firma && (
                 <div>
-                  <p className="text-xs text-gray-500 uppercase mb-2">
+                  <p className="text-xs text-txt-2 uppercase mb-2">
                     Firma
                   </p>
-                  <div className="border border-gray-200 dark:border-gray-600 rounded-lg p-2 bg-white dark:bg-gray-900">
+                  <div className="border border-bdr rounded-lg p-2 bg-surface">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={viewEvolucion.firma}
@@ -955,7 +955,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
             <div className="mt-6 flex justify-end">
               <button
                 onClick={() => setShowViewModal(false)}
-                className="px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 text-sm font-medium text-gray-700 dark:text-gray-200"
+                className="px-4 py-2 bg-surface-inset rounded-lg hover:bg-hover text-sm font-medium text-txt"
               >
                 Cerrar
               </button>
@@ -966,17 +966,17 @@ export function EvolucionClient({ userRole, userId }: Props) {
 
       {/* ======================= EDIT EVOLUTION MODAL ======================= */}
       {showEditModal && editEvolucion && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 m-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay">
+          <div className="bg-surface rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 m-4">
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+              <h2 className="text-xl font-bold text-txt">
                 {editStep === "form"
                   ? "Editar Evolución"
                   : "Verificar NIP para Firmar Edición"}
               </h2>
               <button
                 onClick={() => setShowEditModal(false)}
-                className="text-gray-400 hover:text-gray-600 text-2xl leading-none"
+                className="text-txt-3 hover:text-txt-2 text-2xl leading-none"
               >
                 &times;
               </button>
@@ -987,7 +987,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
                 {/* Etapa */}
                 {etapas.length > 0 && (
                   <div className="mb-4">
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                    <label className="block text-sm font-medium text-txt mb-1">
                       Etapa (opcional)
                     </label>
                     <select
@@ -998,7 +998,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
                           etapa_id: e.target.value,
                         }))
                       }
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 dark:text-white"
+                      className="w-full px-3 py-2 border border-bdr-strong rounded-lg text-sm bg-surface"
                     >
                       <option value="">-- Sin etapa --</option>
                       {etapas.map((et) => (
@@ -1012,7 +1012,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
 
                 {/* Procedimiento */}
                 <div className="mb-4">
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-txt mb-1">
                     Procedimiento Realizado *
                   </label>
                   <textarea
@@ -1024,13 +1024,13 @@ export function EvolucionClient({ userRole, userId }: Props) {
                       }))
                     }
                     rows={3}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 dark:text-white resize-none"
+                    className="w-full px-3 py-2 border border-bdr-strong rounded-lg text-sm bg-surface resize-none"
                   />
                 </div>
 
                 {/* Observaciones */}
                 <div className="mb-6">
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-txt mb-1">
                     Observaciones
                   </label>
                   <textarea
@@ -1042,7 +1042,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
                       }))
                     }
                     rows={2}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 dark:text-white resize-none"
+                    className="w-full px-3 py-2 border border-bdr-strong rounded-lg text-sm bg-surface resize-none"
                   />
                 </div>
 
@@ -1050,13 +1050,13 @@ export function EvolucionClient({ userRole, userId }: Props) {
                 <div className="flex justify-end gap-3">
                   <button
                     onClick={() => setShowEditModal(false)}
-                    className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700"
+                    className="px-4 py-2 text-sm text-txt border border-bdr-strong rounded-lg hover:bg-hover"
                   >
                     Cancelar
                   </button>
                   <button
                     onClick={handleEditFormNext}
-                    className="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium"
+                    className="px-4 py-2 text-sm bg-brand text-txt-inv rounded-lg hover:bg-brand-hover font-medium"
                   >
                     Continuar a Firma
                   </button>
@@ -1064,7 +1064,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
               </>
             ) : (
               <div className="py-4">
-                <p className="text-sm text-gray-500 dark:text-gray-400 text-center mb-6">
+                <p className="text-sm text-txt-2 text-center mb-6">
                   Ingresa tu NIP de 4 dígitos para firmar la edición
                 </p>
                 <NipPad
@@ -1074,7 +1074,7 @@ export function EvolucionClient({ userRole, userId }: Props) {
                 <div className="mt-6 flex justify-center">
                   <button
                     onClick={() => setEditStep("form")}
-                    className="text-sm text-gray-500 hover:text-gray-700"
+                    className="text-sm text-txt-2 hover:text-txt"
                   >
                     Volver al formulario
                   </button>

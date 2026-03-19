@@ -323,16 +323,16 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
     const val = (form as Record<string, string>)[field] || "";
     return (
       <div key={field}>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+        <label className="block text-sm font-medium text-txt mb-1">
           {label}
-          {opts?.required && <span className="text-red-500 ml-0.5">*</span>}
+          {opts?.required && <span className="text-err ml-0.5">*</span>}
         </label>
         {opts?.selectOptions ? (
           <select
             value={val}
             onChange={(e) => updateForm(field, e.target.value)}
             disabled={opts?.disabled}
-            className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 dark:text-white focus:ring-blue-500 focus:border-blue-500 disabled:opacity-50"
+            className="w-full px-3 py-2 text-sm border border-bdr-strong rounded-lg bg-surface focus:ring-focus focus:border-brand disabled:opacity-50"
           >
             <option value="">Seleccionar...</option>
             {opts.selectOptions.map((o) => (
@@ -348,7 +348,7 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
             onChange={(e) => updateForm(field, e.target.value)}
             disabled={opts?.disabled}
             placeholder={opts?.placeholder}
-            className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 dark:text-white focus:ring-blue-500 focus:border-blue-500 disabled:opacity-50"
+            className="w-full px-3 py-2 text-sm border border-bdr-strong rounded-lg bg-surface focus:ring-focus focus:border-brand disabled:opacity-50"
           />
         )}
       </div>
@@ -388,7 +388,7 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
         {renderFormField("Email", "email", { type: "email" })}
 
         <div className="sm:col-span-2">
-          <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2 mt-2">
+          <p className="text-xs font-semibold text-txt-2 uppercase tracking-wide mb-2 mt-2">
             Direccion
           </p>
         </div>
@@ -411,16 +411,16 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
       {/* Header bar */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+          <h1 className="text-2xl font-bold text-txt">
             Pacientes
           </h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+          <p className="text-sm text-txt-2 mt-1">
             {totalCount} pacientes registrados
           </p>
         </div>
         <button
           onClick={openAddModal}
-          className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-txt-inv bg-brand hover:bg-brand-hover rounded-lg transition-colors"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -433,7 +433,7 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
       <div className="mb-4">
         <div className="relative max-w-md">
           <svg
-            className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-5 h-5 text-txt-3 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -450,12 +450,12 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
             value={searchTerm}
             onChange={(e) => handleSearchChange(e.target.value)}
             placeholder="Buscar por nombre, expediente o telefono..."
-            className="w-full pl-10 pr-10 py-2.5 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 dark:text-white focus:ring-blue-500 focus:border-blue-500"
+            className="w-full pl-10 pr-10 py-2.5 text-sm border border-bdr-strong rounded-lg bg-surface focus:ring-focus focus:border-brand"
           />
           {searchTerm && (
             <button
               onClick={clearSearch}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-3 hover:text-txt-2"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -469,13 +469,13 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
       <div className="flex-1 grid grid-cols-1 xl:grid-cols-3 gap-6 min-h-0">
         {/* Patients list — 2 columns on xl */}
         <div className="xl:col-span-2 flex flex-col min-h-0">
-          <div className="flex-1 overflow-auto rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+          <div className="flex-1 overflow-auto rounded-lg border border-bdr bg-surface">
             {loading ? (
               <div className="flex items-center justify-center h-40">
-                <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                <div className="w-8 h-8 border-4 border-brand border-t-transparent rounded-full animate-spin" />
               </div>
             ) : patients.length === 0 ? (
-              <div className="flex flex-col items-center justify-center h-40 text-gray-500 dark:text-gray-400">
+              <div className="flex flex-col items-center justify-center h-40 text-txt-2">
                 <svg className="w-12 h-12 mb-2 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
                     strokeLinecap="round"
@@ -490,45 +490,45 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
               </div>
             ) : (
               <table className="w-full text-sm">
-                <thead className="bg-gray-50 dark:bg-gray-700/50 sticky top-0">
+                <thead className="bg-surface-inset sticky top-0">
                   <tr>
-                    <th className="px-4 py-3 text-left font-medium text-gray-500 dark:text-gray-400">
+                    <th className="px-4 py-3 text-left font-medium text-txt-2">
                       Expediente
                     </th>
-                    <th className="px-4 py-3 text-left font-medium text-gray-500 dark:text-gray-400">
+                    <th className="px-4 py-3 text-left font-medium text-txt-2">
                       Nombre
                     </th>
-                    <th className="px-4 py-3 text-left font-medium text-gray-500 dark:text-gray-400 hidden md:table-cell">
+                    <th className="px-4 py-3 text-left font-medium text-txt-2 hidden md:table-cell">
                       Telefono
                     </th>
-                    <th className="px-4 py-3 text-left font-medium text-gray-500 dark:text-gray-400 hidden lg:table-cell">
+                    <th className="px-4 py-3 text-left font-medium text-txt-2 hidden lg:table-cell">
                       Email
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
+                <tbody className="divide-y divide-bdr-subtle">
                   {patients.map((p) => (
                     <tr
                       key={p.id}
                       onClick={() => selectPatient(p)}
-                      className={`cursor-pointer transition-colors hover:bg-gray-50 dark:hover:bg-gray-700/50 ${
+                      className={`cursor-pointer transition-colors hover:bg-hover ${
                         selectedPatient?.id === p.id
-                          ? "bg-blue-50 dark:bg-blue-900/20"
+                          ? "bg-brand-soft"
                           : ""
                       }`}
                     >
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs text-gray-600 dark:text-gray-300">
+                          <span className="font-mono text-xs text-txt-2">
                             {p.expediente || "-"}
                           </span>
                           {p.primera_cita && (
-                            <span className="inline-block px-1.5 py-0.5 text-[10px] font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 rounded">
+                            <span className="inline-block px-1.5 py-0.5 text-[10px] font-medium bg-ok-soft text-ok-text rounded">
                               Nuevo
                             </span>
                           )}
                           {p.datos_desactualizados && (
-                            <span className="inline-block px-1.5 py-0.5 text-[10px] font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 rounded">
+                            <span className="inline-block px-1.5 py-0.5 text-[10px] font-medium bg-warn-soft text-warn-text rounded">
                               Actualizar
                             </span>
                           )}
@@ -536,18 +536,18 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center text-xs font-semibold text-blue-700 dark:text-blue-300 flex-shrink-0">
+                          <div className="w-8 h-8 rounded-full bg-brand-soft flex items-center justify-center text-xs font-semibold text-brand flex-shrink-0">
                             {getInitials(p.nombre, p.apellidos)}
                           </div>
-                          <span className="font-medium text-gray-900 dark:text-white truncate">
+                          <span className="font-medium text-txt truncate">
                             {p.nombre} {p.apellidos}
                           </span>
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-gray-600 dark:text-gray-300 hidden md:table-cell">
+                      <td className="px-4 py-3 text-txt-2 hidden md:table-cell">
                         {p.telefono_principal || "-"}
                       </td>
-                      <td className="px-4 py-3 text-gray-600 dark:text-gray-300 hidden lg:table-cell truncate max-w-[200px]">
+                      <td className="px-4 py-3 text-txt-2 hidden lg:table-cell truncate max-w-[200px]">
                         {p.email || "-"}
                       </td>
                     </tr>
@@ -559,7 +559,7 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
 
           {/* Pagination */}
           <div className="flex items-center justify-between mt-4 text-sm">
-            <span className="text-gray-500 dark:text-gray-400">
+            <span className="text-txt-2">
               {totalCount > 0
                 ? `Mostrando ${rangeStart} a ${rangeEnd} de ${totalCount} resultados`
                 : "Sin resultados"}
@@ -568,17 +568,17 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
               <button
                 onClick={() => goPage(currentPage - 1)}
                 disabled={currentPage <= 1}
-                className="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="px-3 py-1.5 rounded-lg border border-bdr-strong text-txt hover:bg-hover disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 Anterior
               </button>
-              <span className="flex items-center px-3 text-gray-600 dark:text-gray-400">
+              <span className="flex items-center px-3 text-txt-2">
                 {currentPage} / {totalPages}
               </span>
               <button
                 onClick={() => goPage(currentPage + 1)}
                 disabled={currentPage >= totalPages}
-                className="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="px-3 py-1.5 rounded-lg border border-bdr-strong text-txt hover:bg-hover disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 Siguiente
               </button>
@@ -589,11 +589,11 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
         {/* Detail panel — right column on xl */}
         <div className="xl:col-span-1">
           {selectedPatient ? (
-            <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 sticky top-0 overflow-y-auto max-h-[calc(100vh-12rem)]">
+            <div className="rounded-lg border border-bdr bg-surface p-6 sticky top-0 overflow-y-auto max-h-[calc(100vh-12rem)]">
               {/* Close button */}
               <button
                 onClick={() => setSelectedPatient(null)}
-                className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                className="absolute top-4 right-4 text-txt-3 hover:text-txt-2"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -602,15 +602,15 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
 
               {/* Avatar + name */}
               <div className="flex items-center gap-4 mb-6">
-                <div className="w-14 h-14 rounded-full bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center text-lg font-bold text-blue-700 dark:text-blue-300">
+                <div className="w-14 h-14 rounded-full bg-brand-soft flex items-center justify-center text-lg font-bold text-brand">
                   {getInitials(selectedPatient.nombre, selectedPatient.apellidos)}
                 </div>
                 <div>
-                  <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+                  <h2 className="text-lg font-semibold text-txt">
                     {selectedPatient.nombre} {selectedPatient.apellidos}
                   </h2>
                   {selectedPatient.expediente && (
-                    <span className="text-xs text-gray-500 dark:text-gray-400 font-mono">
+                    <span className="text-xs text-txt-2 font-mono">
                       Exp: {selectedPatient.expediente}
                     </span>
                   )}
@@ -619,7 +619,7 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
 
               {/* Personal info */}
               <div className="mb-5">
-                <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
+                <h3 className="text-xs font-semibold text-txt-2 uppercase tracking-wide mb-3">
                   Informacion personal
                 </h3>
                 <div className="space-y-2 text-sm">
@@ -654,7 +654,7 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
 
               {/* Contact */}
               <div className="mb-5">
-                <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
+                <h3 className="text-xs font-semibold text-txt-2 uppercase tracking-wide mb-3">
                   Contacto
                 </h3>
                 <div className="space-y-2 text-sm">
@@ -675,10 +675,10 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
 
               {/* Address */}
               <div className="mb-6">
-                <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
+                <h3 className="text-xs font-semibold text-txt-2 uppercase tracking-wide mb-3">
                   Direccion
                 </h3>
-                <p className="text-sm text-gray-700 dark:text-gray-300">
+                <p className="text-sm text-txt">
                   {formatDireccion(selectedPatient)}
                 </p>
               </div>
@@ -687,20 +687,20 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
               <div className="flex flex-col gap-2">
                 <button
                   onClick={openEditModal}
-                  className="w-full px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
+                  className="w-full px-4 py-2 text-sm font-medium text-txt-inv bg-brand hover:bg-brand-hover rounded-lg transition-colors"
                 >
                   Editar
                 </button>
                 <button
                   disabled
-                  className="w-full px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full px-4 py-2 text-sm font-medium text-txt border border-bdr-strong rounded-lg hover:bg-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Ver Citas
                 </button>
               </div>
             </div>
           ) : (
-            <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 h-60">
+            <div className="rounded-lg border border-bdr bg-surface p-6 flex flex-col items-center justify-center text-txt-3 h-60">
               <svg className="w-12 h-12 mb-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
@@ -719,18 +719,18 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
           <div
-            className="absolute inset-0 bg-black/50"
+            className="absolute inset-0 bg-overlay"
             onClick={() => !saving && setShowAddModal(false)}
           />
-          <div className="relative w-full max-w-2xl max-h-[90vh] mx-4 bg-white dark:bg-gray-800 rounded-xl shadow-2xl flex flex-col">
+          <div className="relative w-full max-w-2xl max-h-[90vh] mx-4 bg-surface rounded-xl shadow-2xl flex flex-col">
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-bdr">
+              <h2 className="text-lg font-semibold text-txt">
                 Nuevo paciente
               </h2>
               <button
                 onClick={() => !saving && setShowAddModal(false)}
-                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                className="text-txt-3 hover:text-txt-2"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -742,18 +742,18 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
               {renderPatientForm()}
             </div>
             {/* Footer */}
-            <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-gray-200 dark:border-gray-700">
+            <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-bdr">
               <button
                 onClick={() => setShowAddModal(false)}
                 disabled={saving}
-                className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors disabled:opacity-50"
+                className="px-4 py-2 text-sm font-medium text-txt border border-bdr-strong rounded-lg hover:bg-hover transition-colors disabled:opacity-50"
               >
                 Cancelar
               </button>
               <button
                 onClick={handleAdd}
                 disabled={saving}
-                className="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors disabled:opacity-50 inline-flex items-center gap-2"
+                className="px-4 py-2 text-sm font-medium text-txt-inv bg-brand hover:bg-brand-hover rounded-lg transition-colors disabled:opacity-50 inline-flex items-center gap-2"
               >
                 {saving && (
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -769,18 +769,18 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
       {showEditModal && selectedPatient && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
           <div
-            className="absolute inset-0 bg-black/50"
+            className="absolute inset-0 bg-overlay"
             onClick={() => !saving && setShowEditModal(false)}
           />
-          <div className="relative w-full max-w-2xl max-h-[90vh] mx-4 bg-white dark:bg-gray-800 rounded-xl shadow-2xl flex flex-col">
+          <div className="relative w-full max-w-2xl max-h-[90vh] mx-4 bg-surface rounded-xl shadow-2xl flex flex-col">
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-bdr">
+              <h2 className="text-lg font-semibold text-txt">
                 Editar paciente
               </h2>
               <button
                 onClick={() => !saving && setShowEditModal(false)}
-                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                className="text-txt-3 hover:text-txt-2"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -792,18 +792,18 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
               {renderPatientForm()}
             </div>
             {/* Footer */}
-            <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-gray-200 dark:border-gray-700">
+            <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-bdr">
               <button
                 onClick={() => setShowEditModal(false)}
                 disabled={saving}
-                className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors disabled:opacity-50"
+                className="px-4 py-2 text-sm font-medium text-txt border border-bdr-strong rounded-lg hover:bg-hover transition-colors disabled:opacity-50"
               >
                 Cancelar
               </button>
               <button
                 onClick={handleEdit}
                 disabled={saving}
-                className="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors disabled:opacity-50 inline-flex items-center gap-2"
+                className="px-4 py-2 text-sm font-medium text-txt-inv bg-brand hover:bg-brand-hover rounded-lg transition-colors disabled:opacity-50 inline-flex items-center gap-2"
               >
                 {saving && (
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -825,8 +825,8 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
 function DetailRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between">
-      <span className="text-gray-500 dark:text-gray-400">{label}</span>
-      <span className="text-gray-900 dark:text-white font-medium text-right max-w-[60%] truncate">
+      <span className="text-txt-2">{label}</span>
+      <span className="text-txt font-medium text-right max-w-[60%] truncate">
         {value}
       </span>
     </div>

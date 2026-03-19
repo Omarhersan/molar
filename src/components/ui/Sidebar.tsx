@@ -37,24 +37,24 @@ export function Sidebar({ role, orgName = "Molar" }: SidebarProps) {
   return (
     <>
       <nav
-        className={`flex flex-col h-full bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 transition-all duration-300 overflow-y-auto fixed inset-y-0 left-0 z-50 shadow-xl md:shadow-none sidebar-hover-expand ${
+        className={`flex flex-col h-full bg-surface border-r border-bdr transition-all duration-300 overflow-y-auto fixed inset-y-0 left-0 z-50 shadow-xl md:shadow-none sidebar-hover-expand ${
           mobileOpen ? "w-64 translate-x-0" : "w-64 -translate-x-full md:translate-x-0"
         }`}
       >
         {/* Header */}
-        <div className="flex items-center px-4 py-4 border-b border-gray-200 dark:border-gray-700 h-16 md:h-20 overflow-hidden">
+        <div className="flex items-center px-4 py-4 border-b border-bdr h-16 md:h-20 overflow-hidden">
           <div className="flex items-center gap-3 w-full">
-            <div className="h-8 w-8 md:h-10 md:w-10 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white font-bold text-lg shrink-0">
+            <div className="h-8 w-8 md:h-10 md:w-10 rounded-lg bg-gradient-to-br from-brand to-brand-hover flex items-center justify-center text-txt-inv font-bold text-lg shrink-0">
               M
             </div>
-            <h1 className="sidebar-title text-lg font-bold text-gray-800 dark:text-white tracking-wide whitespace-nowrap opacity-100 transition-opacity duration-300">
+            <h1 className="sidebar-title text-lg font-bold text-txt tracking-wide whitespace-nowrap opacity-100 transition-opacity duration-300">
               {orgName}
             </h1>
             <button
               onClick={() => setMobileOpen(false)}
-              className="md:hidden ml-auto p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition shrink-0"
+              className="md:hidden ml-auto p-2 rounded-md hover:bg-hover transition shrink-0"
             >
-              <svg className="w-5 h-5 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-txt-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 12L6 6" />
               </svg>
             </button>
@@ -73,12 +73,12 @@ export function Sidebar({ role, orgName = "Molar" }: SidebarProps) {
                     onClick={() => setMobileOpen(false)}
                     className={`flex items-center gap-3 px-3 py-3 rounded-lg transition-all duration-200 relative overflow-hidden whitespace-nowrap ${
                       isActive
-                        ? "bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-medium"
-                        : "text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white"
+                        ? "bg-brand-soft text-brand font-medium"
+                        : "text-txt hover:bg-hover hover:text-txt"
                     }`}
                   >
                     {isActive && (
-                      <span className="absolute left-0 top-0 bottom-0 w-1.5 bg-blue-600 dark:bg-blue-500 rounded-r-md" />
+                      <span className="absolute left-0 top-0 bottom-0 w-1.5 bg-brand rounded-r-md" />
                     )}
                     <div className="shrink-0 flex justify-center w-8">
                       <ModuleIcon name={m.icon} size={24} active={isActive} />
@@ -94,11 +94,11 @@ export function Sidebar({ role, orgName = "Molar" }: SidebarProps) {
         </div>
 
         {/* Logout */}
-        <div className="h-14 flex items-center px-4 border-t border-gray-200 dark:border-gray-700">
+        <div className="h-14 flex items-center px-4 border-t border-bdr">
           <button
             onClick={handleLogout}
             disabled={loggingOut}
-            className={`flex items-center gap-3 px-3 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition w-full overflow-hidden whitespace-nowrap ${
+            className={`flex items-center gap-3 px-3 py-3 rounded-lg text-txt hover:text-err hover:bg-err-soft transition w-full overflow-hidden whitespace-nowrap ${
               loggingOut ? "opacity-50 pointer-events-none" : ""
             }`}
           >
@@ -117,19 +117,19 @@ export function Sidebar({ role, orgName = "Molar" }: SidebarProps) {
       {/* Mobile overlay */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 bg-black/50 z-40 md:hidden"
+          className="fixed inset-0 bg-overlay z-40 md:hidden"
           onClick={() => setMobileOpen(false)}
         />
       )}
 
-      {/* Mobile open button (rendered separately, used by Header) */}
+      {/* Mobile open button */}
       <button
         id="openSidebar"
         onClick={() => setMobileOpen(true)}
-        className="md:hidden fixed top-4 left-4 z-30 p-2 bg-white dark:bg-gray-800 rounded-md shadow-md border border-gray-200 dark:border-gray-700"
+        className="md:hidden fixed top-4 left-4 z-30 p-2 bg-surface rounded-md shadow-md border border-bdr"
         aria-label="Abrir men\u00fa"
       >
-        <svg className="w-6 h-6 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="w-6 h-6 text-txt-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
         </svg>
       </button>

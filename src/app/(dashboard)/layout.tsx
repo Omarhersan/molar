@@ -28,7 +28,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     : "U";
 
   return (
-    <div className="h-full flex overflow-hidden bg-gray-50 dark:bg-gray-900 dark:text-white">
+    <div className="h-full flex overflow-hidden bg-page text-txt">
       <Sidebar role={session.role} />
       <div className="flex-1 flex flex-col w-full md:ml-20 transition-all duration-300">
         <Header userName={userName} userRole={userRole} userInitials={userInitials} />

@@ -1,5 +1,207 @@
 @import "tailwindcss";
 
+/* ========== Design Tokens — Molar ========== */
+:root {
+  /* Surfaces */
+  --bg-page: #fafaf9;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f5f5f4;
+  --bg-inset: #fafaf9;
+  --bg-overlay: rgba(0, 0, 0, 0.5);
+
+  /* Text */
+  --text-primary: #1c1917;
+  --text-secondary: #78716c;
+  --text-tertiary: #a8a29e;
+  --text-inverse: #ffffff;
+
+  /* Borders */
+  --border: #e7e5e4;
+  --border-subtle: #f5f5f4;
+  --border-strong: #d6d3d1;
+
+  /* Brand */
+  --primary: #0d9488;
+  --primary-hover: #0f766e;
+  --primary-soft: #f0fdfa;
+  --primary-soft-hover: #ccfbf1;
+  --primary-soft-text: #0f766e;
+  --primary-text: #0d9488;
+
+  /* Status: Success */
+  --success: #16a34a;
+  --success-soft: #f0fdf4;
+  --success-soft-text: #15803d;
+  --success-border: #bbf7d0;
+
+  /* Status: Error */
+  --error: #dc2626;
+  --error-soft: #fef2f2;
+  --error-soft-text: #b91c1c;
+  --error-border: #fecaca;
+
+  /* Status: Warning */
+  --warning: #d97706;
+  --warning-soft: #fffbeb;
+  --warning-soft-text: #92400e;
+  --warning-border: #fde68a;
+
+  /* Status: Info */
+  --info: #2563eb;
+  --info-soft: #eff6ff;
+  --info-soft-text: #1d4ed8;
+  --info-border: #bfdbfe;
+
+  /* Interactive */
+  --hover-bg: #f5f5f4;
+  --focus-ring: rgba(13, 148, 136, 0.5);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+@theme {
+  /* Fonts */
+  --font-sans: var(--font-sans, "DM Sans", ui-sans-serif, system-ui, sans-serif);
+  --font-heading: var(--font-heading, "Outfit", ui-sans-serif, system-ui, sans-serif);
+  --font-mono: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+
+  /* Surfaces */
+  --color-page: var(--bg-page);
+  --color-surface: var(--bg-card);
+  --color-surface-hover: var(--bg-card-hover);
+  --color-surface-inset: var(--bg-inset);
+  --color-overlay: var(--bg-overlay);
+
+  /* Text */
+  --color-txt: var(--text-primary);
+  --color-txt-2: var(--text-secondary);
+  --color-txt-3: var(--text-tertiary);
+  --color-txt-inv: var(--text-inverse);
+
+  /* Borders */
+  --color-bdr: var(--border);
+  --color-bdr-subtle: var(--border-subtle);
+  --color-bdr-strong: var(--border-strong);
+
+  /* Brand */
+  --color-brand: var(--primary);
+  --color-brand-hover: var(--primary-hover);
+  --color-brand-soft: var(--primary-soft);
+  --color-brand-soft-hover: var(--primary-soft-hover);
+  --color-brand-soft-text: var(--primary-soft-text);
+
+  /* Status: Success */
+  --color-ok: var(--success);
+  --color-ok-soft: var(--success-soft);
+  --color-ok-text: var(--success-soft-text);
+  --color-ok-border: var(--success-border);
+
+  /* Status: Error */
+  --color-err: var(--error);
+  --color-err-soft: var(--error-soft);
+  --color-err-text: var(--error-soft-text);
+  --color-err-border: var(--error-border);
+
+  /* Status: Warning */
+  --color-warn: var(--warning);
+  --color-warn-soft: var(--warning-soft);
+  --color-warn-text: var(--warning-soft-text);
+  --color-warn-border: var(--warning-border);
+
+  /* Status: Info */
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-info-text: var(--info-soft-text);
+  --color-info-border: var(--info-border);
+
+  /* Interactive */
+  --color-hover: var(--hover-bg);
+  --color-focus: var(--focus-ring);
+}
+
+/* ========== Shadow Utilities ========== */
+.shadow-theme-sm { box-shadow: var(--shadow-sm); }
+.shadow-theme-md { box-shadow: var(--shadow-md); }
+.shadow-theme-lg { box-shadow: var(--shadow-lg); }
+
+/* ========== Agenda Grid ========== */
+.agenda-grid {
+  --grid-border: var(--border);
+  --grid-bg: var(--bg-card);
+  --grid-header-bg: var(--bg-inset);
+  --grid-alt-row: color-mix(in srgb, var(--bg-inset) 40%, transparent);
+  --grid-hover: color-mix(in srgb, var(--primary-soft) 50%, transparent);
+  --grid-slot-accent: var(--primary);
+}
+
+/* Row zebra striping */
+.calendar-row:nth-child(even) {
+  background-color: var(--grid-alt-row);
+}
+.calendar-row:hover {
+  background-color: var(--grid-hover);
+}
+
+/* Current time indicator */
+.current-time-marker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--primary);
+  z-index: 35;
+  pointer-events: none;
+}
+.current-time-marker::before {
+  content: '';
+  position: absolute;
+  left: 76px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  background: var(--primary);
+  border-radius: 50%;
+}
+
+/* ========== Appointment Cards ========== */
+.appointment-card {
+  border-left-width: 3px;
+  backdrop-filter: blur(4px);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.appointment-card:hover {
+  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+  transform: translateY(-1px);
+}
+
+/* Card entrance animation */
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.appointment-card {
+  animation: card-in 0.25s ease-out both;
+}
+
+/* ========== Modal Animations ========== */
+@keyframes modal-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modal-content-in {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.modal-overlay {
+  animation: modal-overlay-in 0.2s ease-out;
+}
+.modal-content {
+  animation: modal-content-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 /* ========== Toast Animation ========== */
 @keyframes slide-in {
   from { transform: translateX(100%); opacity: 0; }
@@ -45,73 +247,40 @@
   border-color: var(--color-ortodoncia, #60a5fa) !important;
   color: #1e3a8a !important;
 }
-.dark .treatment-ortodoncia {
-  background-color: var(--color-ortodoncia, #1e3a8a) !important;
-  color: #e0f2fe !important;
-}
 .treatment-limpieza {
   background-color: var(--color-limpieza, #99f6e4) !important;
   border-color: var(--color-limpieza, #2dd4bf) !important;
   color: #0f766e !important;
-}
-.dark .treatment-limpieza {
-  background-color: var(--color-limpieza, #134e4a) !important;
-  color: #ccfbf1 !important;
 }
 .treatment-resina {
   background-color: var(--color-resina, #fde68a) !important;
   border-color: var(--color-resina, #fbbf24) !important;
   color: #78350f !important;
 }
-.dark .treatment-resina {
-  background-color: var(--color-resina, #78350f) !important;
-  color: #fef3c7 !important;
-}
 .treatment-extraccion {
   background-color: var(--color-extraccion, #fecaca) !important;
   border-color: var(--color-extraccion, #f87171) !important;
   color: #7f1d1d !important;
-}
-.dark .treatment-extraccion {
-  background-color: var(--color-extraccion, #7f1d1d) !important;
-  color: #fee2e2 !important;
 }
 .treatment-endodoncia {
   background-color: var(--color-endodoncia, #e9d5ff) !important;
   border-color: var(--color-endodoncia, #c084fc) !important;
   color: #581c87 !important;
 }
-.dark .treatment-endodoncia {
-  background-color: var(--color-endodoncia, #581c87) !important;
-  color: #f3e8ff !important;
-}
 .treatment-implante {
   background-color: var(--color-implante, #c7d2fe) !important;
   border-color: var(--color-implante, #818cf8) !important;
   color: #312e81 !important;
-}
-.dark .treatment-implante {
-  background-color: var(--color-implante, #312e81) !important;
-  color: #e0e7ff !important;
 }
 .treatment-consulta {
   background-color: var(--color-consulta, #bbf7d0) !important;
   border-color: var(--color-consulta, #4ade80) !important;
   color: #14532d !important;
 }
-.dark .treatment-consulta {
-  background-color: var(--color-consulta, #14532d) !important;
-  color: #dcfce7 !important;
-}
 .treatment-default {
-  background-color: var(--color-default, #f3f4f6) !important;
-  color: #374151 !important;
-  border-color: #d1d5db !important;
-}
-.dark .treatment-default {
-  background-color: #374151 !important;
-  color: #f3f4f6 !important;
-  border-color: #4b5563 !important;
+  background-color: var(--color-default, #f5f5f4) !important;
+  color: #44403c !important;
+  border-color: #d6d3d1 !important;
 }
 
 /* ========== Treatment Status Colors ========== */
@@ -138,19 +307,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background-color: rgba(156, 163, 175, 0.5);
+  background-color: rgba(120, 113, 108, 0.35);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(156, 163, 175, 0.8);
-}
-
-/* ========== Dark Mode Scrollbar ========== */
-.dark ::-webkit-scrollbar-thumb {
-  background-color: rgba(75, 85, 99, 0.5);
-}
-.dark ::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(75, 85, 99, 0.8);
+  background-color: rgba(120, 113, 108, 0.6);
 }
 
 /* ========== Print Styles ========== */
@@ -171,8 +332,8 @@
 .spinner {
   width: 1.5rem;
   height: 1.5rem;
-  border: 3px solid rgba(59, 130, 246, 0.2);
-  border-top-color: #3b82f6;
+  border: 3px solid color-mix(in srgb, var(--primary) 20%, transparent);
+  border-top-color: var(--primary);
   border-radius: 50%;
   animation: spin 0.6s linear infinite;
 }
@@ -182,6 +343,6 @@
   outline: none;
 }
 .focus-ring:focus-visible {
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+  box-shadow: 0 0 0 2px var(--focus-ring);
   border-radius: 0.375rem;
 }

@@ -95,11 +95,11 @@ function formatDate(dateStr?: string): string {
 }
 
 const STATUS_STYLES: Record<string, string> = {
-  pendiente: "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
-  en_proceso: "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400",
-  completado: "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400",
-  cancelado: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400",
-  suspendido: "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400",
+  pendiente: "bg-warn-soft text-warn-text",
+  en_proceso: "bg-info-soft text-info-text",
+  completado: "bg-ok-soft text-ok-text",
+  cancelado: "bg-err-soft text-err-text",
+  suspendido: "bg-purple-100 text-purple-700",
 };
 
 const STATUS_LABELS: Record<string, string> = {
@@ -189,7 +189,7 @@ export function PatientClinicalClient({ patient, treatments, doctorId }: Props) 
       <div>
         <a
           href="/doctor/patient"
-          className="inline-flex items-center gap-1 text-sm text-blue-600 hover:text-blue-700 dark:text-blue-400 mb-3"
+          className="inline-flex items-center gap-1 text-sm text-brand hover:text-brand mb-3"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -197,17 +197,17 @@ export function PatientClinicalClient({ patient, treatments, doctorId }: Props) 
           Volver a busqueda
         </a>
 
-        <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5">
+        <div className="rounded-lg border border-bdr bg-surface p-5">
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-full bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center text-lg font-bold text-blue-700 dark:text-blue-300">
+            <div className="w-14 h-14 rounded-full bg-brand-soft flex items-center justify-center text-lg font-bold text-brand">
               {patient.nombre?.charAt(0) || ""}
               {patient.apellidos?.charAt(0) || ""}
             </div>
             <div className="flex-1">
-              <h1 className="text-xl font-bold text-gray-900 dark:text-white">
+              <h1 className="text-xl font-bold text-txt">
                 {patient.nombre} {patient.apellidos}
               </h1>
-              <div className="flex flex-wrap gap-4 mt-1 text-sm text-gray-500 dark:text-gray-400">
+              <div className="flex flex-wrap gap-4 mt-1 text-sm text-txt-2">
                 {patient.expediente && (
                   <span className="font-mono">Exp: {patient.expediente}</span>
                 )}
@@ -228,8 +228,8 @@ export function PatientClinicalClient({ patient, treatments, doctorId }: Props) 
       {/* Medical Alerts */}
       {(activeAlerts.length > 0 ||
         (antecedentes?.alergias && antecedentes.alergias.trim())) && (
-        <div className="rounded-lg border-l-4 border-red-500 bg-red-50 dark:bg-red-900/20 p-4">
-          <h3 className="text-sm font-semibold text-red-700 dark:text-red-400 mb-2 flex items-center gap-2">
+        <div className="rounded-lg border-l-4 border-err bg-err-soft p-4">
+          <h3 className="text-sm font-semibold text-err-text mb-2 flex items-center gap-2">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 strokeLinecap="round"
@@ -244,13 +244,13 @@ export function PatientClinicalClient({ patient, treatments, doctorId }: Props) 
             {activeAlerts.map((alert) => (
               <span
                 key={alert.key}
-                className="inline-block px-2.5 py-1 text-xs font-medium bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300 rounded-full"
+                className="inline-block px-2.5 py-1 text-xs font-medium bg-err-soft text-err-text rounded-full"
               >
                 {alert.label}
               </span>
             ))}
             {antecedentes?.alergias && antecedentes.alergias.trim() && (
-              <span className="inline-block px-2.5 py-1 text-xs font-medium bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300 rounded-full">
+              <span className="inline-block px-2.5 py-1 text-xs font-medium bg-orange-100 text-orange-700 rounded-full">
                 Alergias: {antecedentes.alergias}
               </span>
             )}
@@ -260,12 +260,12 @@ export function PatientClinicalClient({ patient, treatments, doctorId }: Props) 
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Active Treatments */}
-        <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5">
-          <h2 className="text-sm font-semibold text-gray-900 dark:text-white mb-4">
+        <div className="rounded-lg border border-bdr bg-surface p-5">
+          <h2 className="text-sm font-semibold text-txt mb-4">
             Tratamientos activos ({activeTreatments.length})
           </h2>
           {activeTreatments.length === 0 ? (
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+            <p className="text-sm text-txt-2">
               Sin tratamientos activos
             </p>
           ) : (
@@ -279,10 +279,10 @@ export function PatientClinicalClient({ patient, treatments, doctorId }: Props) 
                 return (
                   <div
                     key={tx.id}
-                    className="p-3 rounded-lg border border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/30"
+                    className="p-3 rounded-lg border border-bdr-subtle bg-surface-inset"
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-medium text-gray-900 dark:text-white">
+                      <span className="text-sm font-medium text-txt">
                         {tx.nombre || tx.tipo || "Tratamiento"}
                       </span>
                       <span
@@ -294,27 +294,27 @@ export function PatientClinicalClient({ patient, treatments, doctorId }: Props) 
                       </span>
                     </div>
                     {tx.doctor && (
-                      <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
+                      <p className="text-xs text-txt-2 mb-2">
                         Dr. {tx.doctor.nombre} {tx.doctor.apellidos?.split(" ")[0] || ""}
                       </p>
                     )}
                     {tx.etapas_total && tx.etapas_total > 0 && (
                       <div>
-                        <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 mb-1">
+                        <div className="flex justify-between text-xs text-txt-2 mb-1">
                           <span>Progreso</span>
                           <span>
                             {tx.etapas_completadas || 0}/{tx.etapas_total}
                           </span>
                         </div>
-                        <div className="w-full h-2 bg-gray-200 dark:bg-gray-600 rounded-full overflow-hidden">
+                        <div className="w-full h-2 bg-bdr rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-blue-500 rounded-full transition-all duration-300"
+                            className="h-full bg-brand rounded-full transition-all duration-300"
                             style={{ width: `${progress}%` }}
                           />
                         </div>
                       </div>
                     )}
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+                    <p className="text-xs text-txt-2 mt-2">
                       Inicio: {formatDate(tx.created_at)}
                     </p>
                   </div>
@@ -325,8 +325,8 @@ export function PatientClinicalClient({ patient, treatments, doctorId }: Props) 
 
           {/* Completed treatments summary */}
           {completedTreatments.length > 0 && (
-            <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-              <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">
+            <div className="mt-4 pt-4 border-t border-bdr">
+              <p className="text-xs font-medium text-txt-2 uppercase tracking-wide mb-2">
                 Completados ({completedTreatments.length})
               </p>
               <div className="space-y-1">
@@ -335,16 +335,16 @@ export function PatientClinicalClient({ patient, treatments, doctorId }: Props) 
                     key={tx.id}
                     className="flex items-center justify-between text-sm"
                   >
-                    <span className="text-gray-600 dark:text-gray-300">
+                    <span className="text-txt-2">
                       {tx.nombre || tx.tipo || "Tratamiento"}
                     </span>
-                    <span className="text-xs text-gray-500 dark:text-gray-400">
+                    <span className="text-xs text-txt-2">
                       {formatDate(tx.created_at)}
                     </span>
                   </div>
                 ))}
                 {completedTreatments.length > 5 && (
-                  <p className="text-xs text-gray-400 dark:text-gray-500">
+                  <p className="text-xs text-txt-3">
                     +{completedTreatments.length - 5} mas
                   </p>
                 )}
@@ -354,14 +354,14 @@ export function PatientClinicalClient({ patient, treatments, doctorId }: Props) 
         </div>
 
         {/* Evolutions */}
-        <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5">
+        <div className="rounded-lg border border-bdr bg-surface p-5">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-sm font-semibold text-gray-900 dark:text-white">
+            <h2 className="text-sm font-semibold text-txt">
               Evoluciones recientes
             </h2>
             <a
               href={`/evolucion?paciente_id=${patient.id}`}
-              className="text-xs text-blue-600 hover:text-blue-700 dark:text-blue-400 font-medium"
+              className="text-xs text-brand hover:text-brand font-medium"
             >
               + Agregar evolucion
             </a>
@@ -369,10 +369,10 @@ export function PatientClinicalClient({ patient, treatments, doctorId }: Props) 
 
           {loadingEvos ? (
             <div className="flex items-center justify-center h-20">
-              <div className="w-6 h-6 border-3 border-blue-500 border-t-transparent rounded-full animate-spin" />
+              <div className="w-6 h-6 border-3 border-brand border-t-transparent rounded-full animate-spin" />
             </div>
           ) : evolutions.length === 0 ? (
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+            <p className="text-sm text-txt-2">
               Sin evoluciones registradas
             </p>
           ) : (
@@ -380,12 +380,12 @@ export function PatientClinicalClient({ patient, treatments, doctorId }: Props) 
               {evolutions.map((evo) => (
                 <div
                   key={evo.id}
-                  className="p-3 rounded-lg border border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/30"
+                  className="p-3 rounded-lg border border-bdr-subtle bg-surface-inset"
                 >
-                  <p className="text-sm text-gray-900 dark:text-white whitespace-pre-wrap">
+                  <p className="text-sm text-txt whitespace-pre-wrap">
                     {evo.descripcion}
                   </p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+                  <p className="text-xs text-txt-2 mt-2">
                     {formatDate(evo.created_at)}
                   </p>
                 </div>
@@ -396,23 +396,23 @@ export function PatientClinicalClient({ patient, treatments, doctorId }: Props) 
       </div>
 
       {/* Full Medical History (Antecedentes) */}
-      <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5">
-        <h2 className="text-sm font-semibold text-gray-900 dark:text-white mb-4">
+      <div className="rounded-lg border border-bdr bg-surface p-5">
+        <h2 className="text-sm font-semibold text-txt mb-4">
           Antecedentes medicos completos
         </h2>
         {loadingAnt ? (
           <div className="flex items-center justify-center h-20">
-            <div className="w-6 h-6 border-3 border-blue-500 border-t-transparent rounded-full animate-spin" />
+            <div className="w-6 h-6 border-3 border-brand border-t-transparent rounded-full animate-spin" />
           </div>
         ) : !antecedentes ? (
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+          <p className="text-sm text-txt-2">
             Sin antecedentes registrados
           </p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Conditions checklist */}
             <div>
-              <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
+              <h3 className="text-xs font-semibold text-txt-2 uppercase tracking-wide mb-3">
                 Condiciones
               </h3>
               <div className="space-y-2">
@@ -421,13 +421,13 @@ export function PatientClinicalClient({ patient, treatments, doctorId }: Props) 
                     <div
                       className={`w-4 h-4 rounded border flex items-center justify-center ${
                         antecedentes[cond.key]
-                          ? "bg-red-100 border-red-400 dark:bg-red-900/40 dark:border-red-600"
-                          : "border-gray-300 dark:border-gray-600"
+                          ? "bg-err-soft border-err"
+                          : "border-bdr-strong"
                       }`}
                     >
                       {Boolean(antecedentes[cond.key]) && (
                         <svg
-                          className="w-3 h-3 text-red-600 dark:text-red-400"
+                          className="w-3 h-3 text-err"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -444,8 +444,8 @@ export function PatientClinicalClient({ patient, treatments, doctorId }: Props) 
                     <span
                       className={
                         antecedentes[cond.key]
-                          ? "text-red-700 dark:text-red-400 font-medium"
-                          : "text-gray-600 dark:text-gray-300"
+                          ? "text-err-text font-medium"
+                          : "text-txt-2"
                       }
                     >
                       {cond.label}
@@ -457,29 +457,29 @@ export function PatientClinicalClient({ patient, treatments, doctorId }: Props) 
 
             {/* Text fields */}
             <div>
-              <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
+              <h3 className="text-xs font-semibold text-txt-2 uppercase tracking-wide mb-3">
                 Detalles
               </h3>
               <div className="space-y-3 text-sm">
                 <div>
-                  <span className="text-gray-500 dark:text-gray-400 text-xs">Alergias</span>
-                  <p className="text-gray-900 dark:text-white">
+                  <span className="text-txt-2 text-xs">Alergias</span>
+                  <p className="text-txt">
                     {antecedentes.alergias || "Ninguna reportada"}
                   </p>
                 </div>
                 <div>
-                  <span className="text-gray-500 dark:text-gray-400 text-xs">
+                  <span className="text-txt-2 text-xs">
                     Enfermedades cronicas
                   </span>
-                  <p className="text-gray-900 dark:text-white">
+                  <p className="text-txt">
                     {antecedentes.enfermedades_cronicas || "Ninguna reportada"}
                   </p>
                 </div>
                 <div>
-                  <span className="text-gray-500 dark:text-gray-400 text-xs">
+                  <span className="text-txt-2 text-xs">
                     Medicamentos actuales
                   </span>
-                  <p className="text-gray-900 dark:text-white">
+                  <p className="text-txt">
                     {antecedentes.medicamentos_actuales || "Ninguno reportado"}
                   </p>
                 </div>
@@ -488,10 +488,10 @@ export function PatientClinicalClient({ patient, treatments, doctorId }: Props) 
 
             {/* Notes */}
             <div>
-              <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
+              <h3 className="text-xs font-semibold text-txt-2 uppercase tracking-wide mb-3">
                 Notas
               </h3>
-              <p className="text-sm text-gray-900 dark:text-white whitespace-pre-wrap">
+              <p className="text-sm text-txt whitespace-pre-wrap">
                 {antecedentes.notas || "Sin notas adicionales"}
               </p>
             </div>

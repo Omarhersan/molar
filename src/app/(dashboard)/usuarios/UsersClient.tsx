@@ -45,16 +45,16 @@ const ROLE_LABELS: Record<string, string> = {
 };
 
 const ROLE_BADGE: Record<string, string> = {
-  owner: "bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300",
-  admin: "bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300",
-  doctor: "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300",
-  contador: "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300",
-  recepcion: "bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300",
+  owner: "bg-purple-100 text-purple-800",
+  admin: "bg-purple-100 text-purple-800",
+  doctor: "bg-brand-soft text-brand",
+  contador: "bg-warn-soft text-warn",
+  recepcion: "bg-surface-inset text-txt",
 };
 
 const STATUS_BADGE: Record<string, string> = {
-  activo: "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300",
-  inactivo: "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300",
+  activo: "bg-ok-soft text-ok",
+  inactivo: "bg-err-soft text-err",
 };
 
 const ROLE_PERMISSIONS: Record<string, string> = {
@@ -98,7 +98,7 @@ function formatDateTime(iso?: string | null): string {
 function RoleBadge({ rol }: { rol: string }) {
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${ROLE_BADGE[rol] || "bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300"}`}
+      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${ROLE_BADGE[rol] || "bg-surface-inset text-txt"}`}
     >
       {ROLE_LABELS[rol] || rol}
     </span>
@@ -108,7 +108,7 @@ function RoleBadge({ rol }: { rol: string }) {
 function StatusBadge({ estado }: { estado: string }) {
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${STATUS_BADGE[estado] || "bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300"}`}
+      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${STATUS_BADGE[estado] || "bg-surface-inset text-txt"}`}
     >
       {estado === "activo" ? "Activo" : "Inactivo"}
     </span>
@@ -132,7 +132,7 @@ function UsersTable({
     return (
       <div className="flex items-center justify-center py-16">
         <svg
-          className="animate-spin h-8 w-8 text-blue-500"
+          className="animate-spin h-8 w-8 text-brand"
           fill="none"
           viewBox="0 0 24 24"
         >
@@ -156,9 +156,9 @@ function UsersTable({
 
   if (users.length === 0) {
     return (
-      <div className="text-center py-16 text-gray-500 dark:text-gray-400">
+      <div className="text-center py-16 text-txt-2">
         <svg
-          className="mx-auto h-12 w-12 text-gray-300 dark:text-gray-600"
+          className="mx-auto h-12 w-12 text-txt-3"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -177,53 +177,53 @@ function UsersTable({
 
   return (
     <div className="overflow-x-auto">
-      <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-        <thead className="bg-gray-50 dark:bg-gray-800">
+      <table className="min-w-full divide-y divide-bdr-subtle">
+        <thead className="bg-surface-inset">
           <tr>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+            <th className="px-6 py-3 text-left text-xs font-medium text-txt-2 uppercase tracking-wider">
               Usuario
             </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+            <th className="px-6 py-3 text-left text-xs font-medium text-txt-2 uppercase tracking-wider">
               Email
             </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+            <th className="px-6 py-3 text-left text-xs font-medium text-txt-2 uppercase tracking-wider">
               Rol
             </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+            <th className="px-6 py-3 text-left text-xs font-medium text-txt-2 uppercase tracking-wider">
               Estado
             </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+            <th className="px-6 py-3 text-left text-xs font-medium text-txt-2 uppercase tracking-wider">
               Último acceso
             </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+            <th className="px-6 py-3 text-left text-xs font-medium text-txt-2 uppercase tracking-wider">
               Creado
             </th>
           </tr>
         </thead>
-        <tbody className="bg-white dark:bg-gray-900 divide-y divide-gray-200 dark:divide-gray-700">
+        <tbody className="bg-surface divide-y divide-bdr-subtle">
           {users.map((user) => (
             <tr
               key={user.id}
               onClick={() => onSelect(user)}
-              className="hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer transition-colors"
+              className="hover:bg-hover cursor-pointer transition-colors"
             >
               <td className="px-6 py-4 whitespace-nowrap">
                 <div className="flex items-center">
-                  <div className="h-8 w-8 rounded-full bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center text-blue-700 dark:text-blue-300 font-medium text-sm">
+                  <div className="h-8 w-8 rounded-full bg-brand-soft flex items-center justify-center text-brand font-medium text-sm">
                     {user.nombre?.charAt(0) || ""}
                     {user.apellidos?.charAt(0) || ""}
                   </div>
                   <div className="ml-3">
-                    <p className="text-sm font-medium text-gray-900 dark:text-white">
+                    <p className="text-sm font-medium text-txt">
                       {user.nombre} {user.apellidos}
                     </p>
                     {user.telefono && (
-                      <p className="text-xs text-gray-500 dark:text-gray-400">{user.telefono}</p>
+                      <p className="text-xs text-txt-2">{user.telefono}</p>
                     )}
                   </div>
                 </div>
               </td>
-              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-txt-2">
                 {user.email}
               </td>
               <td className="px-6 py-4 whitespace-nowrap">
@@ -232,10 +232,10 @@ function UsersTable({
               <td className="px-6 py-4 whitespace-nowrap">
                 <StatusBadge estado={user.estado} />
               </td>
-              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-txt-2">
                 {formatDateTime(user.last_sign_in_at)}
               </td>
-              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-txt-2">
                 {formatDate(user.created_at)}
               </td>
             </tr>
@@ -267,8 +267,8 @@ function Pagination({
   const end = Math.min(currentPage * PAGE_SIZE, total);
 
   return (
-    <div className="flex items-center justify-between px-6 py-3 bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700">
-      <p className="text-sm text-gray-700 dark:text-gray-300">
+    <div className="flex items-center justify-between px-6 py-3 bg-surface border-t border-bdr">
+      <p className="text-sm text-txt">
         Mostrando <span className="font-medium">{start}</span> a{" "}
         <span className="font-medium">{end}</span> de{" "}
         <span className="font-medium">{total}</span> usuarios
@@ -277,7 +277,7 @@ function Pagination({
         <button
           onClick={() => onPage(currentPage - 1)}
           disabled={currentPage <= 1}
-          className="px-3 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded-md disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-gray-800 dark:text-gray-300"
+          className="px-3 py-1 text-sm border border-bdr-strong rounded-md disabled:opacity-50 disabled:cursor-not-allowed hover:bg-hover"
         >
           Anterior
         </button>
@@ -295,7 +295,7 @@ function Pagination({
           }, [])
           .map((item, i) =>
             typeof item === "string" ? (
-              <span key={`ellipsis-${i}`} className="px-2 py-1 text-gray-400 dark:text-gray-500">
+              <span key={`ellipsis-${i}`} className="px-2 py-1 text-txt-3">
                 ...
               </span>
             ) : (
@@ -304,8 +304,8 @@ function Pagination({
                 onClick={() => onPage(item)}
                 className={`px-3 py-1 text-sm border rounded-md ${
                   item === currentPage
-                    ? "bg-blue-600 text-white border-blue-600"
-                    : "border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-800 dark:text-gray-300"
+                    ? "bg-brand text-txt-inv border-brand"
+                    : "border-bdr-strong hover:bg-hover"
                 }`}
               >
                 {item}
@@ -315,7 +315,7 @@ function Pagination({
         <button
           onClick={() => onPage(currentPage + 1)}
           disabled={currentPage >= totalPages}
-          className="px-3 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded-md disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-gray-800 dark:text-gray-300"
+          className="px-3 py-1 text-sm border border-bdr-strong rounded-md disabled:opacity-50 disabled:cursor-not-allowed hover:bg-hover"
         >
           Siguiente
         </button>
@@ -444,17 +444,17 @@ function CreateUserModal({
     <dialog
       ref={dialogRef}
       onClose={handleDialogClose}
-      className="rounded-lg shadow-xl p-0 w-full max-w-lg backdrop:bg-black/50 bg-white dark:bg-gray-800"
+      className="rounded-lg shadow-xl p-0 w-full max-w-lg backdrop:bg-overlay bg-surface"
     >
       <div className="p-6">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+          <h2 className="text-lg font-semibold text-txt">
             Crear Usuario
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300"
+            className="text-txt-3 hover:text-txt-2"
           >
             <svg
               className="h-5 w-5"
@@ -475,7 +475,7 @@ function CreateUserModal({
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Nombre */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label className="block text-sm font-medium text-txt">
               Nombre *
             </label>
             <input
@@ -484,17 +484,17 @@ function CreateUserModal({
               onChange={(e) =>
                 setForm((f) => ({ ...f, nombre: e.target.value }))
               }
-              className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm text-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 dark:text-white ${errors.nombre ? "border-red-500" : "border-gray-300 dark:border-gray-600"}`}
+              className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm text-sm focus:outline-none focus:ring-focus focus:border-brand bg-surface ${errors.nombre ? "border-red-500" : "border-bdr-strong"}`}
               placeholder="Nombre"
             />
             {errors.nombre && (
-              <p className="mt-1 text-xs text-red-600 dark:text-red-400">{errors.nombre}</p>
+              <p className="mt-1 text-xs text-err">{errors.nombre}</p>
             )}
           </div>
 
           {/* Apellidos */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label className="block text-sm font-medium text-txt">
               Apellidos *
             </label>
             <input
@@ -503,17 +503,17 @@ function CreateUserModal({
               onChange={(e) =>
                 setForm((f) => ({ ...f, apellidos: e.target.value }))
               }
-              className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm text-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 dark:text-white ${errors.apellidos ? "border-red-500" : "border-gray-300 dark:border-gray-600"}`}
+              className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm text-sm focus:outline-none focus:ring-focus focus:border-brand bg-surface ${errors.apellidos ? "border-red-500" : "border-bdr-strong"}`}
               placeholder="Apellidos"
             />
             {errors.apellidos && (
-              <p className="mt-1 text-xs text-red-600 dark:text-red-400">{errors.apellidos}</p>
+              <p className="mt-1 text-xs text-err">{errors.apellidos}</p>
             )}
           </div>
 
           {/* Email */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label className="block text-sm font-medium text-txt">
               Email *
             </label>
             <input
@@ -522,17 +522,17 @@ function CreateUserModal({
               onChange={(e) =>
                 setForm((f) => ({ ...f, email: e.target.value }))
               }
-              className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm text-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 dark:text-white ${errors.email ? "border-red-500" : "border-gray-300 dark:border-gray-600"}`}
+              className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm text-sm focus:outline-none focus:ring-focus focus:border-brand bg-surface ${errors.email ? "border-red-500" : "border-bdr-strong"}`}
               placeholder="usuario@clinica.com"
             />
             {errors.email && (
-              <p className="mt-1 text-xs text-red-600 dark:text-red-400">{errors.email}</p>
+              <p className="mt-1 text-xs text-err">{errors.email}</p>
             )}
           </div>
 
           {/* Teléfono */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label className="block text-sm font-medium text-txt">
               Teléfono
             </label>
             <input
@@ -541,14 +541,14 @@ function CreateUserModal({
               onChange={(e) =>
                 setForm((f) => ({ ...f, telefono: e.target.value }))
               }
-              className="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 dark:text-white"
+              className="mt-1 block w-full px-3 py-2 border border-bdr-strong rounded-md shadow-sm text-sm focus:outline-none focus:ring-focus focus:border-brand bg-surface"
               placeholder="(opcional)"
             />
           </div>
 
           {/* Contraseña */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label className="block text-sm font-medium text-txt">
               Contraseña *
             </label>
             <input
@@ -557,17 +557,17 @@ function CreateUserModal({
               onChange={(e) =>
                 setForm((f) => ({ ...f, password: e.target.value }))
               }
-              className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm text-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 dark:text-white ${errors.password ? "border-red-500" : "border-gray-300 dark:border-gray-600"}`}
+              className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm text-sm focus:outline-none focus:ring-focus focus:border-brand bg-surface ${errors.password ? "border-red-500" : "border-bdr-strong"}`}
               placeholder="Mínimo 6 caracteres"
             />
             {errors.password && (
-              <p className="mt-1 text-xs text-red-600 dark:text-red-400">{errors.password}</p>
+              <p className="mt-1 text-xs text-err">{errors.password}</p>
             )}
           </div>
 
           {/* Rol */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label className="block text-sm font-medium text-txt">
               Rol *
             </label>
             <select
@@ -575,7 +575,7 @@ function CreateUserModal({
               onChange={(e) =>
                 setForm((f) => ({ ...f, rol: e.target.value }))
               }
-              className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm text-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 dark:text-white ${errors.rol ? "border-red-500" : "border-gray-300 dark:border-gray-600"}`}
+              className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm text-sm focus:outline-none focus:ring-focus focus:border-brand bg-surface ${errors.rol ? "border-red-500" : "border-bdr-strong"}`}
             >
               {availableRoles.map((r) => (
                 <option key={r.value} value={r.value}>
@@ -584,7 +584,7 @@ function CreateUserModal({
               ))}
             </select>
             {errors.rol && (
-              <p className="mt-1 text-xs text-red-600 dark:text-red-400">{errors.rol}</p>
+              <p className="mt-1 text-xs text-err">{errors.rol}</p>
             )}
           </div>
 
@@ -593,14 +593,14 @@ function CreateUserModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-600"
+              className="px-4 py-2 text-sm font-medium text-txt bg-surface border border-bdr-strong rounded-md hover:bg-hover"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="px-4 py-2 text-sm font-medium text-white bg-blue-600 border border-transparent rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 py-2 text-sm font-medium text-txt-inv bg-brand border border-transparent rounded-md hover:bg-brand-hover disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {saving ? "Creando..." : "Crear Usuario"}
             </button>
@@ -693,17 +693,17 @@ function ChangePasswordModal({
     <dialog
       ref={dialogRef}
       onClose={onClose}
-      className="rounded-lg shadow-xl p-0 w-full max-w-md backdrop:bg-black/50 bg-white dark:bg-gray-800"
+      className="rounded-lg shadow-xl p-0 w-full max-w-md backdrop:bg-overlay bg-surface"
     >
       <div className="p-6">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+          <h2 className="text-lg font-semibold text-txt">
             Cambiar Contraseña
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300"
+            className="text-txt-3 hover:text-txt-2"
           >
             <svg
               className="h-5 w-5"
@@ -721,52 +721,52 @@ function ChangePasswordModal({
           </button>
         </div>
 
-        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-          Nueva contraseña para <span className="font-medium text-gray-900 dark:text-white">{userName}</span>
+        <p className="text-sm text-txt-2 mb-4">
+          Nueva contraseña para <span className="font-medium text-txt">{userName}</span>
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label className="block text-sm font-medium text-txt">
               Nueva Contraseña
             </label>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 dark:text-white"
+              className="mt-1 block w-full px-3 py-2 border border-bdr-strong rounded-md shadow-sm text-sm focus:outline-none focus:ring-focus focus:border-brand bg-surface"
               placeholder="Mínimo 6 caracteres"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label className="block text-sm font-medium text-txt">
               Confirmar Contraseña
             </label>
             <input
               type="password"
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
-              className="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 dark:text-white"
+              className="mt-1 block w-full px-3 py-2 border border-bdr-strong rounded-md shadow-sm text-sm focus:outline-none focus:ring-focus focus:border-brand bg-surface"
               placeholder="Repite la contraseña"
             />
           </div>
 
           {error && (
-            <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+            <p className="text-sm text-err">{error}</p>
           )}
 
           <div className="flex justify-end gap-3 pt-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-600"
+              className="px-4 py-2 text-sm font-medium text-txt bg-surface border border-bdr-strong rounded-md hover:bg-hover"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="px-4 py-2 text-sm font-medium text-white bg-blue-600 border border-transparent rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 py-2 text-sm font-medium text-txt-inv bg-brand border border-transparent rounded-md hover:bg-brand-hover disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {saving ? "Guardando..." : "Cambiar Contraseña"}
             </button>
@@ -926,15 +926,15 @@ function UserDetailPanel({
     currentUserRole === "owner" || user.rol !== "owner";
 
   return (
-    <div className="fixed inset-y-0 right-0 w-full max-w-md bg-white dark:bg-gray-800 shadow-2xl z-50 flex flex-col transform transition-transform duration-300 ease-in-out">
+    <div className="fixed inset-y-0 right-0 w-full max-w-md bg-surface shadow-2xl z-50 flex flex-col transform transition-transform duration-300 ease-in-out">
       {/* Header */}
-      <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+      <div className="flex items-center justify-between p-6 border-b border-bdr">
+        <h2 className="text-lg font-semibold text-txt">
           Detalle de Usuario
         </h2>
         <button
           onClick={onClose}
-          className="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300"
+          className="text-txt-3 hover:text-txt-2"
         >
           <svg
             className="h-5 w-5"
@@ -956,12 +956,12 @@ function UserDetailPanel({
       <div className="flex-1 overflow-y-auto p-6">
         {/* Avatar & Name */}
         <div className="flex items-center mb-6">
-          <div className="h-16 w-16 rounded-full bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center text-blue-700 dark:text-blue-300 font-bold text-xl">
+          <div className="h-16 w-16 rounded-full bg-brand-soft flex items-center justify-center text-brand font-bold text-xl">
             {user.nombre?.charAt(0) || ""}
             {user.apellidos?.charAt(0) || ""}
           </div>
           <div className="ml-4">
-            <h3 className="text-lg font-medium text-gray-900 dark:text-white">
+            <h3 className="text-lg font-medium text-txt">
               {user.nombre} {user.apellidos}
             </h3>
             <div className="flex items-center gap-2 mt-1">
@@ -975,7 +975,7 @@ function UserDetailPanel({
         {editing ? (
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+              <label className="block text-sm font-medium text-txt">
                 Nombre
               </label>
               <input
@@ -984,11 +984,11 @@ function UserDetailPanel({
                 onChange={(e) =>
                   setForm((f) => ({ ...f, nombre: e.target.value }))
                 }
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 dark:text-white"
+                className="mt-1 block w-full px-3 py-2 border border-bdr-strong rounded-md shadow-sm text-sm focus:outline-none focus:ring-focus focus:border-brand bg-surface"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+              <label className="block text-sm font-medium text-txt">
                 Apellidos
               </label>
               <input
@@ -997,11 +997,11 @@ function UserDetailPanel({
                 onChange={(e) =>
                   setForm((f) => ({ ...f, apellidos: e.target.value }))
                 }
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 dark:text-white"
+                className="mt-1 block w-full px-3 py-2 border border-bdr-strong rounded-md shadow-sm text-sm focus:outline-none focus:ring-focus focus:border-brand bg-surface"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+              <label className="block text-sm font-medium text-txt">
                 Email
               </label>
               <input
@@ -1010,11 +1010,11 @@ function UserDetailPanel({
                 onChange={(e) =>
                   setForm((f) => ({ ...f, email: e.target.value }))
                 }
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 dark:text-white"
+                className="mt-1 block w-full px-3 py-2 border border-bdr-strong rounded-md shadow-sm text-sm focus:outline-none focus:ring-focus focus:border-brand bg-surface"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+              <label className="block text-sm font-medium text-txt">
                 Teléfono
               </label>
               <input
@@ -1023,12 +1023,12 @@ function UserDetailPanel({
                 onChange={(e) =>
                   setForm((f) => ({ ...f, telefono: e.target.value }))
                 }
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 dark:text-white"
+                className="mt-1 block w-full px-3 py-2 border border-bdr-strong rounded-md shadow-sm text-sm focus:outline-none focus:ring-focus focus:border-brand bg-surface"
               />
             </div>
             {canEditRole && (
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                <label className="block text-sm font-medium text-txt">
                   Rol
                 </label>
                 <select
@@ -1036,7 +1036,7 @@ function UserDetailPanel({
                   onChange={(e) =>
                     setForm((f) => ({ ...f, rol: e.target.value }))
                   }
-                  className="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 dark:text-white"
+                  className="mt-1 block w-full px-3 py-2 border border-bdr-strong rounded-md shadow-sm text-sm focus:outline-none focus:ring-focus focus:border-brand bg-surface"
                 >
                   {editableRoles.map((r) => (
                     <option key={r.value} value={r.value}>
@@ -1051,7 +1051,7 @@ function UserDetailPanel({
               <button
                 onClick={handleSave}
                 disabled={saving}
-                className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 disabled:opacity-50"
+                className="px-4 py-2 text-sm font-medium text-txt-inv bg-brand rounded-md hover:bg-brand-hover disabled:opacity-50"
               >
                 {saving ? "Guardando..." : "Guardar"}
               </button>
@@ -1066,7 +1066,7 @@ function UserDetailPanel({
                     rol: user.rol,
                   });
                 }}
-                className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-600"
+                className="px-4 py-2 text-sm font-medium text-txt bg-surface border border-bdr-strong rounded-md hover:bg-hover"
               >
                 Cancelar
               </button>
@@ -1075,44 +1075,44 @@ function UserDetailPanel({
         ) : (
           <div className="space-y-4">
             <div>
-              <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">Email</dt>
-              <dd className="mt-1 text-sm text-gray-900 dark:text-white">{user.email}</dd>
+              <dt className="text-sm font-medium text-txt-2">Email</dt>
+              <dd className="mt-1 text-sm text-txt">{user.email}</dd>
             </div>
             <div>
-              <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">Teléfono</dt>
-              <dd className="mt-1 text-sm text-gray-900 dark:text-white">
+              <dt className="text-sm font-medium text-txt-2">Teléfono</dt>
+              <dd className="mt-1 text-sm text-txt">
                 {user.telefono || "\u2014"}
               </dd>
             </div>
             <div>
-              <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">Rol</dt>
+              <dt className="text-sm font-medium text-txt-2">Rol</dt>
               <dd className="mt-1">
                 <RoleBadge rol={user.rol} />
               </dd>
             </div>
             <div>
-              <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">Permisos</dt>
-              <dd className="mt-1 text-sm text-gray-600 dark:text-gray-300">
+              <dt className="text-sm font-medium text-txt-2">Permisos</dt>
+              <dd className="mt-1 text-sm text-txt-2">
                 {ROLE_PERMISSIONS[user.rol] || "Sin descripción de permisos disponible."}
               </dd>
             </div>
             <div>
-              <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">Estado</dt>
+              <dt className="text-sm font-medium text-txt-2">Estado</dt>
               <dd className="mt-1">
                 <StatusBadge estado={user.estado} />
               </dd>
             </div>
             <div>
-              <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">
+              <dt className="text-sm font-medium text-txt-2">
                 Último acceso
               </dt>
-              <dd className="mt-1 text-sm text-gray-900 dark:text-white">
+              <dd className="mt-1 text-sm text-txt">
                 {formatDateTime(user.last_sign_in_at)}
               </dd>
             </div>
             <div>
-              <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">Creado</dt>
-              <dd className="mt-1 text-sm text-gray-900 dark:text-white">
+              <dt className="text-sm font-medium text-txt-2">Creado</dt>
+              <dd className="mt-1 text-sm text-txt">
                 {formatDate(user.created_at)}
               </dd>
             </div>
@@ -1122,16 +1122,16 @@ function UserDetailPanel({
 
       {/* Actions Footer — hidden for recepcion role */}
       {!editing && canManage && (
-        <div className="border-t border-gray-200 dark:border-gray-700 p-6 space-y-3">
+        <div className="border-t border-bdr p-6 space-y-3">
           <button
             onClick={() => setEditing(true)}
-            className="w-full px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700"
+            className="w-full px-4 py-2 text-sm font-medium text-txt-inv bg-brand rounded-md hover:bg-brand-hover"
           >
             Editar Usuario
           </button>
           <button
             onClick={onChangePassword}
-            className="w-full px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-600"
+            className="w-full px-4 py-2 text-sm font-medium text-txt bg-surface border border-bdr-strong rounded-md hover:bg-hover"
           >
             Cambiar Contraseña
           </button>
@@ -1140,8 +1140,8 @@ function UserDetailPanel({
             disabled={toggling}
             className={`w-full px-4 py-2 text-sm font-medium rounded-md border disabled:opacity-50 ${
               user.estado === "activo"
-                ? "text-red-700 dark:text-red-400 border-red-300 dark:border-red-700 hover:bg-red-50 dark:hover:bg-red-900/20"
-                : "text-green-700 dark:text-green-400 border-green-300 dark:border-green-700 hover:bg-green-50 dark:hover:bg-green-900/20"
+                ? "text-err border-err-border hover:bg-err-soft"
+                : "text-ok border-ok-border hover:bg-ok-soft"
             }`}
           >
             {toggling
@@ -1291,8 +1291,8 @@ export function UsersClient({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Usuarios</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+          <h1 className="text-2xl font-bold text-txt">Usuarios</h1>
+          <p className="text-sm text-txt-2 mt-1">
             {total} usuario{total !== 1 ? "s" : ""} registrado
             {total !== 1 ? "s" : ""}
           </p>
@@ -1300,7 +1300,7 @@ export function UsersClient({
         {canManage && (
           <button
             onClick={() => setShowCreateModal(true)}
-            className="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 shadow-sm"
+            className="inline-flex items-center px-4 py-2 text-sm font-medium text-txt-inv bg-brand rounded-md hover:bg-brand-hover shadow-sm"
           >
             <svg
               className="h-4 w-4 mr-2"
@@ -1321,12 +1321,12 @@ export function UsersClient({
       </div>
 
       {/* Filters */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
+      <div className="bg-surface rounded-lg shadow-sm border border-bdr">
         <div className="p-4 flex flex-col sm:flex-row gap-4">
           {/* Search */}
           <div className="flex-1 relative">
             <svg
-              className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400"
+              className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-txt-3"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -1343,12 +1343,12 @@ export function UsersClient({
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Buscar por nombre, apellidos o email..."
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+              className="w-full pl-10 pr-4 py-2 border border-bdr-strong rounded-md text-sm focus:outline-none focus:ring-focus focus:border-brand bg-surface"
             />
             {searchTerm && (
               <button
                 onClick={() => setSearchTerm("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-3 hover:text-txt-2"
               >
                 <svg
                   className="h-4 w-4"
@@ -1374,7 +1374,7 @@ export function UsersClient({
               setRoleFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 dark:text-white"
+            className="px-3 py-2 border border-bdr-strong rounded-md text-sm focus:outline-none focus:ring-focus focus:border-brand bg-surface"
           >
             <option value="">Todos los roles</option>
             <option value="owner">Propietario</option>

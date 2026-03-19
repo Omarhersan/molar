@@ -202,12 +202,12 @@ export function CatalogoClient() {
     <div className="px-4 py-6 sm:px-0">
       {/* Header */}
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+        <h1 className="text-2xl font-bold text-txt">
           Catalogo de Tratamientos
         </h1>
         <button
           onClick={() => openModal()}
-          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-2"
+          className="bg-brand hover:bg-brand-hover text-txt-inv px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-2"
         >
           <svg
             aria-hidden="true"
@@ -233,7 +233,7 @@ export function CatalogoClient() {
           <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
             <svg
               aria-hidden="true"
-              className="w-5 h-5 text-gray-500"
+              className="w-5 h-5 text-txt-2"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -251,7 +251,7 @@ export function CatalogoClient() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             aria-label="Buscar tratamiento"
-            className="block w-full p-2.5 pl-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            className="block w-full p-2.5 pl-10 text-sm text-txt border border-bdr-strong rounded-lg bg-surface-inset focus:ring-focus focus:border-brand"
             placeholder="Buscar por nombre o codigo..."
           />
         </div>
@@ -259,8 +259,8 @@ export function CatalogoClient() {
 
       {/* Table */}
       <div className="relative overflow-x-auto shadow-md sm:rounded-lg">
-        <table className="w-full text-sm text-left text-gray-500 dark:text-gray-400">
-          <thead className="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+        <table className="w-full text-sm text-left text-txt-2">
+          <thead className="text-xs text-txt uppercase bg-surface-inset">
             <tr>
               <th scope="col" className="px-6 py-3">Codigo</th>
               <th scope="col" className="px-6 py-3">Nombre</th>
@@ -280,7 +280,7 @@ export function CatalogoClient() {
               </tr>
             ) : filtered.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-6 py-4 text-center text-gray-500">
+                <td colSpan={5} className="px-6 py-4 text-center text-txt-2">
                   {search ? "Sin resultados para la busqueda" : "No hay tratamientos registrados"}
                 </td>
               </tr>
@@ -288,9 +288,9 @@ export function CatalogoClient() {
               filtered.map((item) => (
                 <tr
                   key={item.id}
-                  className="bg-white border-b hover:bg-gray-50 dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-600"
+                  className="bg-surface border-b hover:bg-hover"
                 >
-                  <td className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
+                  <td className="px-6 py-4 font-medium text-txt whitespace-nowrap">
                     <div className="flex items-center gap-3">
                       <ColorSwatch
                         treatment={item}
@@ -299,29 +299,29 @@ export function CatalogoClient() {
                       {item.codigo || "-"}
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-gray-700 dark:text-gray-300">
+                  <td className="px-6 py-4 text-txt">
                     {item.nombre}
                   </td>
-                  <td className="px-6 py-4 text-gray-700 dark:text-gray-300">
+                  <td className="px-6 py-4 text-txt">
                     {item.duracion} min
                   </td>
-                  <td className="px-6 py-4 text-gray-700 dark:text-gray-300 text-right">
+                  <td className="px-6 py-4 text-txt text-right">
                     {item.precio > 0 ? (
                       formatCurrency(item.precio)
                     ) : (
-                      <span className="text-gray-400">Sin precio</span>
+                      <span className="text-txt-3">Sin precio</span>
                     )}
                   </td>
                   <td className="px-6 py-4 text-right">
                     <button
                       onClick={() => openModal(item)}
-                      className="font-medium text-blue-600 dark:text-blue-500 hover:underline mr-3"
+                      className="font-medium text-brand hover:underline mr-3"
                     >
                       Editar
                     </button>
                     <button
                       onClick={() => handleDelete(item.id)}
-                      className="font-medium text-red-600 dark:text-red-500 hover:underline"
+                      className="font-medium text-err hover:underline"
                     >
                       Eliminar
                     </button>
@@ -343,24 +343,24 @@ export function CatalogoClient() {
         >
           {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-gray-900/50 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-overlay backdrop-blur-sm transition-opacity"
             aria-hidden="true"
             onClick={closeModal}
           />
 
           {/* Modal Panel */}
-          <div className="relative w-full max-w-lg bg-white dark:bg-gray-800 rounded-lg shadow-xl overflow-hidden transform transition-all">
+          <div className="relative w-full max-w-lg bg-surface rounded-lg shadow-xl overflow-hidden transform transition-all">
             {/* Header */}
-            <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
+            <div className="px-6 py-4 border-b border-bdr flex justify-between items-center">
               <h3
                 id="modal-title"
-                className="text-xl font-bold text-gray-900 dark:text-white"
+                className="text-xl font-bold text-txt"
               >
                 {editId ? "Editar Tratamiento" : "Nuevo Tratamiento"}
               </h3>
               <button
                 onClick={closeModal}
-                className="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300 transition-colors"
+                className="text-txt-3 hover:text-txt-2 transition-colors"
               >
                 <svg
                   aria-hidden="true"
@@ -385,7 +385,7 @@ export function CatalogoClient() {
                 <div>
                   <label
                     htmlFor="input-codigo"
-                    className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2"
+                    className="block text-sm font-semibold text-txt mb-2"
                   >
                     Codigo
                   </label>
@@ -394,13 +394,13 @@ export function CatalogoClient() {
                     id="input-codigo"
                     value={form.codigo}
                     onChange={(e) => setForm((f) => ({ ...f, codigo: e.target.value }))}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white dark:bg-gray-700 dark:text-white"
+                    className="w-full px-4 py-3 border border-bdr-strong rounded-lg focus:ring-2 focus:ring-focus focus:border-brand outline-none bg-surface"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="input-nombre"
-                    className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2"
+                    className="block text-sm font-semibold text-txt mb-2"
                   >
                     Nombre *
                   </label>
@@ -411,13 +411,13 @@ export function CatalogoClient() {
                     value={form.nombre}
                     onChange={(e) => setForm((f) => ({ ...f, nombre: e.target.value }))}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white dark:bg-gray-700 dark:text-white"
+                    className="w-full px-4 py-3 border border-bdr-strong rounded-lg focus:ring-2 focus:ring-focus focus:border-brand outline-none bg-surface"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="input-duracion"
-                    className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2"
+                    className="block text-sm font-semibold text-txt mb-2"
                   >
                     Duracion (minutos)
                   </label>
@@ -430,19 +430,19 @@ export function CatalogoClient() {
                     }
                     step={5}
                     min={0}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white dark:bg-gray-700 dark:text-white"
+                    className="w-full px-4 py-3 border border-bdr-strong rounded-lg focus:ring-2 focus:ring-focus focus:border-brand outline-none bg-surface"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="input-precio"
-                    className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2"
+                    className="block text-sm font-semibold text-txt mb-2"
                   >
                     Precio
                   </label>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                      <span className="text-gray-500 sm:text-sm">$</span>
+                      <span className="text-txt-2 sm:text-sm">$</span>
                     </div>
                     <input
                       type="number"
@@ -453,12 +453,12 @@ export function CatalogoClient() {
                       }
                       step={0.01}
                       min={0}
-                      className="w-full px-4 py-3 pl-7 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white dark:bg-gray-700 dark:text-white"
+                      className="w-full px-4 py-3 pl-7 border border-bdr-strong rounded-lg focus:ring-2 focus:ring-focus focus:border-brand outline-none bg-surface"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-semibold text-txt mb-2">
                     Color en agenda
                   </label>
                   <div className="flex items-center gap-3">
@@ -467,7 +467,7 @@ export function CatalogoClient() {
                       title="Elegir color personalizado"
                     >
                       <span
-                        className="block w-10 h-10 rounded-lg border-2 border-gray-300 dark:border-gray-500 shadow-sm"
+                        className="block w-10 h-10 rounded-lg border-2 border-bdr-strong shadow-sm"
                         style={{ backgroundColor: form.color || "#e5e7eb" }}
                       />
                       <input
@@ -491,14 +491,14 @@ export function CatalogoClient() {
                           }
                           className={`w-8 h-8 rounded-lg border-2 transition-all hover:scale-110 ${
                             (form.color || "") === preset.color
-                              ? "border-blue-500"
-                              : "border-transparent hover:border-gray-400"
-                          } ${!preset.color ? "bg-gray-200 dark:bg-gray-600 flex items-center justify-center" : ""}`}
+                              ? "border-brand"
+                              : "border-transparent hover:border-bdr-strong"
+                          } ${!preset.color ? "bg-hover flex items-center justify-center" : ""}`}
                           style={preset.color ? { backgroundColor: preset.color } : undefined}
                         >
                           {!preset.color && (
                             <svg
-                              className="w-4 h-4 text-gray-500"
+                              className="w-4 h-4 text-txt-2"
                               fill="none"
                               stroke="currentColor"
                               viewBox="0 0 24 24"
@@ -515,7 +515,7 @@ export function CatalogoClient() {
                       ))}
                     </div>
                   </div>
-                  <p className="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
+                  <p className="mt-1.5 text-xs text-txt-2">
                     Elige un preset o haz clic en el cuadro para un color personalizado
                   </p>
                 </div>
@@ -523,11 +523,11 @@ export function CatalogoClient() {
             </div>
 
             {/* Footer */}
-            <div className="px-6 py-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex justify-end gap-3">
+            <div className="px-6 py-4 border-t border-bdr bg-surface-inset flex justify-end gap-3">
               <button
                 type="button"
                 onClick={closeModal}
-                className="px-6 py-2.5 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 font-semibold rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                className="px-6 py-2.5 border border-bdr-strong text-txt font-semibold rounded-lg hover:bg-hover transition-colors"
               >
                 Cancelar
               </button>
@@ -535,7 +535,7 @@ export function CatalogoClient() {
                 type="button"
                 onClick={handleSave}
                 disabled={saving}
-                className="px-6 py-2.5 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-6 py-2.5 bg-brand text-txt-inv font-semibold rounded-lg hover:bg-brand-hover transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {saving ? "Guardando..." : "Guardar"}
               </button>
@@ -560,12 +560,12 @@ function ColorSwatch({
   return (
     <label className="group relative w-7 h-7 cursor-pointer" title="Cambiar color">
       <span
-        className={`block w-7 h-7 rounded-lg border-2 border-gray-200 dark:border-gray-600 shadow-sm transition-transform group-hover:scale-110 ${treatmentClass}`}
+        className={`block w-7 h-7 rounded-lg border-2 border-bdr shadow-sm transition-transform group-hover:scale-110 ${treatmentClass}`}
         style={treatment.color ? { backgroundColor: `${treatment.color}` } : undefined}
       />
       <span className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
         <svg
-          className="w-3.5 h-3.5 text-gray-700 dark:text-white drop-shadow-sm"
+          className="w-3.5 h-3.5 text-txt drop-shadow-sm"
           fill="none"
           stroke="currentColor"
           strokeWidth={2.5}

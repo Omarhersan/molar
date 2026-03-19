@@ -18,7 +18,7 @@ const iconPaths: Record<string, string> = {
 };
 
 export function ModuleIcon({ name, size = 24, active = false, className = "" }: ModuleIconProps) {
-  const colorClass = active ? "text-blue-600 dark:text-blue-400" : "text-gray-500 dark:text-gray-400";
+  const colorClass = active ? "text-brand" : "text-txt-2";
   const path = iconPaths[name];
 
   if (!path) return null;

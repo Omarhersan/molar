@@ -302,15 +302,15 @@ export function ReportesClient({ doctors, userRole }: Props) {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Reportes</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+          <h1 className="text-2xl font-bold text-txt">Reportes</h1>
+          <p className="text-sm text-txt-2 mt-1">
             Resumen financiero y operativo
           </p>
         </div>
         <button
           onClick={handleExport}
           disabled={exporting || !transactions.length}
-          className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-green-600 hover:bg-green-700 rounded-lg transition-colors disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-txt-inv bg-ok hover:bg-ok rounded-lg transition-colors disabled:opacity-50"
         >
           {exporting ? (
             <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -329,11 +329,11 @@ export function ReportesClient({ doctors, userRole }: Props) {
       </div>
 
       {/* Filters */}
-      <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4">
+      <div className="rounded-lg border border-bdr bg-surface p-4">
         <div className="flex flex-wrap gap-4 items-end">
           {/* Preset buttons */}
           <div>
-            <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1.5">
+            <label className="block text-xs font-medium text-txt-2 mb-1.5">
               Periodo
             </label>
             <div className="flex gap-1">
@@ -350,8 +350,8 @@ export function ReportesClient({ doctors, userRole }: Props) {
                   onClick={() => handlePresetChange(key)}
                   className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors ${
                     preset === key
-                      ? "bg-blue-600 text-white"
-                      : "bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600"
+                      ? "bg-brand text-txt-inv"
+                      : "bg-surface-inset text-txt hover:bg-hover"
                   }`}
                 >
                   {label}
@@ -362,7 +362,7 @@ export function ReportesClient({ doctors, userRole }: Props) {
 
           {/* Date inputs (always visible for custom, display-only otherwise) */}
           <div>
-            <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1.5">
+            <label className="block text-xs font-medium text-txt-2 mb-1.5">
               Desde
             </label>
             <input
@@ -372,11 +372,11 @@ export function ReportesClient({ doctors, userRole }: Props) {
                 setPreset("personalizado");
                 setDateFrom(e.target.value);
               }}
-              className="px-3 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 dark:text-white"
+              className="px-3 py-1.5 text-sm border border-bdr-strong rounded-lg bg-surface"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1.5">
+            <label className="block text-xs font-medium text-txt-2 mb-1.5">
               Hasta
             </label>
             <input
@@ -386,20 +386,20 @@ export function ReportesClient({ doctors, userRole }: Props) {
                 setPreset("personalizado");
                 setDateTo(e.target.value);
               }}
-              className="px-3 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 dark:text-white"
+              className="px-3 py-1.5 text-sm border border-bdr-strong rounded-lg bg-surface"
             />
           </div>
 
           {/* Doctor filter */}
           {doctors.length > 0 && (
             <div>
-              <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1.5">
+              <label className="block text-xs font-medium text-txt-2 mb-1.5">
                 Doctor
               </label>
               <select
                 value={doctorId}
                 onChange={(e) => setDoctorId(e.target.value)}
-                className="px-3 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 dark:text-white"
+                className="px-3 py-1.5 text-sm border border-bdr-strong rounded-lg bg-surface"
               >
                 <option value="">Todos</option>
                 {doctors.map((d) => (
@@ -453,79 +453,79 @@ export function ReportesClient({ doctors, userRole }: Props) {
       </div>
 
       {/* Transactions Table */}
-      <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
-        <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
-          <h2 className="text-sm font-semibold text-gray-900 dark:text-white">
+      <div className="rounded-lg border border-bdr bg-surface">
+        <div className="px-4 py-3 border-b border-bdr">
+          <h2 className="text-sm font-semibold text-txt">
             Transacciones
           </h2>
         </div>
         <div className="overflow-x-auto">
           {loadingTx ? (
             <div className="flex items-center justify-center h-32">
-              <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
+              <div className="w-8 h-8 border-4 border-brand border-t-transparent rounded-full animate-spin" />
             </div>
           ) : transactions.length === 0 ? (
-            <div className="flex items-center justify-center h-32 text-sm text-gray-500 dark:text-gray-400">
+            <div className="flex items-center justify-center h-32 text-sm text-txt-2">
               Sin transacciones en este periodo
             </div>
           ) : (
             <table className="w-full text-sm">
-              <thead className="bg-gray-50 dark:bg-gray-700/50">
+              <thead className="bg-surface-inset">
                 <tr>
-                  <th className="px-4 py-2.5 text-left font-medium text-gray-500 dark:text-gray-400">
+                  <th className="px-4 py-2.5 text-left font-medium text-txt-2">
                     Fecha
                   </th>
-                  <th className="px-4 py-2.5 text-left font-medium text-gray-500 dark:text-gray-400">
+                  <th className="px-4 py-2.5 text-left font-medium text-txt-2">
                     Paciente
                   </th>
-                  <th className="px-4 py-2.5 text-left font-medium text-gray-500 dark:text-gray-400">
+                  <th className="px-4 py-2.5 text-left font-medium text-txt-2">
                     Concepto
                   </th>
-                  <th className="px-4 py-2.5 text-right font-medium text-gray-500 dark:text-gray-400">
+                  <th className="px-4 py-2.5 text-right font-medium text-txt-2">
                     Saldo ant.
                   </th>
-                  <th className="px-4 py-2.5 text-right font-medium text-gray-500 dark:text-gray-400">
+                  <th className="px-4 py-2.5 text-right font-medium text-txt-2">
                     Cargo
                   </th>
-                  <th className="px-4 py-2.5 text-right font-medium text-gray-500 dark:text-gray-400">
+                  <th className="px-4 py-2.5 text-right font-medium text-txt-2">
                     Abono
                   </th>
-                  <th className="px-4 py-2.5 text-right font-medium text-gray-500 dark:text-gray-400">
+                  <th className="px-4 py-2.5 text-right font-medium text-txt-2">
                     Debe
                   </th>
-                  <th className="px-4 py-2.5 text-left font-medium text-gray-500 dark:text-gray-400">
+                  <th className="px-4 py-2.5 text-left font-medium text-txt-2">
                     Metodo
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
+              <tbody className="divide-y divide-bdr-subtle">
                 {transactions.map((tx, i) => (
                   <tr
                     key={`${tx.paciente_id}-${tx.fecha}-${i}`}
-                    className="hover:bg-gray-50 dark:hover:bg-gray-700/50"
+                    className="hover:bg-hover"
                   >
-                    <td className="px-4 py-2 text-gray-600 dark:text-gray-300 whitespace-nowrap">
+                    <td className="px-4 py-2 text-txt-2 whitespace-nowrap">
                       {formatDateTime(tx.fecha)}
                     </td>
-                    <td className="px-4 py-2 font-medium text-gray-900 dark:text-white">
+                    <td className="px-4 py-2 font-medium text-txt">
                       {tx.paciente_nombre}
                     </td>
-                    <td className="px-4 py-2 text-gray-600 dark:text-gray-300">
+                    <td className="px-4 py-2 text-txt-2">
                       {tx.concepto}
                     </td>
-                    <td className="px-4 py-2 text-right text-gray-600 dark:text-gray-300 tabular-nums">
+                    <td className="px-4 py-2 text-right text-txt-2 tabular-nums">
                       {formatCurrency(tx.saldo_anterior)}
                     </td>
-                    <td className="px-4 py-2 text-right text-red-600 dark:text-red-400 tabular-nums">
+                    <td className="px-4 py-2 text-right text-err tabular-nums">
                       {tx.cargo > 0 ? formatCurrency(tx.cargo) : "-"}
                     </td>
-                    <td className="px-4 py-2 text-right text-green-600 dark:text-green-400 tabular-nums">
+                    <td className="px-4 py-2 text-right text-ok tabular-nums">
                       {tx.abono > 0 ? formatCurrency(tx.abono) : "-"}
                     </td>
-                    <td className="px-4 py-2 text-right font-medium text-gray-900 dark:text-white tabular-nums">
+                    <td className="px-4 py-2 text-right font-medium text-txt tabular-nums">
                       {formatCurrency(tx.debe)}
                     </td>
-                    <td className="px-4 py-2 text-gray-600 dark:text-gray-300">
+                    <td className="px-4 py-2 text-txt-2">
                       {METHOD_LABELS[tx.metodo_pago] || tx.metodo_pago || "-"}
                     </td>
                   </tr>
@@ -537,25 +537,25 @@ export function ReportesClient({ doctors, userRole }: Props) {
 
         {/* Pagination */}
         {txTotal > 0 && (
-          <div className="flex items-center justify-between px-4 py-3 border-t border-gray-200 dark:border-gray-700 text-sm">
-            <span className="text-gray-500 dark:text-gray-400">
+          <div className="flex items-center justify-between px-4 py-3 border-t border-bdr text-sm">
+            <span className="text-txt-2">
               {txTotal} transacciones total
             </span>
             <div className="flex gap-2">
               <button
                 onClick={() => fetchTransactions(txPage - 1)}
                 disabled={txPage <= 1}
-                className="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="px-3 py-1.5 rounded-lg border border-bdr-strong text-txt hover:bg-hover disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 Anterior
               </button>
-              <span className="flex items-center px-3 text-gray-600 dark:text-gray-400">
+              <span className="flex items-center px-3 text-txt-2">
                 {txPage} / {txTotalPages}
               </span>
               <button
                 onClick={() => fetchTransactions(txPage + 1)}
                 disabled={txPage >= txTotalPages}
-                className="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="px-3 py-1.5 rounded-lg border border-bdr-strong text-txt hover:bg-hover disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 Siguiente
               </button>
@@ -567,13 +567,13 @@ export function ReportesClient({ doctors, userRole }: Props) {
       {/* Charts Section */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Appointments by Doctor */}
-        <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4">
-          <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-4">
+        <div className="rounded-lg border border-bdr bg-surface p-4">
+          <h3 className="text-sm font-semibold text-txt mb-4">
             Citas por doctor
           </h3>
           {loadingCharts ? (
             <div className="flex items-center justify-center h-32">
-              <div className="w-6 h-6 border-3 border-blue-500 border-t-transparent rounded-full animate-spin" />
+              <div className="w-6 h-6 border-3 border-brand border-t-transparent rounded-full animate-spin" />
             </div>
           ) : charts?.appointmentsByDoctor.length ? (
             <HorizontalBarChart
@@ -589,13 +589,13 @@ export function ReportesClient({ doctors, userRole }: Props) {
         </div>
 
         {/* Revenue by Payment Method */}
-        <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4">
-          <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-4">
+        <div className="rounded-lg border border-bdr bg-surface p-4">
+          <h3 className="text-sm font-semibold text-txt mb-4">
             Ingresos por metodo de pago
           </h3>
           {loadingCharts ? (
             <div className="flex items-center justify-center h-32">
-              <div className="w-6 h-6 border-3 border-blue-500 border-t-transparent rounded-full animate-spin" />
+              <div className="w-6 h-6 border-3 border-brand border-t-transparent rounded-full animate-spin" />
             </div>
           ) : charts?.revenueByMethod.length ? (
             <div className="space-y-3">
@@ -611,14 +611,14 @@ export function ReportesClient({ doctors, userRole }: Props) {
                   return (
                     <div key={m.method}>
                       <div className="flex justify-between text-sm mb-1">
-                        <span className="text-gray-700 dark:text-gray-300">
+                        <span className="text-txt">
                           {METHOD_LABELS[m.method] || m.method}
                         </span>
-                        <span className="font-medium text-gray-900 dark:text-white">
+                        <span className="font-medium text-txt">
                           {formatCurrency(m.total)} ({pct.toFixed(1)}%)
                         </span>
                       </div>
-                      <div className="w-full h-4 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
+                      <div className="w-full h-4 bg-surface-inset rounded-full overflow-hidden">
                         <div
                           className={`h-full rounded-full ${color} transition-all duration-500`}
                           style={{ width: `${pct}%` }}
@@ -635,13 +635,13 @@ export function ReportesClient({ doctors, userRole }: Props) {
         </div>
 
         {/* Appointments by Day (timeline) */}
-        <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 lg:col-span-2">
-          <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-4">
+        <div className="rounded-lg border border-bdr bg-surface p-4 lg:col-span-2">
+          <h3 className="text-sm font-semibold text-txt mb-4">
             Citas por dia
           </h3>
           {loadingCharts ? (
             <div className="flex items-center justify-center h-32">
-              <div className="w-6 h-6 border-3 border-blue-500 border-t-transparent rounded-full animate-spin" />
+              <div className="w-6 h-6 border-3 border-brand border-t-transparent rounded-full animate-spin" />
             </div>
           ) : charts?.appointmentsByDay.length ? (
             <div className="flex items-end gap-1 h-40 overflow-x-auto pb-6 relative">
@@ -658,14 +658,14 @@ export function ReportesClient({ doctors, userRole }: Props) {
                       className="flex flex-col items-center flex-shrink-0 group"
                       style={{ minWidth: "2rem" }}
                     >
-                      <span className="text-[10px] text-gray-500 dark:text-gray-400 mb-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="text-[10px] text-txt-2 mb-1 opacity-0 group-hover:opacity-100 transition-opacity">
                         {d.count}
                       </span>
                       <div
                         className="w-5 bg-blue-500 rounded-t transition-all duration-300 hover:bg-blue-600"
                         style={{ height: `${Math.max(height, 4)}%` }}
                       />
-                      <span className="text-[9px] text-gray-400 dark:text-gray-500 mt-1 transform -rotate-45 origin-top-left whitespace-nowrap">
+                      <span className="text-[9px] text-txt-3 mt-1 transform -rotate-45 origin-top-left whitespace-nowrap">
                         {new Date(d.date + "T12:00:00").toLocaleDateString("es-MX", {
                           day: "2-digit",
                           month: "short",
@@ -703,24 +703,24 @@ function SummaryCard({
   color: string;
 }) {
   const colorMap: Record<string, string> = {
-    blue: "border-blue-500 bg-blue-50 dark:bg-blue-900/20",
-    green: "border-green-500 bg-green-50 dark:bg-green-900/20",
-    red: "border-red-500 bg-red-50 dark:bg-red-900/20",
-    emerald: "border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20",
-    indigo: "border-indigo-500 bg-indigo-50 dark:bg-indigo-900/20",
+    blue: "border-blue-500 bg-blue-50",
+    green: "border-green-500 bg-green-50",
+    red: "border-red-500 bg-red-50",
+    emerald: "border-emerald-500 bg-emerald-50",
+    indigo: "border-indigo-500 bg-indigo-50",
   };
 
   return (
     <div
       className={`rounded-lg border-l-4 p-4 ${colorMap[color] || colorMap.blue}`}
     >
-      <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">
+      <p className="text-xs font-medium text-txt-2 uppercase tracking-wide">
         {label}
       </p>
       {loading ? (
-        <div className="mt-2 h-7 w-20 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
+        <div className="mt-2 h-7 w-20 bg-hover rounded animate-pulse" />
       ) : (
-        <p className="mt-1 text-xl font-bold text-gray-900 dark:text-white">
+        <p className="mt-1 text-xl font-bold text-txt">
           {format === "currency" ? formatCurrency(value) : value.toLocaleString("es-MX")}
         </p>
       )}
@@ -743,14 +743,14 @@ function HorizontalBarChart({
         return (
           <div key={d.label}>
             <div className="flex justify-between text-sm mb-1">
-              <span className="text-gray-700 dark:text-gray-300 truncate mr-2">
+              <span className="text-txt truncate mr-2">
                 {d.label}
               </span>
-              <span className="font-medium text-gray-900 dark:text-white flex-shrink-0">
+              <span className="font-medium text-txt flex-shrink-0">
                 {d.value}
               </span>
             </div>
-            <div className="w-full h-4 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
+            <div className="w-full h-4 bg-surface-inset rounded-full overflow-hidden">
               <div
                 className={`h-full rounded-full ${color} transition-all duration-500`}
                 style={{ width: `${pct}%` }}
@@ -765,7 +765,7 @@ function HorizontalBarChart({
 
 function EmptyChart() {
   return (
-    <div className="flex items-center justify-center h-32 text-sm text-gray-400 dark:text-gray-500">
+    <div className="flex items-center justify-center h-32 text-sm text-txt-3">
       Sin datos para este periodo
     </div>
   );

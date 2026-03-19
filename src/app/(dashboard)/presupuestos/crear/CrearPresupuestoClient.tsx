@@ -208,12 +208,12 @@ export function CrearPresupuestoClient() {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+        <h1 className="text-2xl font-bold text-txt">
           Nuevo Presupuesto
         </h1>
         <button
           onClick={() => router.push("/presupuestos")}
-          className="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+          className="text-sm text-txt-2 hover:text-txt"
         >
           Cancelar
         </button>
@@ -221,14 +221,14 @@ export function CrearPresupuestoClient() {
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Patient + Title */}
-        <div className="bg-white dark:bg-gray-800 shadow rounded-lg p-6 space-y-4">
+        <div className="bg-surface shadow rounded-lg p-6 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            <label className="block text-sm font-medium text-txt mb-1">
               Paciente
             </label>
             {selectedPatient ? (
               <div className="flex items-center gap-3">
-                <span className="text-sm font-medium text-gray-900 dark:text-white">
+                <span className="text-sm font-medium text-txt">
                   {selectedPatient.nombre} {selectedPatient.apellidos}
                 </span>
                 <button
@@ -238,7 +238,7 @@ export function CrearPresupuestoClient() {
                     setTreatments([]);
                     setSelectedTreatmentId("");
                   }}
-                  className="text-xs text-red-500 hover:text-red-700"
+                  className="text-xs text-err hover:text-err"
                 >
                   Cambiar
                 </button>
@@ -251,7 +251,7 @@ export function CrearPresupuestoClient() {
           <div>
             <label
               htmlFor="titulo"
-              className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+              className="block text-sm font-medium text-txt mb-1"
             >
               Titulo del presupuesto
             </label>
@@ -261,7 +261,7 @@ export function CrearPresupuestoClient() {
               value={titulo}
               onChange={(e) => setTitulo(e.target.value)}
               placeholder="Ej: Ortodoncia completa"
-              className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-3 py-2 text-sm border border-bdr-strong rounded-lg bg-surface-inset focus:ring-focus focus:border-brand"
             />
           </div>
 
@@ -270,7 +270,7 @@ export function CrearPresupuestoClient() {
             <div>
               <label
                 htmlFor="tratamiento"
-                className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+                className="block text-sm font-medium text-txt mb-1"
               >
                 Vincular a tratamiento (opcional)
               </label>
@@ -279,7 +279,7 @@ export function CrearPresupuestoClient() {
                 value={selectedTreatmentId}
                 onChange={(e) => setSelectedTreatmentId(e.target.value)}
                 disabled={loadingTreatments}
-                className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-blue-500 focus:border-blue-500 disabled:opacity-50"
+                className="w-full px-3 py-2 text-sm border border-bdr-strong rounded-lg bg-surface-inset focus:ring-focus focus:border-brand disabled:opacity-50"
               >
                 <option value="">
                   {loadingTreatments
@@ -298,15 +298,15 @@ export function CrearPresupuestoClient() {
         </div>
 
         {/* Items table */}
-        <div className="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
-          <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
-            <h3 className="text-lg font-medium text-gray-900 dark:text-white">
+        <div className="bg-surface shadow rounded-lg overflow-hidden">
+          <div className="px-6 py-4 border-b border-bdr flex items-center justify-between">
+            <h3 className="text-lg font-medium text-txt">
               Conceptos
             </h3>
             <button
               type="button"
               onClick={addItem}
-              className="inline-flex items-center px-3 py-1.5 text-sm font-medium text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-md"
+              className="inline-flex items-center px-3 py-1.5 text-sm font-medium text-brand hover:bg-brand-soft rounded-md"
             >
               <svg
                 className="w-4 h-4 mr-1"
@@ -326,25 +326,25 @@ export function CrearPresupuestoClient() {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-              <thead className="bg-gray-50 dark:bg-gray-700/50">
+            <table className="min-w-full divide-y divide-bdr-subtle">
+              <thead className="bg-surface-inset">
                 <tr>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-left text-xs font-medium text-txt-2 uppercase">
                     Descripcion
                   </th>
-                  <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase w-24">
+                  <th className="px-4 py-3 text-right text-xs font-medium text-txt-2 uppercase w-24">
                     Cant.
                   </th>
-                  <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase w-36">
+                  <th className="px-4 py-3 text-right text-xs font-medium text-txt-2 uppercase w-36">
                     Costo Unit.
                   </th>
-                  <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase w-36">
+                  <th className="px-4 py-3 text-right text-xs font-medium text-txt-2 uppercase w-36">
                     Subtotal
                   </th>
                   <th className="px-2 py-3 w-10" />
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+              <tbody className="divide-y divide-bdr-subtle">
                 {items.map((item, idx) => (
                   <tr key={item.id}>
                     <td className="px-4 py-3">
@@ -355,7 +355,7 @@ export function CrearPresupuestoClient() {
                           updateItem(idx, "descripcion", e.target.value)
                         }
                         placeholder="Descripcion del concepto"
-                        className="w-full px-2 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 dark:text-white focus:ring-blue-500 focus:border-blue-500"
+                        className="w-full px-2 py-1.5 text-sm border border-bdr-strong rounded bg-surface focus:ring-focus focus:border-brand"
                       />
                     </td>
                     <td className="px-4 py-3">
@@ -370,12 +370,12 @@ export function CrearPresupuestoClient() {
                             Math.max(1, parseInt(e.target.value) || 1)
                           )
                         }
-                        className="w-full px-2 py-1.5 text-sm text-right border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 dark:text-white focus:ring-blue-500 focus:border-blue-500"
+                        className="w-full px-2 py-1.5 text-sm text-right border border-bdr-strong rounded bg-surface focus:ring-focus focus:border-brand"
                       />
                     </td>
                     <td className="px-4 py-3">
                       <div className="relative">
-                        <span className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-500 text-sm">
+                        <span className="absolute left-2 top-1/2 -translate-y-1/2 text-txt-2 text-sm">
                           $
                         </span>
                         <input
@@ -390,11 +390,11 @@ export function CrearPresupuestoClient() {
                               Math.max(0, parseFloat(e.target.value) || 0)
                             )
                           }
-                          className="w-full pl-6 pr-2 py-1.5 text-sm text-right border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 dark:text-white focus:ring-blue-500 focus:border-blue-500"
+                          className="w-full pl-6 pr-2 py-1.5 text-sm text-right border border-bdr-strong rounded bg-surface focus:ring-focus focus:border-brand"
                         />
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-right text-sm font-medium text-gray-900 dark:text-white">
+                    <td className="px-4 py-3 text-right text-sm font-medium text-txt">
                       {formatCurrency(item.costo_unitario * item.cantidad)}
                     </td>
                     <td className="px-2 py-3 text-center">
@@ -402,7 +402,7 @@ export function CrearPresupuestoClient() {
                         type="button"
                         onClick={() => removeItem(idx)}
                         disabled={items.length <= 1}
-                        className="text-red-500 hover:text-red-700 disabled:opacity-30 disabled:cursor-not-allowed p-1"
+                        className="text-err hover:text-err disabled:opacity-30 disabled:cursor-not-allowed p-1"
                       >
                         <svg
                           className="w-5 h-5"
@@ -422,15 +422,15 @@ export function CrearPresupuestoClient() {
                   </tr>
                 ))}
               </tbody>
-              <tfoot className="bg-gray-50 dark:bg-gray-700/50">
+              <tfoot className="bg-surface-inset">
                 <tr>
                   <td
                     colSpan={3}
-                    className="px-4 py-4 text-right font-bold text-gray-900 dark:text-white"
+                    className="px-4 py-4 text-right font-bold text-txt"
                   >
                     Total
                   </td>
-                  <td className="px-4 py-4 text-right font-bold text-lg text-gray-900 dark:text-white">
+                  <td className="px-4 py-4 text-right font-bold text-lg text-txt">
                     {formatCurrency(total)}
                   </td>
                   <td />
@@ -441,8 +441,8 @@ export function CrearPresupuestoClient() {
         </div>
 
         {/* Payment plan */}
-        <div className="bg-white dark:bg-gray-800 shadow rounded-lg p-6 space-y-4">
-          <h3 className="text-lg font-medium text-gray-900 dark:text-white">
+        <div className="bg-surface shadow rounded-lg p-6 space-y-4">
+          <h3 className="text-lg font-medium text-txt">
             Plan de Pagos
           </h3>
 
@@ -450,7 +450,7 @@ export function CrearPresupuestoClient() {
             <div>
               <label
                 htmlFor="months"
-                className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+                className="block text-sm font-medium text-txt mb-1"
               >
                 Meses
               </label>
@@ -460,13 +460,13 @@ export function CrearPresupuestoClient() {
                 min={1}
                 value={months}
                 onChange={(e) => setMonths(Math.max(1, parseInt(e.target.value) || 1))}
-                className="w-24 px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-blue-500 focus:border-blue-500"
+                className="w-24 px-3 py-2 text-sm border border-bdr-strong rounded-lg bg-surface-inset focus:ring-focus focus:border-brand"
               />
             </div>
             <button
               type="button"
               onClick={generatePayments}
-              className="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+              className="px-4 py-2 text-sm font-medium text-txt-inv bg-brand hover:bg-brand-hover rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-focus"
             >
               Generar Plan
             </button>
@@ -477,9 +477,9 @@ export function CrearPresupuestoClient() {
               {pagos.map((pago, idx) => (
                 <div
                   key={idx}
-                  className="flex flex-wrap items-center gap-2 bg-gray-50 dark:bg-gray-700/50 p-3 rounded-lg"
+                  className="flex flex-wrap items-center gap-2 bg-surface-inset p-3 rounded-lg"
                 >
-                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300 w-28 flex-shrink-0">
+                  <span className="text-sm font-medium text-txt w-28 flex-shrink-0">
                     {pago.descripcion}
                   </span>
                   <input
@@ -488,10 +488,10 @@ export function CrearPresupuestoClient() {
                     onChange={(e) =>
                       updatePago(idx, "fecha_vencimiento", e.target.value)
                     }
-                    className="text-sm border border-gray-300 dark:border-gray-600 rounded px-2 py-1.5 bg-white dark:bg-gray-600 dark:text-white"
+                    className="text-sm border border-bdr-strong rounded px-2 py-1.5 bg-surface"
                   />
                   <div className="relative">
-                    <span className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-500 text-sm">
+                    <span className="absolute left-2 top-1/2 -translate-y-1/2 text-txt-2 text-sm">
                       $
                     </span>
                     <input
@@ -506,13 +506,13 @@ export function CrearPresupuestoClient() {
                           Math.max(0, parseFloat(e.target.value) || 0)
                         )
                       }
-                      className="w-32 pl-6 pr-2 py-1.5 text-sm text-right border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-600 dark:text-white"
+                      className="w-32 pl-6 pr-2 py-1.5 text-sm text-right border border-bdr-strong rounded bg-surface"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={() => removePago(idx)}
-                    className="text-red-500 hover:text-red-700 p-1 ml-auto"
+                    className="text-err hover:text-err p-1 ml-auto"
                   >
                     <svg
                       className="w-4 h-4"
@@ -530,9 +530,9 @@ export function CrearPresupuestoClient() {
                   </button>
                 </div>
               ))}
-              <div className="text-right text-sm text-gray-500 dark:text-gray-400 pt-1">
+              <div className="text-right text-sm text-txt-2 pt-1">
                 Suma de pagos:{" "}
-                <span className="font-medium text-gray-900 dark:text-white">
+                <span className="font-medium text-txt">
                   {formatCurrency(pagos.reduce((s, p) => s + p.monto, 0))}
                 </span>
               </div>
@@ -545,14 +545,14 @@ export function CrearPresupuestoClient() {
           <button
             type="button"
             onClick={() => router.push("/presupuestos")}
-            className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700"
+            className="px-4 py-2 text-sm font-medium text-txt bg-surface border border-bdr-strong rounded-md hover:bg-hover"
           >
             Cancelar
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-6 py-2 text-sm font-medium text-txt-inv bg-brand hover:bg-brand-hover rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-focus disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {saving ? "Guardando..." : "Guardar Presupuesto"}
           </button>
