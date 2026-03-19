@@ -1253,12 +1253,12 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
 
       {/* ==================== Create Treatment Modal ==================== */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="modal-overlay fixed inset-0 z-50 flex items-center justify-center">
           <div
             className="absolute inset-0 bg-overlay"
             onClick={() => !saving && setShowCreateModal(false)}
           />
-          <div className="relative w-full max-w-2xl max-h-[90vh] mx-4 bg-surface rounded-xl shadow-2xl flex flex-col">
+          <div className="modal-content relative w-full max-w-2xl max-h-[90vh] mx-4 bg-surface rounded-xl shadow-2xl flex flex-col">
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-bdr">
               <h2 className="text-lg font-semibold text-txt">
@@ -1477,12 +1477,12 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
 
       {/* ==================== Add Stage Modal ==================== */}
       {showAddStageModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="modal-overlay fixed inset-0 z-50 flex items-center justify-center">
           <div
             className="absolute inset-0 bg-overlay"
             onClick={() => !saving && setShowAddStageModal(false)}
           />
-          <div className="relative w-full max-w-md mx-4 bg-surface rounded-xl shadow-2xl">
+          <div className="modal-content relative w-full max-w-md mx-4 bg-surface rounded-xl shadow-2xl">
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-bdr">
               <h2 className="text-lg font-semibold text-txt">
@@ -1578,12 +1578,12 @@ export function TratamientosClient({ initialTreatments, doctors, userRole }: Pro
 
       {/* ==================== Edit Stage Modal ==================== */}
       {showEditStageModal && editingStage && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="modal-overlay fixed inset-0 z-50 flex items-center justify-center">
           <div
             className="absolute inset-0 bg-overlay"
             onClick={() => !saving && setShowEditStageModal(false)}
           />
-          <div className="relative w-full max-w-md mx-4 bg-surface rounded-xl shadow-2xl">
+          <div className="modal-content relative w-full max-w-md mx-4 bg-surface rounded-xl shadow-2xl">
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-bdr">
               <h2 className="text-lg font-semibold text-txt">

@@ -655,8 +655,8 @@ export function EvolucionClient({ userRole, userId }: Props) {
 
       {/* ======================= ADD EVOLUTION MODAL ======================= */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay">
-          <div className="bg-surface rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 m-4">
+        <div className="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-overlay">
+          <div className="modal-content bg-surface rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 m-4">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-xl font-bold text-txt">
                 {addStep === "form"
@@ -860,8 +860,8 @@ export function EvolucionClient({ userRole, userId }: Props) {
 
       {/* ======================= VIEW EVOLUTION MODAL ======================= */}
       {showViewModal && viewEvolucion && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay">
-          <div className="bg-surface rounded-xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 m-4">
+        <div className="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-overlay">
+          <div className="modal-content bg-surface rounded-xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 m-4">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-xl font-bold text-txt">
                 Detalle de Evolución
@@ -966,8 +966,8 @@ export function EvolucionClient({ userRole, userId }: Props) {
 
       {/* ======================= EDIT EVOLUTION MODAL ======================= */}
       {showEditModal && editEvolucion && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay">
-          <div className="bg-surface rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 m-4">
+        <div className="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-overlay">
+          <div className="modal-content bg-surface rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 m-4">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-xl font-bold text-txt">
                 {editStep === "form"

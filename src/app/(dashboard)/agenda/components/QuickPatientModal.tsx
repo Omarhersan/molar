@@ -57,7 +57,7 @@ export function QuickPatientModal({ onClose, onCreated }: QuickPatientModalProps
 
   return (
     <ModalOverlay onClose={onClose}>
-      <div className="bg-surface rounded-xl shadow-2xl max-w-sm w-full mx-4">
+      <div className="modal-content bg-surface rounded-xl shadow-2xl max-w-sm w-full mx-4">
         <div className="px-6 py-4 border-b border-bdr">
           <h2 className="text-lg font-semibold font-heading text-txt">Nuevo Paciente</h2>
           <p className="text-xs text-txt-2 mt-1">

@@ -336,7 +336,7 @@ export function CatalogoClient() {
       {/* Modal */}
       {modalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          className="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-title"
@@ -349,7 +349,7 @@ export function CatalogoClient() {
           />
 
           {/* Modal Panel */}
-          <div className="relative w-full max-w-lg bg-surface rounded-lg shadow-xl overflow-hidden transform transition-all">
+          <div className="modal-content relative w-full max-w-lg bg-surface rounded-lg shadow-xl overflow-hidden">
             {/* Header */}
             <div className="px-6 py-4 border-b border-bdr flex justify-between items-center">
               <h3

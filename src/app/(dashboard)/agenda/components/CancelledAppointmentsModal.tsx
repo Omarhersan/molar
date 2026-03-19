@@ -38,10 +38,10 @@ export function CancelledAppointmentsModal({ onClose, onRecoverCita }: Cancelled
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-overlay flex items-center justify-center"
+      className="modal-overlay fixed inset-0 z-50 bg-overlay flex items-center justify-center"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="bg-surface rounded-xl shadow-2xl max-w-3xl w-full mx-4 max-h-[80vh] flex flex-col">
+      <div className="modal-content bg-surface rounded-xl shadow-2xl max-w-3xl w-full mx-4 max-h-[80vh] flex flex-col">
         <div className="px-6 py-4 border-b border-bdr flex items-center justify-between">
           <h2 className="text-lg font-semibold font-heading text-txt">
             Citas canceladas

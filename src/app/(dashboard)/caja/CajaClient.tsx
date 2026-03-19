@@ -444,8 +444,8 @@ export function CajaClient({ userRole, userId }: Props) {
 
       {/* ======================= PAYMENT MODAL ======================= */}
       {showPaymentModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay">
-          <div className="bg-surface rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 m-4">
+        <div className="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-overlay">
+          <div className="modal-content bg-surface rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 m-4">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-xl font-bold text-txt">
                 Registrar Pago
@@ -703,8 +703,8 @@ export function CajaClient({ userRole, userId }: Props) {
 
       {/* ======================= SUCCESS MODAL ======================= */}
       {showSuccessModal && lastPayment && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay">
-          <div className="bg-surface rounded-xl shadow-xl w-full max-w-md p-6 m-4 text-center">
+        <div className="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-overlay">
+          <div className="modal-content bg-surface rounded-xl shadow-xl w-full max-w-md p-6 m-4 text-center">
             <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-ok-soft flex items-center justify-center">
               <svg
                 className="w-8 h-8 text-ok"
@@ -744,8 +744,8 @@ export function CajaClient({ userRole, userId }: Props) {
       {showClosureModal && (() => {
         const { byMethod, grandTotal } = closureSummary();
         return (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay">
-            <div className="bg-surface rounded-xl shadow-xl w-full max-w-md p-6 m-4">
+          <div className="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-overlay">
+            <div className="modal-content bg-surface rounded-xl shadow-xl w-full max-w-md p-6 m-4">
               <div className="flex justify-between items-center mb-6">
                 <h2 className="text-xl font-bold text-txt">
                   Cierre del Día

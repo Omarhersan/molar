@@ -444,7 +444,7 @@ function CreateUserModal({
     <dialog
       ref={dialogRef}
       onClose={handleDialogClose}
-      className="rounded-lg shadow-xl p-0 w-full max-w-lg backdrop:bg-overlay bg-surface"
+      className="modal-content m-auto rounded-lg shadow-xl p-0 w-full max-w-lg backdrop:bg-overlay bg-surface"
     >
       <div className="p-6">
         <div className="flex items-center justify-between mb-6">
@@ -693,7 +693,7 @@ function ChangePasswordModal({
     <dialog
       ref={dialogRef}
       onClose={onClose}
-      className="rounded-lg shadow-xl p-0 w-full max-w-md backdrop:bg-overlay bg-surface"
+      className="modal-content m-auto rounded-lg shadow-xl p-0 w-full max-w-md backdrop:bg-overlay bg-surface"
     >
       <div className="p-6">
         <div className="flex items-center justify-between mb-6">

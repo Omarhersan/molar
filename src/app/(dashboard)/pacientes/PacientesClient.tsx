@@ -717,12 +717,12 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
 
       {/* ==================== Add Patient Modal ==================== */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="modal-overlay fixed inset-0 z-50 flex items-center justify-center">
           <div
             className="absolute inset-0 bg-overlay"
             onClick={() => !saving && setShowAddModal(false)}
           />
-          <div className="relative w-full max-w-2xl max-h-[90vh] mx-4 bg-surface rounded-xl shadow-2xl flex flex-col">
+          <div className="modal-content relative w-full max-w-2xl max-h-[90vh] mx-4 bg-surface rounded-xl shadow-2xl flex flex-col">
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-bdr">
               <h2 className="text-lg font-semibold text-txt">
@@ -767,12 +767,12 @@ export function PacientesClient({ initialPatients, initialCount }: Props) {
 
       {/* ==================== Edit Patient Modal ==================== */}
       {showEditModal && selectedPatient && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="modal-overlay fixed inset-0 z-50 flex items-center justify-center">
           <div
             className="absolute inset-0 bg-overlay"
             onClick={() => !saving && setShowEditModal(false)}
           />
-          <div className="relative w-full max-w-2xl max-h-[90vh] mx-4 bg-surface rounded-xl shadow-2xl flex flex-col">
+          <div className="modal-content relative w-full max-w-2xl max-h-[90vh] mx-4 bg-surface rounded-xl shadow-2xl flex flex-col">
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-bdr">
               <h2 className="text-lg font-semibold text-txt">
