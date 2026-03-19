@@ -22,14 +22,23 @@ export async function POST(request: NextRequest) {
     const admin = createAdminClient();
 
     // 1. Create organization
+    const slug = clinicName
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")
+      + "-" + Date.now().toString(36);
+
     const { data: org, error: orgError } = await admin
       .from("organizations")
-      .insert({ name: clinicName, plan: "free" })
+      .insert({ name: clinicName, slug, plan: "free" })
       .select("id")
       .single();
 
     if (orgError || !org) {
-      return errorResponse("Error al crear la organización", 500);
+      console.error("Signup org error:", orgError);
+      return errorResponse("Error al crear la organización: " + (orgError?.message || "unknown"), 500);
     }
 
     // 2. Create auth user
@@ -61,10 +70,11 @@ export async function POST(request: NextRequest) {
     });
 
     if (userError) {
+      console.error("Signup user error:", userError);
       // Rollback
       await admin.auth.admin.deleteUser(authData.user.id);
       await admin.from("organizations").delete().eq("id", org.id);
-      return errorResponse("Error al crear el perfil de usuario", 500);
+      return errorResponse("Error al crear el perfil de usuario: " + userError.message, 500);
     }
 
     // 4. Sign in the user
