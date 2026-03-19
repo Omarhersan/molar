@@ -39,6 +39,81 @@
   }
 }
 
+/* ========== Treatment Category Colors (Catalogo) ========== */
+.treatment-ortodoncia {
+  background-color: var(--color-ortodoncia, #bfdbfe) !important;
+  border-color: var(--color-ortodoncia, #60a5fa) !important;
+  color: #1e3a8a !important;
+}
+.dark .treatment-ortodoncia {
+  background-color: var(--color-ortodoncia, #1e3a8a) !important;
+  color: #e0f2fe !important;
+}
+.treatment-limpieza {
+  background-color: var(--color-limpieza, #99f6e4) !important;
+  border-color: var(--color-limpieza, #2dd4bf) !important;
+  color: #0f766e !important;
+}
+.dark .treatment-limpieza {
+  background-color: var(--color-limpieza, #134e4a) !important;
+  color: #ccfbf1 !important;
+}
+.treatment-resina {
+  background-color: var(--color-resina, #fde68a) !important;
+  border-color: var(--color-resina, #fbbf24) !important;
+  color: #78350f !important;
+}
+.dark .treatment-resina {
+  background-color: var(--color-resina, #78350f) !important;
+  color: #fef3c7 !important;
+}
+.treatment-extraccion {
+  background-color: var(--color-extraccion, #fecaca) !important;
+  border-color: var(--color-extraccion, #f87171) !important;
+  color: #7f1d1d !important;
+}
+.dark .treatment-extraccion {
+  background-color: var(--color-extraccion, #7f1d1d) !important;
+  color: #fee2e2 !important;
+}
+.treatment-endodoncia {
+  background-color: var(--color-endodoncia, #e9d5ff) !important;
+  border-color: var(--color-endodoncia, #c084fc) !important;
+  color: #581c87 !important;
+}
+.dark .treatment-endodoncia {
+  background-color: var(--color-endodoncia, #581c87) !important;
+  color: #f3e8ff !important;
+}
+.treatment-implante {
+  background-color: var(--color-implante, #c7d2fe) !important;
+  border-color: var(--color-implante, #818cf8) !important;
+  color: #312e81 !important;
+}
+.dark .treatment-implante {
+  background-color: var(--color-implante, #312e81) !important;
+  color: #e0e7ff !important;
+}
+.treatment-consulta {
+  background-color: var(--color-consulta, #bbf7d0) !important;
+  border-color: var(--color-consulta, #4ade80) !important;
+  color: #14532d !important;
+}
+.dark .treatment-consulta {
+  background-color: var(--color-consulta, #14532d) !important;
+  color: #dcfce7 !important;
+}
+.treatment-default {
+  background-color: var(--color-default, #f3f4f6) !important;
+  color: #374151 !important;
+  border-color: #d1d5db !important;
+}
+.dark .treatment-default {
+  background-color: #374151 !important;
+  color: #f3f4f6 !important;
+  border-color: #4b5563 !important;
+}
+
 /* ========== Treatment Status Colors ========== */
 .status-pendiente { background-color: #fbbf24; color: #78350f; }
 .status-en-proceso { background-color: #60a5fa; color: #1e3a5f; }
