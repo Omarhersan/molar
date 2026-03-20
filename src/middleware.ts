@@ -59,7 +59,8 @@ export async function middleware(request: NextRequest) {
   }
 
   // Public routes
-  const isPublic = PUBLIC_ROUTES.some(route => pathname.startsWith(route));
+  const isPublic = PUBLIC_ROUTES.some(route => pathname.startsWith(route))
+    || pathname === "/";
   if (isPublic) return supabaseResponse;
 
   // Auth check

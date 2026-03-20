@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export function LoginForm() {
   const router = useRouter();
@@ -63,20 +64,39 @@ export function LoginForm() {
     }
   }
 
+  const inputBase =
+    "mt-1 block w-full px-3 py-2.5 border rounded-lg bg-surface text-txt placeholder-txt-3 focus:outline-none focus:ring-2 focus:ring-focus focus:border-brand text-sm transition-colors";
+
   return (
     <div className="sm:mx-auto sm:w-full sm:max-w-md">
-      <div className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10 border border-gray-200">
-        <h2 className="text-2xl font-semibold text-gray-900 mb-6">
-          Iniciar Sesión
-        </h2>
+      <div className="mb-6">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 text-sm text-txt-2 hover:text-txt transition-colors"
+        >
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+          </svg>
+          Regresar
+        </Link>
+      </div>
+      <div className="text-center mb-8">
+        <h1 className="font-heading text-2xl font-bold text-txt">
+          Iniciar sesión
+        </h1>
+        <p className="mt-2 text-sm text-txt-2">
+          Accede al panel de tu clínica
+        </p>
+      </div>
+
+      <div className="bg-surface py-8 px-4 shadow-theme-md sm:rounded-2xl sm:px-10 border border-bdr">
         <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Email */}
           <div>
             <label
               htmlFor="email"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-txt"
             >
-              Correo Electrónico
+              Correo electrónico
             </label>
             <input
               id="email"
@@ -91,21 +111,20 @@ export function LoginForm() {
                 if (email && !validateEmail(email))
                   setEmailError("Ingresa un correo válido");
               }}
-              className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm ${
-                emailError ? "border-red-500" : "border-gray-300"
+              className={`${inputBase} ${
+                emailError ? "border-err" : "border-bdr"
               }`}
               placeholder="tu@email.com"
             />
             {emailError && (
-              <p className="mt-1 text-sm text-red-600">{emailError}</p>
+              <p className="mt-1 text-sm text-err">{emailError}</p>
             )}
           </div>
 
-          {/* Password */}
           <div>
             <label
               htmlFor="password"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-txt"
             >
               Contraseña
             </label>
@@ -122,22 +141,21 @@ export function LoginForm() {
                 if (password && password.length < 6)
                   setPasswordError("Mínimo 6 caracteres");
               }}
-              className={`mt-1 block w-full px-3 py-2 border rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm ${
-                passwordError ? "border-red-500" : "border-gray-300"
+              className={`${inputBase} ${
+                passwordError ? "border-err" : "border-bdr"
               }`}
               placeholder="••••••••"
             />
             {passwordError && (
-              <p className="mt-1 text-sm text-red-600">{passwordError}</p>
+              <p className="mt-1 text-sm text-err">{passwordError}</p>
             )}
           </div>
 
-          {/* Form error */}
           {formError && (
-            <div className="rounded-md bg-red-50 border border-red-200 p-4">
-              <div className="flex">
+            <div className="rounded-lg bg-err-soft border border-err-border p-4">
+              <div className="flex items-start gap-3">
                 <svg
-                  className="h-5 w-5 text-red-400 shrink-0"
+                  className="h-5 w-5 text-err shrink-0 mt-0.5"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -149,53 +167,34 @@ export function LoginForm() {
                     d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                   />
                 </svg>
-                <p className="ml-3 text-sm text-red-800">{formError}</p>
+                <p className="text-sm text-err-text">{formError}</p>
               </div>
             </div>
           )}
 
-          {/* Submit */}
           <button
             type="submit"
             disabled={loading}
-            className={`w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors ${
+            className={`w-full flex justify-center py-2.5 px-4 rounded-lg text-sm font-medium text-txt-inv bg-brand hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-focus transition-colors ${
               loading ? "opacity-75 cursor-not-allowed" : ""
             }`}
           >
             {loading ? (
-              <svg
-                className="animate-spin h-5 w-5 text-white"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
-                <circle
-                  className="opacity-25"
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                />
-                <path
-                  className="opacity-75"
-                  fill="currentColor"
-                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                />
-              </svg>
+              <div className="spinner !w-5 !h-5 !border-txt-inv/25 !border-t-txt-inv" />
             ) : (
-              "Iniciar Sesión"
+              "Iniciar sesión"
             )}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-gray-500">
+        <p className="mt-6 text-center text-sm text-txt-2">
           ¿No tienes cuenta?{" "}
-          <a
+          <Link
             href="/signup"
-            className="text-blue-600 hover:text-blue-500 font-medium"
+            className="text-brand-soft-text hover:text-brand font-medium transition-colors"
           >
             Registra tu clínica
-          </a>
+          </Link>
         </p>
       </div>
     </div>
